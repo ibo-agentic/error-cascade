@@ -1,0 +1,2 @@
+# Store all files exactly as-is (no EOL conversion): build IDs and frozen hashes depend on raw bytes.
+* -text

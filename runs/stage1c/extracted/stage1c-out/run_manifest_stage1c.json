@@ -1,0 +1,97 @@
+{
+ "build_id": "89ebb1b51b03f39995678e470db96e592a6dfadabc1f9d2ecb650fa779b7e4ba",
+ "stage": "1c",
+ "model": "qw3_8b",
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "engine": {
+  "backend": "vllm",
+  "version": "0.26.0",
+  "engine_kwargs": {
+   "disable_custom_all_reduce": true,
+   "enforce_eager": true
+  },
+  "tensor_parallel_size": 2,
+  "dtype": "float16",
+  "gpu": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "vllm_version": "0.26.0",
+ "gpu": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "paper_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "paper_blob": {
+  "src/experiments/dict_sum/dict_sum_util.py": "73f4cb69ed04e93eb5ce57300be3b78edeb6b7a0",
+  "llm_clients.py": "bca261097d5b7df6c0b7967ba27e2426ba16369b"
+ },
+ "paper_sha256_lf": {
+  "src/experiments/dict_sum/dict_sum_util.py": "45e66a976e995280b278c39444037d2635f95a5c78473ee810da706039ad3bda",
+  "llm_clients.py": "4d8c053c6ae3af75c8a9411e677d9d523d7f7653ab708f47dbcbb2209c7135fa"
+ },
+ "n": 400,
+ "p_values": [
+  0.0,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "files": {
+  "stage1c_p0.0.jsonl": "4d28d5852e356d6e8d14fbeabfdebfe9469c6bd5511c0b9f27da5cd3bbd57a13",
+  "stage1c_p0.1.jsonl": "da7eb2a0e8898dc6337d98174cb27fffce354d079706738ad4c910ad155e5a3a",
+  "stage1c_p0.25.jsonl": "96261868707643668f670c93778e8bb904e001b5621ea1c3fb4836db6c5b2326",
+  "stage1c_p0.5.jsonl": "9bc8d4839712a84fb8d871180c4617a35af0a3698167778d56d7562528c5f194",
+  "stage1c_p0.75.jsonl": "b88872ae3e2e83acb1c008575235fed4a135dfd99c2b715da8b1267b6af0f231",
+  "stage1c_p1.0.jsonl": "b9e8ced8ad7ea1f9b3c2d9d1f21dc964997045c0fd1ebc0256f2142ecf5f7126"
+ },
+ "sampling": {
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "min_tokens": 2,
+  "max_tokens": 1024,
+  "top_k": null
+ },
+ "gates": {
+  "render_p0.0": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p0.1": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p0.25": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p0.5": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p0.75": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p1.0": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  }
+ },
+ "written": "2026-12-01 13:44:28"
+}

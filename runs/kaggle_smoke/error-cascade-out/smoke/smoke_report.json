@@ -1,0 +1,71 @@
+{
+ "model": "q15",
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   151643,
+   151645
+  ]
+ },
+ "n": 20,
+ "freerun_throughput": {
+  "time": 30.713658809661865,
+  "prompt_tokens": 1457038,
+  "gen_tokens": 9358,
+  "requests": 1000,
+  "prompt_tok_per_s": 47439.41479032276,
+  "gen_tok_per_s": 304.6852886526229
+ },
+ "self_pool": {
+  "natural_deltas": 985,
+  "used": "natural"
+ },
+ "inject_throughput": {
+  "time": 22.52152681350708,
+  "prompt_tokens": 78955,
+  "gen_tokens": 395,
+  "requests": 40,
+  "prompt_tok_per_s": 3505.7569876944335,
+  "gen_tok_per_s": 17.538775380144404
+ },
+ "rates": {
+  "a_clean": {
+   "new_error": 0.95,
+   "correction": 0.0,
+   "format_failure": 0.0
+  },
+  "c_self_k8": {
+   "new_error": 0.7,
+   "correction": 0.3,
+   "format_failure": 0.0
+  }
+ },
+ "length_k8_vs_clean": {
+  "rel_diff_of_means": 0.002104675930621813,
+  "mean_rel_diff_per_sample": 0.002465954968062752,
+  "max_rel_diff_per_sample": 0.006663249615581753,
+  "mean_abs_token_diff": 4.85,
+  "within_1pct": true
+ },
+ "paired_seeds": {
+  "same_seed_same_order_identical": 1.0,
+  "same_seed_reversed_order_identical": 1.0,
+  "different_seed_identical": 0.0
+ },
+ "estimate": {
+  "injection_prompt_tokens_q15": 16397827,
+  "freerun_prompt_tokens_q15_approx": 7352450,
+  "hours_per_model": {
+   "q15": 1.4923294147202595,
+   "q3": 2.84337525421143,
+   "q7": 4.301197297146257,
+   "l3": 2.947972351462359,
+   "q3think (rough)": 7.694377655655696
+  },
+  "total_hours": 19.279251973196,
+  "sessions_of_12h_needed": 2,
+  "share_of_30h_weekly_quota": 0.6426417324398667,
+  "assumptions": "time scales with parameter count; vLLM prefix-cache gains at n=20 carry over to n=400; Kaggle counts T4x2 session time against the weekly GPU quota (check your quota page); thinking ~800 tokens per probe"
+ }
+}

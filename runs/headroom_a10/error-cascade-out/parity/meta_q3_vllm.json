@@ -1,0 +1,32 @@
+{
+ "model": "q3",
+ "repo": "Qwen/Qwen2.5-3B-Instruct",
+ "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+ "gates": {},
+ "timings_s": {
+  "phase_parity": 36.94036269187927
+ },
+ "paper_code_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "runs": [
+  {
+   "phase": "parity",
+   "started": "2026-11-29 01:24:17"
+  }
+ ],
+ "vllm_attempts": [
+  {
+   "engine_kwargs": {},
+   "ok": true
+  }
+ ],
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   151643,
+   151645
+  ],
+  "tensor_parallel_size": 1,
+  "engine_kwargs": {}
+ }
+}

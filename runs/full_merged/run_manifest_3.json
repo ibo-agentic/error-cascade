@@ -1,0 +1,43 @@
+{
+ "build_id": "1c70c3b20ba5421bf1d954835268722742162a0a23a6927f8d377eac275de195",
+ "decision_sha256": "2c425b8b61c5ff039e63dc4915487492810e981a35ab4b5eae2305ad0859452f",
+ "decoding": {
+  "qw3_14a": "t07"
+ },
+ "engines": {
+  "qw3_14a": {
+   "backend": "vllm",
+   "dtype": "float16",
+   "engine_kwargs": {
+    "disable_custom_all_reduce": true,
+    "enforce_eager": true
+   },
+   "gpu": [
+    "Tesla T4",
+    "Tesla T4"
+   ],
+   "tensor_parallel_size": 2,
+   "version": "0.26.0"
+  }
+ },
+ "failures": [],
+ "foreign_pools_sha256": "bae2e5f2f531b0b83dfa37c0c8a944371114177db799ab3941227170a3cff740",
+ "gpu": "['Tesla T4', 'Tesla T4']",
+ "main_models": [
+  "q7",
+  "q14a",
+  "qw3_14a"
+ ],
+ "models_only": [
+  "qw3_14a"
+ ],
+ "models_run": [
+  "qw3_14a"
+ ],
+ "session": "all",
+ "status": {
+  "qw3_14a": "complete"
+ },
+ "vllm_version": "0.26.0",
+ "written": "2026-11-29 20:47:18"
+}

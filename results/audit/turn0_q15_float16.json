@@ -1,0 +1,9 @@
+{
+ "model": "q15",
+ "dtype": "float16",
+ "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "n": 40,
+ "turn0_accuracy": 0.35,
+ "seconds": 18.408809423446655,
+ "clean_new_error": 0.975
+}

@@ -1,0 +1,116 @@
+{
+ "stage": "1c",
+ "model": "qw3_8b",
+ "repo": "Qwen/Qwen3-8B",
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "paper_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "paper_blob": {
+  "src/experiments/dict_sum/dict_sum_util.py": "73f4cb69ed04e93eb5ce57300be3b78edeb6b7a0",
+  "llm_clients.py": "bca261097d5b7df6c0b7967ba27e2426ba16369b"
+ },
+ "paper_sha256_lf": {
+  "src/experiments/dict_sum/dict_sum_util.py": "45e66a976e995280b278c39444037d2635f95a5c78473ee810da706039ad3bda",
+  "llm_clients.py": "4d8c053c6ae3af75c8a9411e677d9d523d7f7653ab708f47dbcbb2209c7135fa"
+ },
+ "sampling": {
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "min_tokens": 2,
+  "max_tokens": 1024,
+  "top_k": null
+ },
+ "n": 400,
+ "p_values": [
+  0.0,
+  0.1,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "gpu": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   151643,
+   151645
+  ],
+  "tensor_parallel_size": 2,
+  "engine_kwargs": {
+   "disable_custom_all_reduce": true,
+   "enforce_eager": true
+  }
+ },
+ "engine_signature": {
+  "backend": "vllm",
+  "version": "0.26.0",
+  "engine_kwargs": {
+   "disable_custom_all_reduce": true,
+   "enforce_eager": true
+  },
+  "tensor_parallel_size": 2,
+  "dtype": "float16",
+  "gpu": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "gates": {
+  "render_p0.0": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p0.1": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p0.25": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p0.5": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p0.75": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  },
+  "render_p1.0": {
+   "system_verbatim": true,
+   "n_answers_ok": true,
+   "qwen3_nonthinking_stub_only": true,
+   "pass": true
+  }
+ },
+ "timings_s": {
+  "p0.0": 1035.0799338817596,
+  "p0.1": 1029.1368551254272,
+  "p0.25": 1028.8402678966522,
+  "p0.5": 1032.7083172798157,
+  "p0.75": 1024.0009570121765,
+  "p1.0": 1024.147448539734
+ },
+ "prompt_tokens": {
+  "p0.0": 1182991,
+  "p0.1": 1182996,
+  "p0.25": 1182976,
+  "p0.5": 1182949,
+  "p0.75": 1183014,
+  "p1.0": 1182976
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "model": "q7",
+ "repo": "Qwen/Qwen2.5-7B-Instruct",
+ "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+ "gates": {
+  "headroom_render": {
+   "pass": true,
+   "system_exact_incl_trailing_newlines": true,
+   "system_verbatim_up_to_trailing_whitespace": true,
+   "all_keys_present": true,
+   "n_answers": true
+  }
+ },
+ "timings_s": {
+  "phase_headroom": 171.2363612651825
+ },
+ "paper_code_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "runs": [
+  {
+   "phase": "headroom",
+   "started": "2026-11-29 01:36:53"
+  }
+ ],
+ "vllm_attempts": [
+  {
+   "engine_kwargs": {
+    "disable_custom_all_reduce": true,
+    "enforce_eager": true
+   },
+   "ok": true
+  }
+ ],
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   151643,
+   151645
+  ],
+  "tensor_parallel_size": 2,
+  "engine_kwargs": {
+   "disable_custom_all_reduce": true,
+   "enforce_eager": true
+  }
+ },
+ "t07_freerun": {
+  "rollouts": 20,
+  "pool_size": 378,
+  "temperature": 0.7,
+  "step_error_rate": 0.454
+ },
+ "greedy_freerun": {
+  "rollouts": 20,
+  "pool_size": 375,
+  "temperature": 0.0,
+  "step_error_rate": 0.384
+ }
+}

@@ -1,0 +1,24 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# secrets
+.env
+.env.*
+*.env
+kaggle.json
+*token*
+*api_key*
+*apikey*
+*secret*
+*.pem
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# nested clone of Sinha et al. (ec.sinha re-clones it at the pinned commit d95e009)
+runs/paper_code_d95e009/

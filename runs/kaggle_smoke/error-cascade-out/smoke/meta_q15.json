@@ -1,0 +1,48 @@
+{
+ "model": "q15",
+ "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+ "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "gates": {
+  "render": {
+   "pass": true,
+   "system_exact_incl_trailing_newlines": true,
+   "system_verbatim_up_to_trailing_whitespace": true,
+   "all_keys_present": true,
+   "n_answers": true
+  },
+  "length_k8_vs_clean": {
+   "c_self_k8": {
+    "rel_diff_of_means": 0.002104675930621813,
+    "mean_rel_diff_per_sample": 0.002465954968062752,
+    "max_rel_diff_per_sample": 0.006663249615581753,
+    "mean_abs_token_diff": 4.85,
+    "within_1pct": true
+   }
+  }
+ },
+ "timings_s": {
+  "inject_q15_a_clean.jsonl": 11.660481214523315,
+  "inject_q15_c_self_k8.jsonl": 11.058735370635986,
+  "phase_smoke": 96.66905498504639
+ },
+ "paper_code_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "runs": [
+  {
+   "phase": "smoke",
+   "started": "2026-11-28 19:34:22"
+  }
+ ],
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   151643,
+   151645
+  ]
+ },
+ "freerun": {
+  "rollouts": 20,
+  "pool_size": 985,
+  "step_error_rate": 0.985
+ }
+}

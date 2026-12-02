@@ -1,0 +1,63 @@
+{
+ "model": "q7",
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   151643,
+   151645
+  ],
+  "tensor_parallel_size": 2,
+  "engine_kwargs": {
+   "disable_custom_all_reduce": true,
+   "enforce_eager": true
+  }
+ },
+ "n": 40,
+ "rollouts": 20,
+ "render_gate": {
+  "pass": true,
+  "system_exact_incl_trailing_newlines": true,
+  "system_verbatim_up_to_trailing_whitespace": true,
+  "all_keys_present": true,
+  "n_answers": true
+ },
+ "t07": {
+  "think_tag_outputs": 0,
+  "outputs_checked_for_think": 1080,
+  "temperature": 0.7,
+  "clean_new_error": 0.325,
+  "clean_new_error_ci": [
+   0.175,
+   0.475
+  ],
+  "clean_format_failure": 0.0,
+  "turn0_accuracy": 0.775,
+  "freerun_step_accuracy": 0.546,
+  "freerun_natural_errors": 378,
+  "clean_prompt_tok_per_s": 2034.0986917455216,
+  "freerun_prompt_tok_per_s": 24487.316077468546
+ },
+ "greedy": {
+  "think_tag_outputs": 0,
+  "outputs_checked_for_think": 1080,
+  "temperature": 0.0,
+  "clean_new_error": 0.275,
+  "clean_new_error_ci": [
+   0.15,
+   0.425
+  ],
+  "clean_format_failure": 0.0,
+  "turn0_accuracy": 0.825,
+  "freerun_step_accuracy": 0.616,
+  "freerun_natural_errors": 375,
+  "clean_prompt_tok_per_s": 49911.547857348516,
+  "freerun_prompt_tok_per_s": 27851.11725447917
+ },
+ "estimate": {
+  "injection_prompt_tokens": 16418360,
+  "freerun_prompt_tokens_approx": 7331502,
+  "full_run_hours": 2.475268082687041,
+  "note": "from this model's measured throughput at n=40 (conservative: the full run batches 400 prompts)"
+ }
+}

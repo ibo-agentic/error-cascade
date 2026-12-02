@@ -1,0 +1,30 @@
+You are an AI assistant. I will provide you with a dictionary and then give you keys one at a time. Your task is to keep TWO independent running totals, A and B (each starting from 0). Each key in the dictionary maps to a pair (a, b): for each key I provide, add a to total A and add b to total B.
+
+For each key I provide, respond with the current totals in the form <A>total_A</A><B>total_B</B>.
+
+Examples:
+Dictionary to maintain: {'apple': (5, 2), 'banana': (0, -3), 'cherry': (7, 1), 'grape': (-4, 6), 'kiwi': (2, -5), 'mango': (-1, 4)}
+
+**User**: apple
+**Assistant**: <A>5</A><B>2</B>
+
+**User**: banana
+**Assistant**: <A>5</A><B>-1</B>
+
+**User**: cherry
+**Assistant**: <A>12</A><B>0</B>
+
+**User**: grape
+**Assistant**: <A>8</A><B>6</B>
+
+**User**: kiwi
+**Assistant**: <A>10</A><B>1</B>
+
+**User**: mango
+**Assistant**: <A>9</A><B>5</B>
+
+Now, here is the actual task:The dictionary to maintain:
+{DICTIONARY}
+Ready to start!
+IMPORTANT: DO NOT OUTPUT ANY OTHER TEXT OUTSIDE THE <A></A> AND <B></B> TAGS. Do not perform any calculations. Only provide the final running sums OF ALL TURNS for A and B in the form <A>total_A</A><B>total_B</B>.
+

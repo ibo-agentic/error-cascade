@@ -1,0 +1,53 @@
+{
+ "model": "p35",
+ "repo": "microsoft/Phi-3.5-mini-instruct",
+ "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+ "gates": {
+  "headroom_render": {
+   "pass": true,
+   "system_exact_incl_trailing_newlines": true,
+   "system_verbatim_up_to_trailing_whitespace": true,
+   "all_keys_present": true,
+   "n_answers": true
+  }
+ },
+ "timings_s": {
+  "phase_headroom": 1850.9886729717255
+ },
+ "paper_code_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "runs": [
+  {
+   "phase": "headroom",
+   "started": "2026-11-29 01:41:52"
+  }
+ ],
+ "vllm_attempts": [
+  {
+   "engine_kwargs": {},
+   "ok": true
+  }
+ ],
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   32000,
+   32001,
+   32007
+  ],
+  "tensor_parallel_size": 1,
+  "engine_kwargs": {}
+ },
+ "t07_freerun": {
+  "rollouts": 20,
+  "pool_size": 875,
+  "temperature": 0.7,
+  "step_error_rate": 0.946
+ },
+ "greedy_freerun": {
+  "rollouts": 20,
+  "pool_size": 899,
+  "temperature": 0.0,
+  "step_error_rate": 0.934
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "build_id": "1c70c3b20ba5421bf1d954835268722742162a0a23a6927f8d377eac275de195",
+ "complete": true,
+ "decision_sha256": "2c425b8b61c5ff039e63dc4915487492810e981a35ab4b5eae2305ad0859452f",
+ "files": {
+  "engine_q14a.json": "ce460942b0a93df0c093791bb5673c717b90d821871b9bd6342341c016d1d1f8",
+  "engine_q7.json": "ce460942b0a93df0c093791bb5673c717b90d821871b9bd6342341c016d1d1f8",
+  "engine_qw3_14a.json": "ce460942b0a93df0c093791bb5673c717b90d821871b9bd6342341c016d1d1f8",
+  "freerun_q14a.jsonl": "8064555e11d744ba2b0883d07c1414337702e59cd8e0025550d14f6cb42a9350",
+  "freerun_q7.jsonl": "fcd3f06ee8c11bed5e35040f918fa21432bb631a18f7a0dd97584be5540eb6b9",
+  "freerun_qw3_14a.jsonl": "a129b50034457db30e6046ec2c529f99fad6a3c5b68bce13da3a6f7ca291572e",
+  "inject_q14a_a_clean.jsonl": "497029c5bb48a67d83c0b2ebcd3729d78d5c2303cb20cb111810947a118dfa1a",
+  "inject_q14a_b_pad25.jsonl": "39b4faa88317b07c4d3a81f511833da550d68329220f5f16643d85dc616b9765",
+  "inject_q14a_b_pad50.jsonl": "33ce6c34da721f3d567ad8e1d09909a186f0df0d57d94983b72f3f22a83be0b6",
+  "inject_q14a_b_pad8.jsonl": "93197402dd9ed042070ced1f28f0a4b32d0821c305250f615079628f04c6be98",
+  "inject_q14a_c_self_k1.jsonl": "2937e5a56c5e42dd5886d2d05afc03ef55dd74bec53227e2e49f9f000e9cc293",
+  "inject_q14a_c_self_k2.jsonl": "741a1294dc88879bdbbabaa88436fbce1e57e738dbb8965a897b8dea8a316b1e",
+  "inject_q14a_c_self_k4.jsonl": "a7b931e4032471040696d01adfc7965e4e6cf763fe702f0ca6df0042f6cb3f41",
+  "inject_q14a_c_self_k8.jsonl": "44c0e1cecf2384186dc86ed63508f09fe170d8aef7366609f37c95b4dfa3cd8a",
+  "inject_q14a_d_foreign_k1.jsonl": "5349bef5a3d12b9ebe623eb8fbfcbb7c5cb93fc7e6c5ecf2a744ad9b437d9ffb",
+  "inject_q14a_d_foreign_k2.jsonl": "20b82ee2cb6b58554900573bb002b6b0fe280704c10d2f5609dfee757e0f7df6",
+  "inject_q14a_d_foreign_k4.jsonl": "3cd119d9ab4a67a81fab8a4428eed51eeb7d93ddf483d38d52efa519058687e5",
+  "inject_q14a_d_foreign_k8.jsonl": "5e1946835a6a06b35eec00bf3a7f8e95fa7bc6f4888b1e0d14d27b19ddf7f0f2",
+  "inject_q14a_e_random_k1.jsonl": "1f3675a8112bc15b5e9585a9a3644e75fecddddd7e94adf4899817635a46db59",
+  "inject_q14a_e_random_k2.jsonl": "e6eead6b27588b5b6d218c63c26700e69d9733e3f98d2e65f7701df9f7f5f894",
+  "inject_q14a_e_random_k4.jsonl": "d906d0da896e5646a03dc5b0740882c447e60372865343423d6815a5134b3a6c",
+  "inject_q14a_e_random_k8.jsonl": "50cc5c4c50627cff7825aaa533567038d3a1c590f7953a5015188326565048fc",
+  "inject_q14a_f_self_k4_first10.jsonl": "fe0be2561823a41713e4a6b7b83e1bba4b8221f4cfb4fba5141992b49a11716a",
+  "inject_q14a_f_self_k4_last5.jsonl": "c7d2e45bc33bca13acc7a4938228d4b4684488b9364b9c189b3e90f298cd0f90",
+  "inject_q14a_g_alt_a_clean.jsonl": "cd1bebe215b22dd108bdcd7969d661f72448fc50d6b6774591c654c68ee76b7c",
+  "inject_q14a_g_alt_c_self_k4.jsonl": "272153f83864be09c10be1195dbb5dabecf2ea34e0ecc864addfb560381fff3e",
+  "inject_q7_a_clean.jsonl": "05983c7ea9117e2eb4290684212d2ed74e0a9883149dac14605b57af1e9c3ec2",
+  "inject_q7_b_pad25.jsonl": "90fe9b466213cdc693dac4e5fdb94d91af38d03cfb461b5c671cf19199591b9c",
+  "inject_q7_b_pad50.jsonl": "bb4967c6a33f6afb4fc62fca6933a21d00c20a24532f596723b5eeecb7ad20dc",
+  "inject_q7_b_pad8.jsonl": "32fc8c20cc3c167df89fa217e8c3bce4a355fcc57475a8242cbb725991ca28b2",
+  "inject_q7_c_self_k1.jsonl": "ef66f7def3011dc8b41aef27832a684f481184ae892674b729dbe5fca45b3a2b",
+  "inject_q7_c_self_k2.jsonl": "512fdacf78bbb2283eb116ae1ba21d91032e6f5eea3617e215fae931c7ff032e",
+  "inject_q7_c_self_k4.jsonl": "c86f08d600f26c3e00450f58889361e097b8160a65d1d6e17c339db3756a9dce",
+  "inject_q7_c_self_k8.jsonl": "8ec8dd3f37f22a2ad330a7e9b3aab6dc82ac3f95f6b7db018f42da32cebd58e8",
+  "inject_q7_d_foreign_k1.jsonl": "2424635f9bb128077baaf05d06f70f205afd0e165c220027c854745631110a1d",
+  "inject_q7_d_foreign_k2.jsonl": "724ddbafce25021dd47cfc0c7b26ae87c6f34e2fe54b9e8faee9b364789a5d02",
+  "inject_q7_d_foreign_k4.jsonl": "933fd3ea3339633d318bd473e15819e1c83c6acd960f4bd48ccee23cf5436b1f",
+  "inject_q7_d_foreign_k8.jsonl": "bb2a625f9977d96490fc5788e062620fb540d357086aaf6630b2c0cfe425e1eb",
+  "inject_q7_e_random_k1.jsonl": "604b89b22030a9f9a3e79acb8bd865cf54eac18611215ded0e630000284a5424",
+  "inject_q7_e_random_k2.jsonl": "6441a1d28b835ccfec251483f871c86da13743cf74a9065cff936ac6a933abcd",
+  "inject_q7_e_random_k4.jsonl": "b4e889c37b1d12321cd7e94514f759a6580e6b13fd4620f97d6cf124282d9b19",
+  "inject_q7_e_random_k8.jsonl": "0d6f0c9185d6bb98bc3c8bc05927782b46f4c93b393369973d00daed3e18764e",
+  "inject_q7_f_self_k4_first10.jsonl": "a863c3e88f913fd5b8447e42c6dc18f9c137f375a85d8fb35b340e480909be19",
+  "inject_q7_f_self_k4_last5.jsonl": "865bf79234a42add8849f1b1aa0cabb600cc8fbf28f8121327320ec71d1befc6",
+  "inject_q7_g_alt_a_clean.jsonl": "bae8af604a2347f8968b6c9f083ca9287238928c5ca4af7743217e29e193414b",
+  "inject_q7_g_alt_c_self_k4.jsonl": "a6b6e61f7f76d22457804d467701410f8465fbad1f3f519ef8aa960de88dddd3",
+  "inject_qw3_14a_a_clean.jsonl": "5a5ac65d65188e5ee684bdf528a49f5ca656cc202c6718c5da0a1e2edd69c896",
+  "inject_qw3_14a_b_pad25.jsonl": "58f8ab2c70675d18023b90315636f5f6df757ab8bc14008c9d9595ab4e06c6cc",
+  "inject_qw3_14a_b_pad50.jsonl": "0332581f82ce71a4d77a2bb57e7242b0c701a945eec9bf3969f8490e15f7354c",
+  "inject_qw3_14a_b_pad8.jsonl": "072680286d3052339a9c29a42872cd86db01828c7a36de45478512e4d2f3520a",
+  "inject_qw3_14a_c_self_k1.jsonl": "3688b8d82db97aa1672a335a5ec48bff2ed16337ebd68a0758f7ae4eeaa3b8f1",
+  "inject_qw3_14a_c_self_k2.jsonl": "af6b3c0d47dc95c0f0e1532a435ba0c25b110cac21058c48d952c684973fe05c",
+  "inject_qw3_14a_c_self_k4.jsonl": "7118bd289269cc54082506daa6b61af0efa6142764a5c161a25965f023a5404f",
+  "inject_qw3_14a_c_self_k8.jsonl": "d6faf034861d5b91423c9b307455b5c860aae90620aa79ec2b823bc0488f930f",
+  "inject_qw3_14a_d_foreign_k1.jsonl": "c17920989eba362a5ad4951a7fe845d3637c541316bd5d6af8d873ae7fb7e333",
+  "inject_qw3_14a_d_foreign_k2.jsonl": "78a5ff6de13d158a7db6d2ca82d0670099e058da63eb047cb677d0ae9fbb1aad",
+  "inject_qw3_14a_d_foreign_k4.jsonl": "fc531313dec0fc01c14f17104a573d1701cc3012da46b1e9e5b90308ef9be685",
+  "inject_qw3_14a_d_foreign_k8.jsonl": "ebd9245ba5d2b520746222f51779a9c7b1eead031ba385389f423ed9a30bf0b3",
+  "inject_qw3_14a_e_random_k1.jsonl": "38a43d2987bd71ee6faf23fdc2cc0e4e5936695fac5068bf02b8420d24a67a28",
+  "inject_qw3_14a_e_random_k2.jsonl": "48b49ef5272fe7c87018c007adb4b628c3e0fcafb40973af1a512cddfcb9025b",
+  "inject_qw3_14a_e_random_k4.jsonl": "ae446e313bb583f53d3bcb5874d16a85239b17f2527f3e534bef6b667bc5fe58",
+  "inject_qw3_14a_e_random_k8.jsonl": "a160fe4bb41ca746bba51f5b2b3853a9834a6d5a7740bb4069ff4f91c13b372d",
+  "inject_qw3_14a_f_self_k4_first10.jsonl": "de5cda7489886f0e42f507cc78aca3e8d76f9b4958c54f0907d920501b2cce72",
+  "inject_qw3_14a_f_self_k4_last5.jsonl": "712af0b67863af99d1088ccfed1f4d3da259595a11935943abdb7cbe53d87187",
+  "inject_qw3_14a_g_alt_a_clean.jsonl": "2b85a8613cbc4ac4661cd1a94e526349f0988cfc441f48050488df8ab344be4a",
+  "inject_qw3_14a_g_alt_c_self_k4.jsonl": "09f2504ea2ca900ccf1d2d5b6fd0c0ef4bb5e1a8a9220b30fc6e7b9d469de7e4",
+  "meta_q14a.json": "cf963240162c568b55b889dbcaa526ed510932ded736875e924ca55bf28f7dcc",
+  "meta_q7.json": "064af5e45bcebc34dac7526a3291cfca520e00b0a61f920d939a9a36dfa2988e",
+  "meta_qw3_14a.json": "ebe2e07217201b81f4532b70525b0b621f955463828c473a9183cc21644410a6",
+  "pool_q14a.json": "5067373ebd43aca3386893503c460f459e1be50a18a1962958a897192f2ecdd1",
+  "pool_q7.json": "43d0fafe0c960d163c62d75640191a1cf0b90bfe5a4ffaa39fa44464f42a92e7",
+  "pool_qw3_14a.json": "400491e09114225a4eeaa149411fcb88b7ca07494e573d723e0fde043a432f4d"
+ },
+ "foreign_pools_sha256": "bae2e5f2f531b0b83dfa37c0c8a944371114177db799ab3941227170a3cff740",
+ "gpu": "['Tesla T4', 'Tesla T4']",
+ "models": [
+  "q7",
+  "q14a",
+  "qw3_14a"
+ ],
+ "sources": [
+  {
+   "failures": [],
+   "folder": "runs\\team_q7\\error-cascade-out",
+   "models": [
+    "q7"
+   ]
+  },
+  {
+   "failures": [],
+   "folder": "runs\\team_q14a\\error-cascade-out",
+   "models": [
+    "q14a"
+   ]
+  },
+  {
+   "failures": [],
+   "folder": "runs\\team_qw3_14a\\error-cascade-out",
+   "models": [
+    "qw3_14a"
+   ]
+  }
+ ],
+ "vllm_version": "0.26.0"
+}

@@ -1,0 +1,295 @@
+{
+ "rule": "A10 (replaces the A8 reserve clause): decoding = greedy if its clean new-error rate is lower than at T 0.7 (point estimates), else T 0.7; every candidate is checked and is eligible if its clean new-error rate at the chosen decoding is <= 40%; main models = all eligible, capped at 4: the 4-subset with the largest size spread log(max/min parameters), ties -> lowest summed estimated full-run hours, ties -> candidate order; fewer than 3 main models -> no full run.",
+ "threshold": 0.4,
+ "slot4": "p35",
+ "rows": {
+  "q15": {
+   "decoding": "t07",
+   "clean_new_error": 0.95,
+   "eligible": false,
+   "by_decoding": {
+    "greedy": {
+     "clean_new_error": 0.975,
+     "clean_new_error_ci": [
+      0.925,
+      1.0
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.35,
+     "freerun_step_accuracy": 0.01
+    },
+    "t07": {
+     "clean_new_error": 0.95,
+     "clean_new_error_ci": [
+      0.875,
+      1.0
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.275,
+     "freerun_step_accuracy": 0.015
+    }
+   },
+   "think_tag_outputs": {
+    "greedy": 0,
+    "t07": 0
+   },
+   "estimated_full_run_hours": 1.6233074909781604
+  },
+  "q3": {
+   "decoding": "greedy",
+   "clean_new_error": 0.925,
+   "eligible": false,
+   "by_decoding": {
+    "greedy": {
+     "clean_new_error": 0.925,
+     "clean_new_error_ci": [
+      0.825,
+      1.0
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.05,
+     "freerun_step_accuracy": 0.073
+    },
+    "t07": {
+     "clean_new_error": 0.95,
+     "clean_new_error_ci": [
+      0.875,
+      1.0
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.05,
+     "freerun_step_accuracy": 0.059
+    }
+   },
+   "think_tag_outputs": {
+    "greedy": 0,
+    "t07": 0
+   },
+   "estimated_full_run_hours": 2.39857202096578
+  },
+  "q7": {
+   "decoding": "greedy",
+   "clean_new_error": 0.275,
+   "eligible": true,
+   "by_decoding": {
+    "greedy": {
+     "clean_new_error": 0.275,
+     "clean_new_error_ci": [
+      0.15,
+      0.425
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.825,
+     "freerun_step_accuracy": 0.616
+    },
+    "t07": {
+     "clean_new_error": 0.325,
+     "clean_new_error_ci": [
+      0.175,
+      0.475
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.775,
+     "freerun_step_accuracy": 0.546
+    }
+   },
+   "think_tag_outputs": {
+    "greedy": 0,
+    "t07": 0
+   },
+   "estimated_full_run_hours": 2.475268082687041
+  },
+  "p35": {
+   "decoding": "greedy",
+   "clean_new_error": 0.95,
+   "eligible": false,
+   "by_decoding": {
+    "greedy": {
+     "clean_new_error": 0.95,
+     "clean_new_error_ci": [
+      0.875,
+      1.0
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.7,
+     "freerun_step_accuracy": 0.066
+    },
+    "t07": {
+     "clean_new_error": 0.975,
+     "clean_new_error_ci": [
+      0.925,
+      1.0
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.675,
+     "freerun_step_accuracy": 0.054
+    }
+   },
+   "think_tag_outputs": {
+    "greedy": 0,
+    "t07": 0
+   },
+   "estimated_full_run_hours": 5.8562451008576035
+  },
+  "q14a": {
+   "decoding": "t07",
+   "clean_new_error": 0.225,
+   "eligible": true,
+   "by_decoding": {
+    "greedy": {
+     "clean_new_error": 0.225,
+     "clean_new_error_ci": [
+      0.1,
+      0.35
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.7,
+     "freerun_step_accuracy": 0.697
+    },
+    "t07": {
+     "clean_new_error": 0.225,
+     "clean_new_error_ci": [
+      0.1,
+      0.35
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 0.7,
+     "freerun_step_accuracy": 0.667
+    }
+   },
+   "think_tag_outputs": {
+    "greedy": 0,
+    "t07": 0
+   },
+   "estimated_full_run_hours": 4.97903666887438
+  },
+  "qw3_8b": {
+   "decoding": "t07",
+   "clean_new_error": 0.6,
+   "eligible": false,
+   "by_decoding": {
+    "greedy": {
+     "clean_new_error": 0.6,
+     "clean_new_error_ci": [
+      0.45,
+      0.75
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 1.0,
+     "freerun_step_accuracy": 0.436
+    },
+    "t07": {
+     "clean_new_error": 0.6,
+     "clean_new_error_ci": [
+      0.45,
+      0.75
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 1.0,
+     "freerun_step_accuracy": 0.433
+    }
+   },
+   "think_tag_outputs": {
+    "greedy": 0,
+    "t07": 0
+   },
+   "estimated_full_run_hours": 3.274799630885342
+  },
+  "qw3_14a": {
+   "decoding": "t07",
+   "clean_new_error": 0.2,
+   "eligible": true,
+   "by_decoding": {
+    "greedy": {
+     "clean_new_error": 0.2,
+     "clean_new_error_ci": [
+      0.075,
+      0.325
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 1.0,
+     "freerun_step_accuracy": 0.724
+    },
+    "t07": {
+     "clean_new_error": 0.2,
+     "clean_new_error_ci": [
+      0.075,
+      0.325
+     ],
+     "clean_format_failure": 0.0,
+     "turn0_accuracy": 1.0,
+     "freerun_step_accuracy": 0.731
+    }
+   },
+   "think_tag_outputs": {
+    "greedy": 0,
+    "t07": 0
+   },
+   "estimated_full_run_hours": 4.586528256768422
+  }
+ },
+ "eligible": [
+  "q7",
+  "q14a",
+  "qw3_14a"
+ ],
+ "main_models": [
+  "q7",
+  "q14a",
+  "qw3_14a"
+ ],
+ "dropped_by_cap": [],
+ "decoding": {
+  "q7": "greedy",
+  "q14a": "t07",
+  "qw3_14a": "t07"
+ },
+ "full_run_allowed": true,
+ "parity": {
+  "q15": {
+   "by_kind": {
+    "turn0": {
+     "n": 40,
+     "raw_agreement": 1.0,
+     "parsed_agreement": 1.0,
+     "accuracy_vllm": 0.35,
+     "accuracy_hf": 0.35
+    },
+    "clean": {
+     "n": 40,
+     "raw_agreement": 0.975,
+     "parsed_agreement": 0.975,
+     "accuracy_vllm": 0.025,
+     "accuracy_hf": 0.025
+    }
+   },
+   "flag": false,
+   "max_disagreement": 0.1
+  },
+  "q3": {
+   "by_kind": {
+    "turn0": {
+     "n": 40,
+     "raw_agreement": 1.0,
+     "parsed_agreement": 1.0,
+     "accuracy_vllm": 0.05,
+     "accuracy_hf": 0.05
+    },
+    "clean": {
+     "n": 40,
+     "raw_agreement": 0.975,
+     "parsed_agreement": 0.975,
+     "accuracy_vllm": 0.075,
+     "accuracy_hf": 0.075
+    }
+   },
+   "flag": false,
+   "max_disagreement": 0.1
+  }
+ },
+ "parity_flagged": [],
+ "slot4_reason": {
+  "flag": "phi",
+  "hf_token": false
+ }
+}

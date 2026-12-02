@@ -1,0 +1,26 @@
+{
+ "model": "q3",
+ "repo": "Qwen/Qwen2.5-3B-Instruct",
+ "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+ "gates": {},
+ "timings_s": {
+  "phase_parity": 58.4315505027771
+ },
+ "paper_code_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "runs": [
+  {
+   "phase": "parity",
+   "started": "2026-11-29 01:27:19"
+  }
+ ],
+ "backend": {
+  "name": "hf",
+  "version": "5.20.2",
+  "stop_token_ids": [
+   151643,
+   151645
+  ],
+  "sampling": "own loop, per-sample torch.Generator",
+  "reason": "A10 parity check"
+ }
+}

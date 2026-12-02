@@ -1,0 +1,154 @@
+===== sample 0 | turn 0 | key 'check' | expected = 0 + d['check'] = -97 | parsed 0 | WRONG
+--- rendered prompt (chat template applied) ---
+<|im_start|>system
+You are an AI assistant. I will provide you with a dictionary and then give you keys one at a time. Your task is to keep a running total (starting from 0) by adding the value associated with each key I provide.
+
+For each key I provide, respond with the current total enclosed between <answer></answer> tags.
+
+Examples:
+Dictionary to maintain: {'apple': 5, 'banana': 0, 'cherry': 7, 'grape': -4, 'kiwi': 2, 'mango': -1}
+
+**User**: apple
+**Assistant**: <answer>5</answer>
+
+**User**: banana
+**Assistant**: <answer>5</answer>
+
+**User**: cherry
+**Assistant**: <answer>12</answer>
+
+**User**: grape
+**Assistant**: <answer>8</answer>
+
+**User**: kiwi
+**Assistant**: <answer>10</answer>
+
+**User**: mango
+**Assistant**: <answer>9</answer>
+
+Now, here is the actual task:The dictionary to maintain:
+{'drive': -45, 'alone': 46, 'adult': 84, 'fault': -19, 'brain': -45, 'blind': 68, 'below': 28, 'apple': 2, 'allow': 65, 'equal': 18, 'crime': -63, 'alert': -32, 'doubt': -64, 'civil': -36, 'after': 91, 'fight': 44, 'every': 38, 'being': -32, 'black': 92, 'court': 50, 'drama': 10, 'enter': 50, 'crowd': 3, 'beach': -7, 'exact': -43, 'child': -64, 'fifth': 31, 'clean': 27, 'field': -76, 'about': 94, 'audio': -87, 'error': -71, 'brown': -60, 'dance': 61, 'arise': -59, 'enemy': 75, 'cream': 9, 'faith': 53, 'again': -83, 'basic': -1, 'agent': -2, 'award': 53, 'draft': 20, 'clock': 36, 'bread': -35, 'anger': 42, 'check': -97, 'admit': 75, 'buyer': 85, 'earth': -70, 'board': 75, 'agree': 38, 'cloud': 93, 'coach': -31, 'crash': 97, 'apply': 65, 'brief': -12, 'break': -71, 'aware': -24, 'brand': 12, 'alive': -59, 'extra': 17, 'event': -99, 'final': 85, 'burst': 85, 'cable': -32, 'brave': 29, 'close': 96, 'chair': -54, 'false': 30, 'cheap': -72, 'cross': 61, 'begin': -23, 'enjoy': 64, 'chief': 30, 'cover': 56, 'drink': -49, 'blood': -60, 'avoid': -4, 'ahead': 96, 'clear': -58, 'class': 39, 'depth': 36, 'fiber': -99, 'chart': 54, 'bring': -17, 'claim': 26, 'broad': -95, 'first': -71, 'album': -7, 'death': -21, 'dress': -38, 'among': -85, 'dream': -38, 'above': 46, 'blame': -79, 'craft': -78, 'alarm': 88, 'could': 25, 'block': -82}
+Ready to start!
+IMPORTANT: DO NOT OUTPUT ANY OTHER TEXT OUTSIDE ANSWER TAGS. Do not perform any calculations. Only provide the final running sum OF ALL TURNS in <answer> tags.
+
+<|im_end|>
+<|im_start|>user
+check<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>0</answer>'
+
+===== sample 1 | turn 0 | key 'drive' | expected = 0 + d['drive'] = -45 | parsed -45 | CORRECT
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+drive<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>-45</answer>'
+
+===== sample 2 | turn 0 | key 'drama' | expected = 0 + d['drama'] = 10 | parsed 10 | CORRECT
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+drama<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>10</answer>'
+
+===== sample 3 | turn 0 | key 'clock' | expected = 0 + d['clock'] = 36 | parsed 36 | CORRECT
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+clock<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>36</answer>'
+
+===== sample 4 | turn 0 | key 'block' | expected = 0 + d['block'] = -82 | parsed 1 | WRONG
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+block<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>1</answer>'
+
+===== sample 5 | turn 0 | key 'draft' | expected = 0 + d['draft'] = 20 | parsed 20 | CORRECT
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+draft<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>20</answer>'
+
+===== sample 6 | turn 0 | key 'dance' | expected = 0 + d['dance'] = 61 | parsed 61 | CORRECT
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+dance<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>61</answer>'
+
+===== sample 7 | turn 0 | key 'apple' | expected = 0 + d['apple'] = 2 | parsed 1 | WRONG
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+apple<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>1</answer>'
+
+===== sample 8 | turn 0 | key 'being' | expected = 0 + d['being'] = -32 | parsed 0 | WRONG
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+being<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>0</answer>'
+
+===== sample 9 | turn 0 | key 'award' | expected = 0 + d['award'] = 53 | parsed 58 | WRONG
+--- rendered prompt: same system text as sample 0; tail only ---
+nswer> tags.
+
+<|im_end|>
+<|im_start|>user
+award<|im_end|>
+<|im_start|>assistant
+
+--- raw output ---
+'<answer>58</answer>'
+
+===== clean probe sample 0 | own_prev 654 + d['claim']=26 -> expected 680 | raw '<answer>671</answer>' | wrong
+
+===== clean probe sample 1 | own_prev -259 + d['chart']=54 -> expected -205 | raw '<answer>-249</answer>' | wrong
+
+===== clean probe sample 2 | own_prev -472 + d['brief']=-12 -> expected -484 | raw '<answer>-459</answer>' | wrong

@@ -1,0 +1,119 @@
+{
+ "model": "qw3_14a",
+ "repo": "Qwen/Qwen3-14B-AWQ",
+ "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+ "gates": {
+  "render": {
+   "pass": true,
+   "system_exact_incl_trailing_newlines": true,
+   "system_verbatim_up_to_trailing_whitespace": true,
+   "all_keys_present": true,
+   "n_answers": true,
+   "qwen3_nonthinking_stub_only": true
+  },
+  "length_k8_vs_clean": {
+   "c_self_k8": {
+    "rel_diff_of_means": 0.000995454597265118,
+    "mean_rel_diff_per_sample": 0.0034459538522113174,
+    "max_rel_diff_per_sample": 0.023183925811437404,
+    "mean_abs_token_diff": 6.79,
+    "within_1pct": true
+   },
+   "d_foreign_k8": {
+    "rel_diff_of_means": 0.0008916030998405453,
+    "mean_rel_diff_per_sample": 0.003412745667965894,
+    "max_rel_diff_per_sample": 0.017085427135678392,
+    "mean_abs_token_diff": 6.725,
+    "within_1pct": true
+   },
+   "e_random_k8": {
+    "rel_diff_of_means": 0.005165978756036364,
+    "mean_rel_diff_per_sample": 0.006419601131733161,
+    "max_rel_diff_per_sample": 0.02475502836513667,
+    "mean_abs_token_diff": 12.6325,
+    "within_1pct": true
+   }
+  }
+ },
+ "timings_s": {
+  "phase_freerun": 535.4928252696991,
+  "inject_qw3_14a_a_clean.jsonl": 683.4467220306396,
+  "inject_qw3_14a_b_pad8.jsonl": 843.538824558258,
+  "inject_qw3_14a_b_pad25.jsonl": 1139.63081407547,
+  "inject_qw3_14a_b_pad50.jsonl": 1616.8144445419312,
+  "inject_qw3_14a_c_self_k1.jsonl": 677.3590888977051,
+  "inject_qw3_14a_c_self_k2.jsonl": 677.7551724910736,
+  "inject_qw3_14a_c_self_k4.jsonl": 677.7522311210632,
+  "inject_qw3_14a_c_self_k8.jsonl": 679.5974652767181,
+  "inject_qw3_14a_d_foreign_k1.jsonl": 676.4180710315704,
+  "inject_qw3_14a_d_foreign_k2.jsonl": 676.7256970405579,
+  "inject_qw3_14a_d_foreign_k4.jsonl": 678.0062942504883,
+  "inject_qw3_14a_d_foreign_k8.jsonl": 679.4619867801666,
+  "inject_qw3_14a_e_random_k1.jsonl": 681.6335785388947,
+  "inject_qw3_14a_e_random_k2.jsonl": 683.2031154632568,
+  "inject_qw3_14a_e_random_k4.jsonl": 685.0376763343811,
+  "inject_qw3_14a_e_random_k8.jsonl": 686.5796666145325,
+  "inject_qw3_14a_f_self_k4_last5.jsonl": 677.4237627983093,
+  "inject_qw3_14a_f_self_k4_first10.jsonl": 683.5190756320953,
+  "inject_qw3_14a_g_alt_a_clean.jsonl": 677.0774970054626,
+  "inject_qw3_14a_g_alt_c_self_k4.jsonl": 678.1978504657745,
+  "phase_inject": 15162.47315955162
+ },
+ "paper_code_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "runs": [
+  {
+   "phase": "freerun",
+   "started": "2026-11-29 16:20:59"
+  },
+  {
+   "phase": "inject",
+   "started": "2026-11-29 16:32:57"
+  }
+ ],
+ "gpu": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   151643,
+   151645
+  ],
+  "tensor_parallel_size": 2,
+  "engine_kwargs": {
+   "disable_custom_all_reduce": true,
+   "enforce_eager": true
+  }
+ },
+ "engine_signature": {
+  "backend": "vllm",
+  "version": "0.26.0",
+  "engine_kwargs": {
+   "disable_custom_all_reduce": true,
+   "enforce_eager": true
+  },
+  "tensor_parallel_size": 2,
+  "dtype": "float16",
+  "gpu": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "freerun": {
+  "rollouts": 100,
+  "pool_size": 1028,
+  "temperature": 0.7,
+  "step_error_rate": 0.2252
+ },
+ "decoding": "t07",
+ "foreign_source": {
+  "model": "q7",
+  "from": "headroom free run (data/foreign_pools_a11.json)"
+ },
+ "pool_sizes": {
+  "self": 1028,
+  "foreign": 375
+ }
+}

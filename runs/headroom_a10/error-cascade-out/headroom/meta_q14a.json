@@ -1,0 +1,65 @@
+{
+ "model": "q14a",
+ "repo": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+ "revision": "539535859b135b0244c91f3e59816150c8056698",
+ "gates": {
+  "headroom_render": {
+   "pass": true,
+   "system_exact_incl_trailing_newlines": true,
+   "system_verbatim_up_to_trailing_whitespace": true,
+   "all_keys_present": true,
+   "n_answers": true
+  }
+ },
+ "timings_s": {
+  "phase_headroom": 295.3581919670105
+ },
+ "paper_code_commit": "d95e00975cae702ba99f15ad3bbdf83cb0c2f848",
+ "runs": [
+  {
+   "phase": "headroom",
+   "started": "2026-11-29 02:15:44"
+  }
+ ],
+ "vllm_attempts": [
+  {
+   "engine_kwargs": {
+    "disable_custom_all_reduce": true
+   },
+   "ok": false,
+   "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+  },
+  {
+   "engine_kwargs": {
+    "disable_custom_all_reduce": true,
+    "enforce_eager": true
+   },
+   "ok": true
+  }
+ ],
+ "backend": {
+  "name": "vllm",
+  "version": "0.26.0",
+  "stop_token_ids": [
+   151643,
+   151645
+  ],
+  "tensor_parallel_size": 2,
+  "engine_kwargs": {
+   "disable_custom_all_reduce": true,
+   "enforce_eager": true
+  }
+ },
+ "t07_freerun": {
+  "rollouts": 20,
+  "pool_size": 333,
+  "temperature": 0.7,
+  "step_error_rate": 0.333
+ },
+ "greedy_freerun": {
+  "rollouts": 20,
+  "pool_size": 303,
+  "temperature": 0.0,
+  "step_error_rate": 0.303
+ }
+}

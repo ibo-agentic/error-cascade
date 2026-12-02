@@ -1,0 +1,83 @@
+===== stage 1c 2026-12-01 11:57:09 build 89ebb1b51b03f39995678e470db96e592a6dfadabc1f9d2ecb650fa779b7e4ba n 400
+11:57:22 vLLM engine start: tensor_parallel_size=2 {'disable_custom_all_reduce': True, 'enforce_eager': True}
+(EngineCore pid=167) INFO 12-01 11:58:06 [core.py:116] Initializing a V1 LLM engine (v0.26.0) with config: model='Qwen/Qwen3-8B', speculative_config=None, tokenizer='Qwen/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=b968826d9c46dd6066d109eabc6255188de91218, tokenizer_revision=b968826d9c46dd6066d109eabc6255188de91218, trust_remote_code=False, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=20261128, served_model_name=Qwen/Qwen3-8B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=167) WARNING 12-01 11:58:06 [multiproc_executor.py:1070] Reducing Torch parallelism from 2 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+(EngineCore pid=167) INFO 12-01 11:58:06 [multiproc_executor.py:140] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.19.2.2 (local), world_size=2, local_world_size=2
+(Worker pid=193) INFO 12-01 11:58:24 [parallel_state.py:1615] world_size=2 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:33941 backend=nccl
+(Worker pid=194) INFO 12-01 11:58:24 [parallel_state.py:1615] world_size=2 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:33941 backend=nccl
+(Worker pid=193) INFO 12-01 11:58:30 [pynccl.py:113] vLLM is using nccl==2.32.3
+(Worker pid=193) WARNING 12-01 11:58:31 [symm_mem.py:66] SymmMemCommunicator: Device capability 7.5 not supported, communicator is not available.
+(Worker pid=193) INFO 12-01 11:58:31 [cuda_communicator.py:264] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['NCCL_SYMM_MEM', 'QUICK_REDUCE', 'FLASHINFER', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=194) WARNING 12-01 11:58:31 [symm_mem.py:66] SymmMemCommunicator: Device capability 7.5 not supported, communicator is not available.
+(Worker pid=193) INFO 12-01 11:58:31 [parallel_state.py:1946] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=193) INFO 12-01 11:58:31 [gpu_worker.py:378] Using V2 Model Runner
+(Worker_TP1 pid=194) INFO 12-01 11:58:32 [model_runner.py:284] Loading model from scratch...
+(Worker_TP0 pid=193) INFO 12-01 11:58:32 [model_runner.py:284] Loading model from scratch...
+(Worker_TP1 pid=194) ERROR 12-01 11:58:32 [fa_utils.py:253] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+(Worker_TP0 pid=193) ERROR 12-01 11:58:33 [fa_utils.py:253] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+(Worker_TP0 pid=193) INFO 12-01 11:58:33 [cuda.py:482] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_TP0 pid=193) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(Worker_TP0 pid=193) INFO 12-01 11:59:48 [weight_utils.py:530] Time spent downloading weights for Qwen/Qwen3-8B: 74.831175 seconds
+(Worker_TP0 pid=193) INFO 12-01 11:59:48 [weight_utils.py:869] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 15.26 GiB. Available RAM: 25.27 GiB.
+(Worker_TP0 pid=193) INFO 12-01 11:59:48 [weight_utils.py:892] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(Worker_TP0 pid=193) 
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+(Worker_TP0 pid=193) 
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:06<00:25,  6.48s/it]
+(Worker_TP0 pid=193) 
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:14<00:22,  7.39s/it]
+(Worker_TP0 pid=193) 
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:24<00:17,  8.63s/it]
+(Worker_TP0 pid=193) 
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:35<00:09,  9.44s/it]
+(Worker_TP0 pid=193) 
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:40<00:00,  7.89s/it]
+(Worker_TP0 pid=193) 
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:40<00:00,  8.09s/it]
+(Worker_TP0 pid=193) 
+(Worker_TP0 pid=193) INFO 12-01 12:00:29 [default_loader.py:430] Loading weights took 40.44 seconds
+(Worker_TP0 pid=193) INFO 12-01 12:00:30 [model_runner.py:305] Model loading took 7.64 GiB and 118.051514 seconds
+(Worker_TP0 pid=193) WARNING 12-01 12:00:30 [topk_topp_sampler.py:62] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(Worker_TP1 pid=194) INFO 12-01 12:00:30 [model_runner.py:305] Model loading took 7.64 GiB and 118.172867 seconds
+(Worker_TP0 pid=193) INFO 12-01 12:00:42 [gpu_worker.py:560] Available KV cache memory: 4.85 GiB
+(EngineCore pid=167) INFO 12-01 12:00:42 [kv_cache_utils.py:2177] GPU KV cache size: 70,688 tokens
+(EngineCore pid=167) INFO 12-01 12:00:42 [kv_cache_utils.py:2178] Maximum concurrency for 8,192 tokens per request: 8.63x
+(Worker_TP0 pid=193) INFO 12-01 12:00:42 [cutedsl_warmup.py:101] Skipping CuTeDSL warmup because no compile units were requested.
+(Worker_TP0 pid=193) INFO 12-01 12:00:42 [gpu_worker.py:857] Free memory on device (14.35/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 7.64 GiB for weight, 0.6 GiB for peak activation, 0.01 GiB for non-torch memory, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=5054884557` (4.71 GiB) to fit into requested memory, or `--kv-cache-memory=6395272704` (5.96 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.85 GiB.
+(Worker_TP1 pid=194) INFO 12-01 12:00:42 [cutedsl_warmup.py:101] Skipping CuTeDSL warmup because no compile units were requested.
+(Worker_TP1 pid=194) INFO 12-01 12:00:42 [gpu_worker.py:857] Free memory on device (14.35/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 7.64 GiB for weight, 0.6 GiB for peak activation, 0.01 GiB for non-torch memory, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=5054884557` (4.71 GiB) to fit into requested memory, or `--kv-cache-memory=6395272704` (5.96 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.85 GiB.
+(Worker_TP1 pid=194) INFO 12-01 12:01:03 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=193) INFO 12-01 12:01:03 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=167) INFO 12-01 12:01:03 [core.py:347] init engine (profile, create kv cache, warmup model) took 33.27 s
+(EngineCore pid=167) INFO 12-01 12:01:06 [vllm.py:1109] Asynchronous scheduling is enabled.
+(EngineCore pid=167) WARNING 12-01 12:01:06 [vllm.py:1163] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore pid=167) WARNING 12-01 12:01:06 [vllm.py:1213] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=167) INFO 12-01 12:01:06 [kernel.py:295] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(EngineCore pid=167) INFO 12-01 12:01:06 [vllm.py:1392] Cudagraph is disabled under eager mode
+(EngineCore pid=167) INFO 12-01 12:01:06 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+12:01:06 BACKEND: vllm 0.26.0 {'disable_custom_all_reduce': True, 'enforce_eager': True} on ['Tesla T4', 'Tesla T4']
+12:01:07 p=0.0 render gate: {'system_verbatim': True, 'n_answers_ok': True, 'qwen3_nonthinking_stub_only': True, 'pass': True}
+(Worker_TP0 pid=193) WARNING 12-01 12:01:12 [jit_monitor.py:135] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=193) WARNING 12-01 12:01:25 [jit_monitor.py:135] Triton kernel JIT compilation during inference: _topk_topp_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_TP0 pid=193) WARNING 12-01 12:18:22 [jit_monitor.py:135] Triton kernel JIT compilation during inference: reduce_segments. This causes a latency spike; consider extending warmup to cover this shape/config.
+12:18:26 p=0.0: G1 acc 0.407, G2 acc 0.407, repairs 0, think-tag outputs 0 (1035s)
+12:18:26 p=0.1 render gate: {'system_verbatim': True, 'n_answers_ok': True, 'qwen3_nonthinking_stub_only': True, 'pass': True}
+12:35:39 p=0.1: G1 acc 0.388, G2 acc 0.365, repairs 0, think-tag outputs 0 (1029s)
+12:35:40 p=0.25 render gate: {'system_verbatim': True, 'n_answers_ok': True, 'qwen3_nonthinking_stub_only': True, 'pass': True}
+12:52:53 p=0.25: G1 acc 0.355, G2 acc 0.287, repairs 1, think-tag outputs 0 (1029s)
+12:52:54 p=0.5 render gate: {'system_verbatim': True, 'n_answers_ok': True, 'qwen3_nonthinking_stub_only': True, 'pass': True}
+13:10:11 p=0.5: G1 acc 0.338, G2 acc 0.185, repairs 3, think-tag outputs 0 (1033s)
+13:10:11 p=0.75 render gate: {'system_verbatim': True, 'n_answers_ok': True, 'qwen3_nonthinking_stub_only': True, 'pass': True}
+13:27:19 p=0.75: G1 acc 0.265, G2 acc 0.102, repairs 8, think-tag outputs 0 (1024s)
+13:27:20 p=1.0 render gate: {'system_verbatim': True, 'n_answers_ok': True, 'qwen3_nonthinking_stub_only': True, 'pass': True}
+13:44:28 p=1.0: G1 acc 0.228, G2 acc 0.035, repairs 11, think-tag outputs 0 (1024s)
+13:44:28 DONE stage 1c
+(EngineCore pid=167) INFO 12-01 13:44:28 [core.py:1313] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=167) INFO 12-01 13:44:28 [core.py:1432] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=167) INFO 12-01 13:44:28 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=167) INFO 12-01 13:44:28 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+(Worker_TP0 pid=193) INFO 12-01 13:44:28 [multiproc_executor.py:793] Parent process exited, terminating worker queues
+(EngineCore pid=167) INFO 12-01 13:44:28 [multiproc_executor.py:429] [shutdown] Executor: waiting for worker exit count=2
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown: {'/psm_d5bb4b05'}
+  warnings.warn(
+===== exit code 0 after 6447 s
