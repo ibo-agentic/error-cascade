@@ -1,0 +1,2985 @@
+{
+ "freeze": {
+  "frozen_check_problems": [],
+  "tag": "stage3-freeze-v1",
+  "tag_commit": "bdcb0542d8ba0c28244ee6df46f6596eb7bcd123",
+  "changed_since_tag": [],
+  "hashes": {
+   "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+   "analysis/combine_stage3.py": "8cc784b35a04406b8c51d389238118501e84303821fbbd127fddbd640568a94e",
+   "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+   "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+   "notebooks/build_stage3_notebook.py": "e6f8f4a26e2564ab51c450e181511b76c815e9439154e03ae2b57ff381cb7c38",
+   "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+   "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+   "data/contagion_switch_template.txt": "dc29f5429ada0b89a283cf9471153a339e5a9ca1883be8d6301ac8b0978adb4f",
+   "data/contagion_S1_template.txt": "869ac39f985ffb1b767c9dd1104a1ca26c99f7995b961c01402877441f12095f",
+   "data/contagion_S2_template.txt": "6635a10d03a56b457676e06d499718ca5437a46762e269d75a04a41fd3dff45b",
+   "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+   "results/stage3_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "2921c64a8fdeca7a740bc6c44fd79b96c8560487d43fe0eb95726e46299c09be"
+  },
+  "common_id": "60138d949fbca4f7de72131a5767814bdba4cc288758886693f11d41bf3a6d7d",
+  "raw_zip_sha256": {
+   "qwen3_8b": "35e8453f42551eb9ea188363be1eec7db65d81afa39ca9cf1d3b5062b79d6d17",
+   "llama31_8b": "23ffc1fb8418c888f60510313f877aab08f8e30905abced7b16d52dc97dec0d7",
+   "qwen25_7b": "6ae57d17d3a1c8abc0ffab0fdc918dd04e2bce9e1e7e250dd0cea29c55a3fcf1"
+  }
+ },
+ "integrity": {
+  "qwen3_8b": [
+   {
+    "pass": true,
+    "check": "sidecar checksums of manifest + every arm and pilot file",
+    "detail": "12 main + 3 pilot files"
+   },
+   {
+    "pass": true,
+    "check": "BUILD_ID 71dcc5e1 == frozen 71dcc5e1",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "COMMON_ID == frozen",
+    "detail": "60138d949fbc"
+   },
+   {
+    "pass": true,
+    "check": "status complete, part all",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "seeds inside the main block 813M..813,999,999 and none in the pilot range 814,000,000..814,099,999",
+    "detail": "2200 manifest seeds, 5200 record seeds, 0 pilot-range"
+   },
+   {
+    "pass": true,
+    "check": "seeds are the frozen ones",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "rows per arm == design",
+    "detail": "{'A0': 400, 'A1': 400, 'A2': 400, 'A3': 400, 'A0u': 400, 'A1u': 400, 'F0': 600, 'F1': 600, 'Nin0': 400, 'Nin1': 400, 'Nout0': 400, 'Nout1': 400}"
+   },
+   {
+    "pass": true,
+    "check": "parse-failure rate per arm (main) <= 20%",
+    "detail": "A0 0.0% A1 0.0% A2 0.0% A3 0.0% A0u 0.0% A1u 0.0% F0 0.0% F1 0.0% Nin0 0.0% Nin1 0.0% Nout0 0.0% Nout1 0.0%"
+   },
+   {
+    "pass": true,
+    "check": "sanity gate NOT triggered (parse failures <= 20% in every pilot arm; A0 >= 5% at some L)",
+    "detail": "max pilot parse-failure 0.0%; A0 acc by L {'100': 0.38}"
+   },
+   {
+    "pass": true,
+    "check": "no context-overflow guard events; every prompt + 1024 <= 8192",
+    "detail": "0 events; longest prompt 3275 tokens"
+   },
+   {
+    "pass": true,
+    "check": "model loaded == prereg",
+    "detail": "manifest Qwen/Qwen3-8B@b968826d; vLLM log Qwen/Qwen3-8B@b968826d"
+   },
+   {
+    "pass": true,
+    "check": "greedy, fp16, vLLM kwargs",
+    "detail": "vllm 0.26.0, ['Tesla T4', 'Tesla T4']"
+   },
+   {
+    "pass": true,
+    "check": "run.log exit code 0",
+    "detail": ""
+   }
+  ],
+  "llama31_8b": [
+   {
+    "pass": true,
+    "check": "sidecar checksums of manifest + every arm and pilot file",
+    "detail": "12 main + 9 pilot files"
+   },
+   {
+    "pass": true,
+    "check": "BUILD_ID bd10c0b1 == frozen bd10c0b1",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "COMMON_ID == frozen",
+    "detail": "60138d949fbc"
+   },
+   {
+    "pass": true,
+    "check": "status complete, part all",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "seeds inside the main block 813M..813,999,999 and none in the pilot range 814,000,000..814,099,999",
+    "detail": "2200 manifest seeds, 5200 record seeds, 0 pilot-range"
+   },
+   {
+    "pass": true,
+    "check": "seeds are the frozen ones",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "rows per arm == design",
+    "detail": "{'A0': 400, 'A1': 400, 'A2': 400, 'A3': 400, 'A0u': 400, 'A1u': 400, 'F0': 600, 'F1': 600, 'Nin0': 400, 'Nin1': 400, 'Nout0': 400, 'Nout1': 400}"
+   },
+   {
+    "pass": true,
+    "check": "parse-failure rate per arm (main) <= 20%",
+    "detail": "A0 0.0% A1 0.0% A2 0.0% A3 0.0% A0u 0.0% A1u 0.0% F0 0.0% F1 0.0% Nin0 0.0% Nin1 0.0% Nout0 0.0% Nout1 0.0%"
+   },
+   {
+    "pass": true,
+    "check": "sanity gate NOT triggered (parse failures <= 20% in every pilot arm; A0 >= 5% at some L)",
+    "detail": "max pilot parse-failure 0.0%; A0 acc by L {'100': 0.02, '75': 0.04, '50': 0.14}"
+   },
+   {
+    "pass": true,
+    "check": "no context-overflow guard events; every prompt + 1024 <= 8192",
+    "detail": "0 events; longest prompt 3524 tokens"
+   },
+   {
+    "pass": true,
+    "check": "model loaded == prereg",
+    "detail": "manifest meta-llama/Llama-3.1-8B-Instruct@0e9e39f2; vLLM log meta-llama/Llama-3.1-8B-Instruct@0e9e39f2"
+   },
+   {
+    "pass": true,
+    "check": "greedy, fp16, vLLM kwargs",
+    "detail": "vllm 0.26.0, ['Tesla T4', 'Tesla T4']"
+   },
+   {
+    "pass": true,
+    "check": "run.log exit code 0",
+    "detail": ""
+   }
+  ],
+  "qwen25_7b": [
+   {
+    "pass": true,
+    "check": "sidecar checksums of manifest + every arm and pilot file",
+    "detail": "12 main + 3 pilot files"
+   },
+   {
+    "pass": true,
+    "check": "BUILD_ID 309c5179 == frozen 309c5179",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "COMMON_ID == frozen",
+    "detail": "60138d949fbc"
+   },
+   {
+    "pass": true,
+    "check": "status complete, part all",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "seeds inside the main block 813M..813,999,999 and none in the pilot range 814,000,000..814,099,999",
+    "detail": "2200 manifest seeds, 5200 record seeds, 0 pilot-range"
+   },
+   {
+    "pass": true,
+    "check": "seeds are the frozen ones",
+    "detail": ""
+   },
+   {
+    "pass": true,
+    "check": "rows per arm == design",
+    "detail": "{'A0': 400, 'A1': 400, 'A2': 400, 'A3': 400, 'A0u': 400, 'A1u': 400, 'F0': 600, 'F1': 600, 'Nin0': 400, 'Nin1': 400, 'Nout0': 400, 'Nout1': 400}"
+   },
+   {
+    "pass": true,
+    "check": "parse-failure rate per arm (main) <= 20%",
+    "detail": "A0 0.0% A1 0.0% A2 0.0% A3 0.0% A0u 0.0% A1u 0.0% F0 0.0% F1 0.0% Nin0 0.0% Nin1 0.0% Nout0 0.0% Nout1 0.0%"
+   },
+   {
+    "pass": true,
+    "check": "sanity gate NOT triggered (parse failures <= 20% in every pilot arm; A0 >= 5% at some L)",
+    "detail": "max pilot parse-failure 0.0%; A0 acc by L {'100': 0.58}"
+   },
+   {
+    "pass": true,
+    "check": "no context-overflow guard events; every prompt + 1024 <= 8192",
+    "detail": "0 events; longest prompt 3271 tokens"
+   },
+   {
+    "pass": true,
+    "check": "model loaded == prereg",
+    "detail": "manifest Qwen/Qwen2.5-7B-Instruct@a09a3545; vLLM log Qwen/Qwen2.5-7B-Instruct@a09a3545"
+   },
+   {
+    "pass": true,
+    "check": "greedy, fp16, vLLM kwargs",
+    "detail": "vllm 0.26.0, ['Tesla T4', 'Tesla T4']"
+   },
+   {
+    "pass": true,
+    "check": "run.log exit code 0",
+    "detail": ""
+   }
+  ]
+ },
+ "per_model": {
+  "qwen3_8b": {
+   "model_key": "qwen3_8b",
+   "family": "qwen3",
+   "build_id": "71dcc5e1b17dca8420fd0543e601de11414742ae3575012ecb3186cdcdaf663b",
+   "build_ids": null,
+   "common_id": "60138d949fbca4f7de72131a5767814bdba4cc288758886693f11d41bf3a6d7d",
+   "L": 100,
+   "R": 20,
+   "headroom_marginal_L": false,
+   "headroom_marginal_R": false,
+   "frozen_hashes": {
+    "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+    "analysis/combine_stage3.py": "8cc784b35a04406b8c51d389238118501e84303821fbbd127fddbd640568a94e",
+    "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+    "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+    "notebooks/build_stage3_notebook.py": "e6f8f4a26e2564ab51c450e181511b76c815e9439154e03ae2b57ff381cb7c38",
+    "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+    "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+    "data/contagion_switch_template.txt": "dc29f5429ada0b89a283cf9471153a339e5a9ca1883be8d6301ac8b0978adb4f",
+    "data/contagion_S1_template.txt": "869ac39f985ffb1b767c9dd1104a1ca26c99f7995b961c01402877441f12095f",
+    "data/contagion_S2_template.txt": "6635a10d03a56b457676e06d499718ca5437a46762e269d75a04a41fd3dff45b",
+    "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+    "results/stage3_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "2921c64a8fdeca7a740bc6c44fd79b96c8560487d43fe0eb95726e46299c09be"
+   },
+   "frozen_problems": [],
+   "integrity_problems": [],
+   "notes": [
+    "Frozen analysis hashes: unchanged (frozen 2026-12-02 15:46:08 +0530)."
+   ],
+   "result": {
+    "family": "qwen3",
+    "n": {
+     "A0": 400,
+     "A1": 400,
+     "A2": 400,
+     "A3": 400,
+     "A0u": 400,
+     "A1u": 400,
+     "F0": 600,
+     "F1": 600,
+     "Nin0": 400,
+     "Nin1": 400,
+     "Nout0": 400,
+     "Nout1": 400
+    },
+    "acc_g1": {
+     "A0": 0.4225,
+     "A1": 0.33,
+     "A2": 0.355,
+     "A3": 0.355,
+     "A0u": 0.52,
+     "A1u": 0.42,
+     "F0": 0.22666666666666666,
+     "F1": 0.24,
+     "Nin0": 0.5875,
+     "Nin1": 0.2225,
+     "Nout0": 0.3325,
+     "Nout1": 0.445
+    },
+    "acc_g2": {
+     "A0": 0.4225,
+     "A1": 0.0175,
+     "A2": 0.2175,
+     "A3": 0.355,
+     "A0u": 0.52,
+     "A1u": 0.025,
+     "F0": 0.22666666666666666,
+     "F1": 0.24,
+     "Nin0": 0.5875,
+     "Nin1": 0.2225,
+     "Nout0": 0.3325,
+     "Nout1": 0.445
+    },
+    "claims": {
+     "S0": {
+      "description": "Sinha's effect exists (gate): A0 - A1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "A0",
+       "A1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.4225,
+      "acc_b": 0.33,
+      "only_a_correct": 67,
+      "only_b_correct": 30,
+      "p_value": 0.00021890976301036625,
+      "test": "exact McNemar",
+      "diff": 0.0925,
+      "diff_pp": 9.25,
+      "ci95": [
+       0.045,
+       0.14
+      ],
+      "ci90": [
+       0.0525,
+       0.1325
+      ],
+      "ci95_pp": [
+       4.5,
+       14.000000000000002
+      ],
+      "ci90_pp": [
+       5.25,
+       13.25
+      ],
+      "pass": false,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "FAIL"
+     },
+     "S1": {
+      "description": "Clean recent totals do not remove the drop: A0 - A3",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "A0",
+       "A3"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.4225,
+      "acc_b": 0.355,
+      "only_a_correct": 44,
+      "only_b_correct": 17,
+      "p_value": 0.0007299045109347684,
+      "test": "exact McNemar",
+      "diff": 0.0675,
+      "diff_pp": 6.75,
+      "ci95": [
+       0.03,
+       0.105
+      ],
+      "ci90": [
+       0.035,
+       0.0975
+      ],
+      "ci95_pp": [
+       3.0,
+       10.5
+      ],
+      "ci90_pp": [
+       3.5000000000000004,
+       9.75
+      ],
+      "pass": true,
+      "gated_by_S0": true,
+      "testable": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)"
+     },
+     "S1b": {
+      "description": "...and barely reduce it (secondary): A3 - A1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "A3",
+       "A1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.355,
+      "acc_b": 0.33,
+      "only_a_correct": 37,
+      "only_b_correct": 27,
+      "p_value": 0.2604354765766535,
+      "test": "exact McNemar",
+      "diff": 0.025,
+      "diff_pp": 2.5,
+      "ci95": [
+       -0.015,
+       0.065
+      ],
+      "ci90": [
+       -0.0075,
+       0.0575
+      ],
+      "ci95_pp": [
+       -1.5,
+       6.5
+      ],
+      "ci90_pp": [
+       -0.75,
+       5.75
+      ],
+      "pass": false,
+      "gated_by_S0": true,
+      "testable": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)"
+     },
+     "S2": {
+      "description": "The drop exists for never-seen target keys: A0u - A1u",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "A0u",
+       "A1u"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.52,
+      "acc_b": 0.42,
+      "only_a_correct": 70,
+      "only_b_correct": 30,
+      "p_value": 7.85013964559367e-05,
+      "test": "exact McNemar",
+      "diff": 0.1,
+      "diff_pp": 10.0,
+      "ci95": [
+       0.0525,
+       0.1475
+      ],
+      "ci90": [
+       0.06,
+       0.14
+      ],
+      "ci95_pp": [
+       5.25,
+       14.75
+      ],
+      "ci90_pp": [
+       6.0,
+       14.000000000000002
+      ],
+      "pass": true,
+      "gated_by_S0": true,
+      "testable": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)"
+     },
+     "S3": {
+      "description": "Far contagion is null: F0 - F1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "F0",
+       "F1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.22666666666666666,
+      "acc_b": 0.24,
+      "only_a_correct": 16,
+      "only_b_correct": 24,
+      "p_value": 0.26818725105476915,
+      "test": "exact McNemar",
+      "diff": -0.013333333333333334,
+      "diff_pp": -1.3333333333333335,
+      "ci95": [
+       -0.035,
+       0.006666666666666667
+      ],
+      "ci90": [
+       -0.03166666666666667,
+       0.0033333333333333335
+      ],
+      "ci95_pp": [
+       -3.5000000000000004,
+       0.6666666666666667
+      ],
+      "ci90_pp": [
+       -3.166666666666667,
+       0.33333333333333337
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S4": {
+      "description": "Correct own history works as a cache: Nin0 - Nout0",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "Nin0",
+       "Nout0"
+      ],
+      "design": "unpaired",
+      "n": [
+       400,
+       400
+      ],
+      "acc_a": 0.5875,
+      "acc_b": 0.3325,
+      "p_value": 5.836718245270259e-13,
+      "test": "Fisher exact",
+      "diff": 0.255,
+      "diff_pp": 25.5,
+      "ci95": [
+       0.1875,
+       0.32249999999999995
+      ],
+      "ci90": [
+       0.19999999999999996,
+       0.31000000000000005
+      ],
+      "ci95_pp": [
+       18.75,
+       32.24999999999999
+      ],
+      "ci90_pp": [
+       19.999999999999996,
+       31.000000000000007
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S5": {
+      "description": "Wrong history removes the cache: Nin0 - Nin1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "Nin0",
+       "Nin1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.5875,
+      "acc_b": 0.2225,
+      "only_a_correct": 151,
+      "only_b_correct": 5,
+      "p_value": 1.6334509634623737e-38,
+      "test": "exact McNemar",
+      "diff": 0.365,
+      "diff_pp": 36.5,
+      "ci95": [
+       0.315,
+       0.415
+      ],
+      "ci90": [
+       0.3225,
+       0.4075
+      ],
+      "ci95_pp": [
+       31.5,
+       41.5
+      ],
+      "ci90_pp": [
+       32.25,
+       40.75
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S6": {
+      "description": "...with no effect when there is no cache: Nout0 - Nout1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "Nout0",
+       "Nout1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.3325,
+      "acc_b": 0.445,
+      "only_a_correct": 20,
+      "only_b_correct": 65,
+      "p_value": 1.029887431251981e-06,
+      "test": "exact McNemar",
+      "diff": -0.1125,
+      "diff_pp": -11.25,
+      "ci95": [
+       -0.1575,
+       -0.07
+      ],
+      "ci90": [
+       -0.15,
+       -0.075
+      ],
+      "ci95_pp": [
+       -15.75,
+       -7.000000000000001
+      ],
+      "ci90_pp": [
+       -15.0,
+       -7.5
+      ],
+      "pass": false,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "FAIL"
+     }
+    },
+    "s0_gate_passed": false,
+    "A2_dose": {
+     "design": "paired",
+     "n": 400,
+     "acc_a": 0.4225,
+     "acc_b": 0.355,
+     "only_a_correct": 48,
+     "only_b_correct": 21,
+     "p_value": 0.0015503169494868645,
+     "test": "exact McNemar",
+     "diff": 0.0675,
+     "diff_pp": 6.75,
+     "ci95": [
+      0.0275,
+      0.1075
+     ],
+     "ci90": [
+      0.035,
+      0.1
+     ],
+     "ci95_pp": [
+      2.75,
+      10.75
+     ]
+    },
+    "fingerprint_Nin": {
+     "Nin1|all answers|total": {
+      "n": 400,
+      "observed": 0.1575,
+      "ci95": [
+       0.1225,
+       0.195
+      ],
+      "null_spec": {
+       "mean": 0.00674,
+       "p2.5": 0.0,
+       "p97.5": 0.015
+      },
+      "excess_spec": 0.15076,
+      "excess_spec_ci95": [
+       0.11576,
+       0.18826
+      ],
+      "null_off": {
+       "mean": 0.031097500000000004,
+       "p2.5": 0.0175,
+       "p97.5": 0.0475
+      },
+      "excess_off": 0.1264025,
+      "excess_off_ci95": [
+       0.0914025,
+       0.1639025
+      ]
+     },
+     "Nin1|all answers|alone": {
+      "n": 400,
+      "observed": 0.04,
+      "ci95": [
+       0.0225,
+       0.06
+      ],
+      "null_spec": {
+       "mean": 0.00176,
+       "p2.5": 0.0,
+       "p97.5": 0.0075
+      },
+      "excess_spec": 0.03824,
+      "excess_spec_ci95": [
+       0.020739999999999998,
+       0.05824
+      ],
+      "null_off": {
+       "mean": 0.005497500000000001,
+       "p2.5": 0.0,
+       "p97.5": 0.0125
+      },
+      "excess_off": 0.0345025,
+      "excess_off_ci95": [
+       0.017002499999999997,
+       0.054502499999999995
+      ]
+     },
+     "Nin1|G1 errors only|total": {
+      "n": 311,
+      "observed": 0.20257234726688103,
+      "ci95": [
+       0.1588785046728972,
+       0.24836601307189543
+      ],
+      "null_spec": {
+       "mean": 0.007009646302250804,
+       "p2.5": 0.0,
+       "p97.5": 0.01607717041800643
+      },
+      "excess_spec": 0.19556270096463022,
+      "excess_spec_ci95": [
+       0.15186885837064637,
+       0.24135636676964461
+      ],
+      "null_off": {
+       "mean": 0.0399967845659164,
+       "p2.5": 0.022508038585209004,
+       "p97.5": 0.06109324758842444
+      },
+      "excess_off": 0.16257556270096463,
+      "excess_off_ci95": [
+       0.11888172010698078,
+       0.20836922850597903
+      ]
+     },
+     "Nin1|G1 errors only|alone": {
+      "n": 311,
+      "observed": 0.05144694533762058,
+      "ci95": [
+       0.028125,
+       0.07717041800643087
+      ],
+      "null_spec": {
+       "mean": 0.002173633440514469,
+       "p2.5": 0.0,
+       "p97.5": 0.00964630225080386
+      },
+      "excess_spec": 0.04927331189710611,
+      "excess_spec_ci95": [
+       0.02595136655948553,
+       0.07499678456591641
+      ],
+      "null_off": {
+       "mean": 0.007070739549839228,
+       "p2.5": 0.0,
+       "p97.5": 0.01607717041800643
+      },
+      "excess_off": 0.04437620578778135,
+      "excess_off_ci95": [
+       0.02105426045016077,
+       0.07009967845659165
+      ]
+     },
+     "Nin0|all answers|total": {
+      "n": 400,
+      "observed": 0.005,
+      "ci95": [
+       0.0,
+       0.0125
+      ],
+      "null_spec": {
+       "mean": 0.007275,
+       "p2.5": 0.0,
+       "p97.5": 0.0175
+      },
+      "excess_spec": -0.002275,
+      "excess_spec_ci95": [
+       -0.007275,
+       0.0052250000000000005
+      ],
+      "null_off": {
+       "mean": 0.007945,
+       "p2.5": 0.0,
+       "p97.5": 0.0175
+      },
+      "excess_off": -0.0029450000000000006,
+      "excess_off_ci95": [
+       -0.007945,
+       0.004555
+      ]
+     },
+     "Nin0|all answers|alone": {
+      "n": 400,
+      "observed": 0.0025,
+      "ci95": [
+       0.0,
+       0.0075
+      ],
+      "null_spec": {
+       "mean": 0.001995,
+       "p2.5": 0.0,
+       "p97.5": 0.0075
+      },
+      "excess_spec": 0.0005050000000000002,
+      "excess_spec_ci95": [
+       -0.001995,
+       0.0055049999999999995
+      ],
+      "null_off": {
+       "mean": 0.0012075,
+       "p2.5": 0.0,
+       "p97.5": 0.005
+      },
+      "excess_off": 0.0012925,
+      "excess_off_ci95": [
+       -0.0012075,
+       0.0062924999999999995
+      ]
+     },
+     "Nin0|G1 errors only|total": {
+      "n": 165,
+      "observed": 0.012121212121212121,
+      "ci95": [
+       0.0,
+       0.031446540880503145
+      ],
+      "null_spec": {
+       "mean": 0.007363636363636363,
+       "p2.5": 0.0,
+       "p97.5": 0.024242424242424242
+      },
+      "excess_spec": 0.004757575757575758,
+      "excess_spec_ci95": [
+       -0.007363636363636363,
+       0.02408290451686678
+      ],
+      "null_off": {
+       "mean": 0.019260606060606058,
+       "p2.5": 0.0,
+       "p97.5": 0.04242424242424243
+      },
+      "excess_off": -0.007139393939393937,
+      "excess_off_ci95": [
+       -0.019260606060606058,
+       0.012185934819897087
+      ]
+     },
+     "Nin0|G1 errors only|alone": {
+      "n": 165,
+      "observed": 0.006060606060606061,
+      "ci95": [
+       0.0,
+       0.01948051948051948
+      ],
+      "null_spec": {
+       "mean": 0.002672727272727273,
+       "p2.5": 0.0,
+       "p97.5": 0.012121212121212121
+      },
+      "excess_spec": 0.003387878787878788,
+      "excess_spec_ci95": [
+       -0.002672727272727273,
+       0.01680779220779221
+      ],
+      "null_off": {
+       "mean": 0.0026666666666666666,
+       "p2.5": 0.0,
+       "p97.5": 0.012121212121212121
+      },
+      "excess_off": 0.003393939393939394,
+      "excess_off_ci95": [
+       -0.0026666666666666666,
+       0.016813852813852812
+      ]
+     },
+     "drop_explained": {
+      "nin0_minus_nin1": 0.365,
+      "copy_excess_nin1_minus_nin0_baseline": 0.1525,
+      "share": 0.4178082191780822
+     }
+    },
+    "offset_shape": {
+     "A1": {
+      "n_wrong_int": 268,
+      "median_abs": 22.0,
+      "share_abs_le_1": 0.09328358208955224,
+      "share_abs_2_10": 0.30597014925373134,
+      "share_abs_11_100": 0.5335820895522388,
+      "share_abs_gt_100": 0.06716417910447761,
+      "share_positive": 0.5149253731343284
+     },
+     "A2": {
+      "n_wrong_int": 258,
+      "median_abs": 21.5,
+      "share_abs_le_1": 0.12790697674418605,
+      "share_abs_2_10": 0.26744186046511625,
+      "share_abs_11_100": 0.562015503875969,
+      "share_abs_gt_100": 0.04263565891472868,
+      "share_positive": 0.5232558139534884
+     },
+     "A3": {
+      "n_wrong_int": 258,
+      "median_abs": 22.5,
+      "share_abs_le_1": 0.10077519379844961,
+      "share_abs_2_10": 0.2868217054263566,
+      "share_abs_11_100": 0.5581395348837209,
+      "share_abs_gt_100": 0.05426356589147287,
+      "share_positive": 0.5232558139534884
+     },
+     "A1u": {
+      "n_wrong_int": 232,
+      "median_abs": 14.0,
+      "share_abs_le_1": 0.15948275862068967,
+      "share_abs_2_10": 0.31896551724137934,
+      "share_abs_11_100": 0.4870689655172414,
+      "share_abs_gt_100": 0.034482758620689655,
+      "share_positive": 0.5646551724137931
+     },
+     "F1": {
+      "n_wrong_int": 456,
+      "median_abs": 31.0,
+      "share_abs_le_1": 0.08552631578947369,
+      "share_abs_2_10": 0.23684210526315788,
+      "share_abs_11_100": 0.5723684210526315,
+      "share_abs_gt_100": 0.10526315789473684,
+      "share_positive": 0.5328947368421053
+     },
+     "Nin1": {
+      "n_wrong_int": 311,
+      "median_abs": 10.0,
+      "share_abs_le_1": 0.09003215434083602,
+      "share_abs_2_10": 0.42765273311897106,
+      "share_abs_11_100": 0.45016077170418006,
+      "share_abs_gt_100": 0.03215434083601286,
+      "share_positive": 0.5594855305466238
+     },
+     "Nout1": {
+      "n_wrong_int": 222,
+      "median_abs": 23.5,
+      "share_abs_le_1": 0.11261261261261261,
+      "share_abs_2_10": 0.2972972972972973,
+      "share_abs_11_100": 0.536036036036036,
+      "share_abs_gt_100": 0.05405405405405406,
+      "share_positive": 0.4774774774774775
+     },
+     "A0": {
+      "n_wrong_int": 231,
+      "median_abs": 26.0,
+      "share_abs_le_1": 0.12987012987012986,
+      "share_abs_2_10": 0.26406926406926406,
+      "share_abs_11_100": 0.5541125541125541,
+      "share_abs_gt_100": 0.05194805194805195,
+      "share_positive": 0.5151515151515151
+     },
+     "Nin0": {
+      "n_wrong_int": 165,
+      "median_abs": 38.0,
+      "share_abs_le_1": 0.06060606060606061,
+      "share_abs_2_10": 0.23636363636363636,
+      "share_abs_11_100": 0.6242424242424243,
+      "share_abs_gt_100": 0.07878787878787878,
+      "share_positive": 0.5696969696969697
+     },
+     "Nout0": {
+      "n_wrong_int": 267,
+      "median_abs": 22.0,
+      "share_abs_le_1": 0.12359550561797752,
+      "share_abs_2_10": 0.2958801498127341,
+      "share_abs_11_100": 0.50187265917603,
+      "share_abs_gt_100": 0.07865168539325842,
+      "share_positive": 0.4681647940074906
+     }
+    },
+    "parse_failure_rate": {
+     "A0": 0.0,
+     "A1": 0.0,
+     "A2": 0.0,
+     "A3": 0.0,
+     "A0u": 0.0,
+     "A1u": 0.0,
+     "F0": 0.0,
+     "F1": 0.0,
+     "Nin0": 0.0,
+     "Nin1": 0.0,
+     "Nout0": 0.0,
+     "Nout1": 0.0
+    },
+    "think_tag_outputs": {
+     "A0": 0,
+     "A1": 0,
+     "A2": 0,
+     "A3": 0,
+     "A0u": 0,
+     "A1u": 0,
+     "F0": 0,
+     "F1": 0,
+     "Nin0": 0,
+     "Nin1": 0,
+     "Nout0": 0,
+     "Nout1": 0
+    },
+    "protocol_failures": 0,
+    "mean_prompt_tokens": {
+     "A0": 2975.1575,
+     "A1": 2975.0675,
+     "A2": 2975.125,
+     "A3": 2975.07,
+     "A0u": 2975.995,
+     "A1u": 2975.9725,
+     "F0": 3250.295,
+     "F1": 3246.53,
+     "Nin0": 3222.4575,
+     "Nin1": 3222.7075,
+     "Nout0": 3222.9025,
+     "Nout1": 3223.16
+    },
+    "max_prompt_tokens": {
+     "A0": 3055,
+     "A1": 3056,
+     "A2": 3055,
+     "A3": 3056,
+     "A0u": 3073,
+     "A1u": 3073,
+     "F0": 3271,
+     "F1": 3269,
+     "Nin0": 3240,
+     "Nin1": 3239,
+     "Nout0": 3241,
+     "Nout1": 3240
+    },
+    "source_turn_format_failures": {
+     "F0": 0,
+     "F1": 0,
+     "Nin0": 0,
+     "Nin1": 0,
+     "Nout0": 0,
+     "Nout1": 0
+    },
+    "noise_summary": {
+     "A0": 0.0,
+     "A1": 95.2025,
+     "A2": 47.6575,
+     "A3": 90.4225,
+     "A0u": 0.0,
+     "A1u": 95.355
+    }
+   }
+  },
+  "llama31_8b": {
+   "model_key": "llama31_8b",
+   "family": "llama",
+   "build_id": "bd10c0b109ffb259e5da0a6a5e910c34ae33dcdb2f10d1e2be6ff46773665639",
+   "build_ids": null,
+   "common_id": "60138d949fbca4f7de72131a5767814bdba4cc288758886693f11d41bf3a6d7d",
+   "L": 50,
+   "R": 40,
+   "headroom_marginal_L": true,
+   "headroom_marginal_R": true,
+   "frozen_hashes": {
+    "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+    "analysis/combine_stage3.py": "8cc784b35a04406b8c51d389238118501e84303821fbbd127fddbd640568a94e",
+    "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+    "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+    "notebooks/build_stage3_notebook.py": "e6f8f4a26e2564ab51c450e181511b76c815e9439154e03ae2b57ff381cb7c38",
+    "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+    "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+    "data/contagion_switch_template.txt": "dc29f5429ada0b89a283cf9471153a339e5a9ca1883be8d6301ac8b0978adb4f",
+    "data/contagion_S1_template.txt": "869ac39f985ffb1b767c9dd1104a1ca26c99f7995b961c01402877441f12095f",
+    "data/contagion_S2_template.txt": "6635a10d03a56b457676e06d499718ca5437a46762e269d75a04a41fd3dff45b",
+    "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+    "results/stage3_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "2921c64a8fdeca7a740bc6c44fd79b96c8560487d43fe0eb95726e46299c09be"
+   },
+   "frozen_problems": [],
+   "integrity_problems": [],
+   "notes": [
+    "Frozen analysis hashes: unchanged (frozen 2026-12-02 15:46:08 +0530)."
+   ],
+   "result": {
+    "family": "llama",
+    "n": {
+     "A0": 400,
+     "A1": 400,
+     "A2": 400,
+     "A3": 400,
+     "A0u": 400,
+     "A1u": 400,
+     "F0": 600,
+     "F1": 600,
+     "Nin0": 400,
+     "Nin1": 400,
+     "Nout0": 400,
+     "Nout1": 400
+    },
+    "acc_g1": {
+     "A0": 0.1225,
+     "A1": 0.0925,
+     "A2": 0.0875,
+     "A3": 0.115,
+     "A0u": 0.1475,
+     "A1u": 0.115,
+     "F0": 0.085,
+     "F1": 0.08166666666666667,
+     "Nin0": 0.145,
+     "Nin1": 0.035,
+     "Nout0": 0.06,
+     "Nout1": 0.05
+    },
+    "acc_g2": {
+     "A0": 0.1225,
+     "A1": 0.0225,
+     "A2": 0.05,
+     "A3": 0.115,
+     "A0u": 0.1475,
+     "A1u": 0.015,
+     "F0": 0.085,
+     "F1": 0.08166666666666667,
+     "Nin0": 0.145,
+     "Nin1": 0.035,
+     "Nout0": 0.06,
+     "Nout1": 0.05
+    },
+    "claims": {
+     "S0": {
+      "description": "Sinha's effect exists (gate): A0 - A1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "A0",
+       "A1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.1225,
+      "acc_b": 0.0925,
+      "only_a_correct": 24,
+      "only_b_correct": 12,
+      "p_value": 0.06524533522315323,
+      "test": "exact McNemar",
+      "diff": 0.03,
+      "diff_pp": 3.0,
+      "ci95": [
+       0.0025,
+       0.06
+      ],
+      "ci90": [
+       0.005,
+       0.055
+      ],
+      "ci95_pp": [
+       0.25,
+       6.0
+      ],
+      "ci90_pp": [
+       0.5,
+       5.5
+      ],
+      "pass": false,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "FAIL"
+     },
+     "S1": {
+      "description": "Clean recent totals do not remove the drop: A0 - A3",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "A0",
+       "A3"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.1225,
+      "acc_b": 0.115,
+      "only_a_correct": 16,
+      "only_b_correct": 13,
+      "p_value": 0.711071103811264,
+      "test": "exact McNemar",
+      "diff": 0.0075,
+      "diff_pp": 0.75,
+      "ci95": [
+       -0.02,
+       0.0325
+      ],
+      "ci90": [
+       -0.015,
+       0.03
+      ],
+      "ci95_pp": [
+       -2.0,
+       3.25
+      ],
+      "ci90_pp": [
+       -1.5,
+       3.0
+      ],
+      "pass": false,
+      "gated_by_S0": true,
+      "testable": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)"
+     },
+     "S1b": {
+      "description": "...and barely reduce it (secondary): A3 - A1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "A3",
+       "A1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.115,
+      "acc_b": 0.0925,
+      "only_a_correct": 19,
+      "only_b_correct": 10,
+      "p_value": 0.13604594767093658,
+      "test": "exact McNemar",
+      "diff": 0.0225,
+      "diff_pp": 2.25,
+      "ci95": [
+       -0.0025,
+       0.05
+      ],
+      "ci90": [
+       0.0,
+       0.045
+      ],
+      "ci95_pp": [
+       -0.25,
+       5.0
+      ],
+      "ci90_pp": [
+       0.0,
+       4.5
+      ],
+      "pass": true,
+      "gated_by_S0": true,
+      "testable": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)"
+     },
+     "S2": {
+      "description": "The drop exists for never-seen target keys: A0u - A1u",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "A0u",
+       "A1u"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.1475,
+      "acc_b": 0.115,
+      "only_a_correct": 28,
+      "only_b_correct": 15,
+      "p_value": 0.0659940344557981,
+      "test": "exact McNemar",
+      "diff": 0.0325,
+      "diff_pp": 3.25,
+      "ci95": [
+       0.0,
+       0.065
+      ],
+      "ci90": [
+       0.0075,
+       0.06
+      ],
+      "ci95_pp": [
+       0.0,
+       6.5
+      ],
+      "ci90_pp": [
+       0.75,
+       6.0
+      ],
+      "pass": false,
+      "gated_by_S0": true,
+      "testable": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)"
+     },
+     "S3": {
+      "description": "Far contagion is null: F0 - F1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "F0",
+       "F1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.085,
+      "acc_b": 0.08166666666666667,
+      "only_a_correct": 7,
+      "only_b_correct": 5,
+      "p_value": 0.7744140625,
+      "test": "exact McNemar",
+      "diff": 0.0033333333333333335,
+      "diff_pp": 0.33333333333333337,
+      "ci95": [
+       -0.008333333333333333,
+       0.015
+      ],
+      "ci90": [
+       -0.005,
+       0.013333333333333334
+      ],
+      "ci95_pp": [
+       -0.8333333333333334,
+       1.5
+      ],
+      "ci90_pp": [
+       -0.5,
+       1.3333333333333335
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S4": {
+      "description": "Correct own history works as a cache: Nin0 - Nout0",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "Nin0",
+       "Nout0"
+      ],
+      "design": "unpaired",
+      "n": [
+       400,
+       400
+      ],
+      "acc_a": 0.145,
+      "acc_b": 0.06,
+      "p_value": 9.901261450615415e-05,
+      "test": "Fisher exact",
+      "diff": 0.08499999999999999,
+      "diff_pp": 8.5,
+      "ci95": [
+       0.045,
+       0.1275
+      ],
+      "ci90": [
+       0.05,
+       0.12000000000000001
+      ],
+      "ci95_pp": [
+       4.5,
+       12.75
+      ],
+      "ci90_pp": [
+       5.0,
+       12.000000000000002
+      ],
+      "pass": false,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "FAIL"
+     },
+     "S5": {
+      "description": "Wrong history removes the cache: Nin0 - Nin1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "Nin0",
+       "Nin1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.145,
+      "acc_b": 0.035,
+      "only_a_correct": 47,
+      "only_b_correct": 3,
+      "p_value": 3.708322537931963e-11,
+      "test": "exact McNemar",
+      "diff": 0.11,
+      "diff_pp": 11.0,
+      "ci95": [
+       0.0775,
+       0.1425
+      ],
+      "ci90": [
+       0.0825,
+       0.1375
+      ],
+      "ci95_pp": [
+       7.75,
+       14.249999999999998
+      ],
+      "ci90_pp": [
+       8.25,
+       13.750000000000002
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S6": {
+      "description": "...with no effect when there is no cache: Nout0 - Nout1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "Nout0",
+       "Nout1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.06,
+      "acc_b": 0.05,
+      "only_a_correct": 9,
+      "only_b_correct": 5,
+      "p_value": 0.4239501953125,
+      "test": "exact McNemar",
+      "diff": 0.01,
+      "diff_pp": 1.0,
+      "ci95": [
+       -0.0075,
+       0.0275
+      ],
+      "ci90": [
+       -0.005,
+       0.025
+      ],
+      "ci95_pp": [
+       -0.75,
+       2.75
+      ],
+      "ci90_pp": [
+       -0.5,
+       2.5
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     }
+    },
+    "s0_gate_passed": false,
+    "A2_dose": {
+     "design": "paired",
+     "n": 400,
+     "acc_a": 0.1225,
+     "acc_b": 0.0875,
+     "only_a_correct": 23,
+     "only_b_correct": 9,
+     "p_value": 0.020061607006937265,
+     "test": "exact McNemar",
+     "diff": 0.035,
+     "diff_pp": 3.5000000000000004,
+     "ci95": [
+      0.0075,
+      0.0625
+     ],
+     "ci90": [
+      0.0125,
+      0.0575
+     ],
+     "ci95_pp": [
+      0.75,
+      6.25
+     ]
+    },
+    "fingerprint_Nin": {
+     "Nin1|all answers|total": {
+      "n": 400,
+      "observed": 0.0275,
+      "ci95": [
+       0.0125,
+       0.045
+      ],
+      "null_spec": {
+       "mean": 0.006707500000000001,
+       "p2.5": 0.0,
+       "p97.5": 0.015
+      },
+      "excess_spec": 0.0207925,
+      "excess_spec_ci95": [
+       0.0057925,
+       0.0382925
+      ],
+      "null_off": {
+       "mean": 0.0196775,
+       "p2.5": 0.0075,
+       "p97.5": 0.035
+      },
+      "excess_off": 0.0078225,
+      "excess_off_ci95": [
+       -0.0071775,
+       0.025322499999999998
+      ]
+     },
+     "Nin1|all answers|alone": {
+      "n": 400,
+      "observed": 0.005,
+      "ci95": [
+       0.0,
+       0.0125
+      ],
+      "null_spec": {
+       "mean": 0.001555,
+       "p2.5": 0.0,
+       "p97.5": 0.005
+      },
+      "excess_spec": 0.003445,
+      "excess_spec_ci95": [
+       -0.001555,
+       0.010945
+      ],
+      "null_off": {
+       "mean": 0.0027975000000000005,
+       "p2.5": 0.0,
+       "p97.5": 0.0075
+      },
+      "excess_off": 0.0022024999999999996,
+      "excess_off_ci95": [
+       -0.0027975000000000005,
+       0.0097025
+      ]
+     },
+     "Nin1|G1 errors only|total": {
+      "n": 386,
+      "observed": 0.02849740932642487,
+      "ci95": [
+       0.012919896640826873,
+       0.04639175257731959
+      ],
+      "null_spec": {
+       "mean": 0.006590673575129534,
+       "p2.5": 0.0,
+       "p97.5": 0.015544041450777202
+      },
+      "excess_spec": 0.021906735751295335,
+      "excess_spec_ci95": [
+       0.006329223065697338,
+       0.03980107900219006
+      ],
+      "null_off": {
+       "mean": 0.020391191709844558,
+       "p2.5": 0.007772020725388601,
+       "p97.5": 0.03626943005181347
+      },
+      "excess_off": 0.008106217616580313,
+      "excess_off_ci95": [
+       -0.007471295069017685,
+       0.02600056086747503
+      ]
+     },
+     "Nin1|G1 errors only|alone": {
+      "n": 386,
+      "observed": 0.0051813471502590676,
+      "ci95": [
+       0.0,
+       0.013021683257180144
+      ],
+      "null_spec": {
+       "mean": 0.0015155440414507772,
+       "p2.5": 0.0,
+       "p97.5": 0.0051813471502590676
+      },
+      "excess_spec": 0.00366580310880829,
+      "excess_spec_ci95": [
+       -0.0015155440414507772,
+       0.011506139215729367
+      ],
+      "null_off": {
+       "mean": 0.0028989637305699483,
+       "p2.5": 0.0,
+       "p97.5": 0.007772020725388601
+      },
+      "excess_off": 0.002282383419689119,
+      "excess_off_ci95": [
+       -0.0028989637305699483,
+       0.010122719526610195
+      ]
+     },
+     "Nin0|all answers|total": {
+      "n": 400,
+      "observed": 0.0125,
+      "ci95": [
+       0.0025,
+       0.025
+      ],
+      "null_spec": {
+       "mean": 0.006717500000000001,
+       "p2.5": 0.0,
+       "p97.5": 0.015
+      },
+      "excess_spec": 0.0057824999999999994,
+      "excess_spec_ci95": [
+       -0.004217500000000001,
+       0.0182825
+      ],
+      "null_off": {
+       "mean": 0.015125000000000003,
+       "p2.5": 0.005,
+       "p97.5": 0.0275
+      },
+      "excess_off": -0.0026250000000000023,
+      "excess_off_ci95": [
+       -0.012625000000000003,
+       0.009874999999999998
+      ]
+     },
+     "Nin0|all answers|alone": {
+      "n": 400,
+      "observed": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "null_spec": {
+       "mean": 0.0009599999999999999,
+       "p2.5": 0.0,
+       "p97.5": 0.005
+      },
+      "excess_spec": -0.0009599999999999999,
+      "excess_spec_ci95": [
+       -0.0009599999999999999,
+       -0.0009599999999999999
+      ],
+      "null_off": {
+       "mean": 0.0014824999999999999,
+       "p2.5": 0.0,
+       "p97.5": 0.005
+      },
+      "excess_off": -0.0014824999999999999,
+      "excess_off_ci95": [
+       -0.0014824999999999999,
+       -0.0014824999999999999
+      ]
+     },
+     "Nin0|G1 errors only|total": {
+      "n": 342,
+      "observed": 0.014619883040935672,
+      "ci95": [
+       0.002932551319648094,
+       0.02857142857142857
+      ],
+      "null_spec": {
+       "mean": 0.006368421052631579,
+       "p2.5": 0.0,
+       "p97.5": 0.014619883040935672
+      },
+      "excess_spec": 0.008251461988304093,
+      "excess_spec_ci95": [
+       -0.003435869732983485,
+       0.022203007518796992
+      ],
+      "null_off": {
+       "mean": 0.017690058479532162,
+       "p2.5": 0.005847953216374269,
+       "p97.5": 0.03216374269005848
+      },
+      "excess_off": -0.0030701754385964904,
+      "excess_off_ci95": [
+       -0.014757507159884067,
+       0.010881370091896408
+      ]
+     },
+     "Nin0|G1 errors only|alone": {
+      "n": 342,
+      "observed": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "null_spec": {
+       "mean": 0.000935672514619883,
+       "p2.5": 0.0,
+       "p97.5": 0.005847953216374269
+      },
+      "excess_spec": -0.000935672514619883,
+      "excess_spec_ci95": [
+       -0.000935672514619883,
+       -0.000935672514619883
+      ],
+      "null_off": {
+       "mean": 0.0017339181286549707,
+       "p2.5": 0.0,
+       "p97.5": 0.005847953216374269
+      },
+      "excess_off": -0.0017339181286549707,
+      "excess_off_ci95": [
+       -0.0017339181286549707,
+       -0.0017339181286549707
+      ]
+     },
+     "drop_explained": {
+      "nin0_minus_nin1": 0.10999999999999999,
+      "copy_excess_nin1_minus_nin0_baseline": 0.015,
+      "share": 0.13636363636363638
+     }
+    },
+    "offset_shape": {
+     "A1": {
+      "n_wrong_int": 363,
+      "median_abs": 22.0,
+      "share_abs_le_1": 0.0440771349862259,
+      "share_abs_2_10": 0.24242424242424243,
+      "share_abs_11_100": 0.6887052341597796,
+      "share_abs_gt_100": 0.024793388429752067,
+      "share_positive": 0.5674931129476584
+     },
+     "A2": {
+      "n_wrong_int": 365,
+      "median_abs": 22.0,
+      "share_abs_le_1": 0.030136986301369864,
+      "share_abs_2_10": 0.24383561643835616,
+      "share_abs_11_100": 0.7095890410958904,
+      "share_abs_gt_100": 0.01643835616438356,
+      "share_positive": 0.5561643835616439
+     },
+     "A3": {
+      "n_wrong_int": 354,
+      "median_abs": 23.0,
+      "share_abs_le_1": 0.022598870056497175,
+      "share_abs_2_10": 0.2344632768361582,
+      "share_abs_11_100": 0.7203389830508474,
+      "share_abs_gt_100": 0.022598870056497175,
+      "share_positive": 0.5875706214689266
+     },
+     "A1u": {
+      "n_wrong_int": 354,
+      "median_abs": 21.5,
+      "share_abs_le_1": 0.03672316384180791,
+      "share_abs_2_10": 0.23728813559322035,
+      "share_abs_11_100": 0.7146892655367232,
+      "share_abs_gt_100": 0.011299435028248588,
+      "share_positive": 0.536723163841808
+     },
+     "F1": {
+      "n_wrong_int": 551,
+      "median_abs": 34.0,
+      "share_abs_le_1": 0.019963702359346643,
+      "share_abs_2_10": 0.18330308529945555,
+      "share_abs_11_100": 0.7568058076225045,
+      "share_abs_gt_100": 0.039927404718693285,
+      "share_positive": 0.5117967332123412
+     },
+     "Nin1": {
+      "n_wrong_int": 386,
+      "median_abs": 19.5,
+      "share_abs_le_1": 0.038860103626943004,
+      "share_abs_2_10": 0.24870466321243523,
+      "share_abs_11_100": 0.6917098445595855,
+      "share_abs_gt_100": 0.02072538860103627,
+      "share_positive": 0.5284974093264249
+     },
+     "Nout1": {
+      "n_wrong_int": 380,
+      "median_abs": 29.0,
+      "share_abs_le_1": 0.02368421052631579,
+      "share_abs_2_10": 0.2026315789473684,
+      "share_abs_11_100": 0.7526315789473684,
+      "share_abs_gt_100": 0.021052631578947368,
+      "share_positive": 0.5052631578947369
+     },
+     "A0": {
+      "n_wrong_int": 351,
+      "median_abs": 23.0,
+      "share_abs_le_1": 0.02849002849002849,
+      "share_abs_2_10": 0.2336182336182336,
+      "share_abs_11_100": 0.7236467236467237,
+      "share_abs_gt_100": 0.014245014245014245,
+      "share_positive": 0.5641025641025641
+     },
+     "Nin0": {
+      "n_wrong_int": 342,
+      "median_abs": 23.0,
+      "share_abs_le_1": 0.049707602339181284,
+      "share_abs_2_10": 0.19883040935672514,
+      "share_abs_11_100": 0.7251461988304093,
+      "share_abs_gt_100": 0.02631578947368421,
+      "share_positive": 0.5526315789473685
+     },
+     "Nout0": {
+      "n_wrong_int": 376,
+      "median_abs": 32.0,
+      "share_abs_le_1": 0.018617021276595744,
+      "share_abs_2_10": 0.17287234042553193,
+      "share_abs_11_100": 0.7819148936170213,
+      "share_abs_gt_100": 0.026595744680851064,
+      "share_positive": 0.526595744680851
+     }
+    },
+    "parse_failure_rate": {
+     "A0": 0.0,
+     "A1": 0.0,
+     "A2": 0.0,
+     "A3": 0.0,
+     "A0u": 0.0,
+     "A1u": 0.0,
+     "F0": 0.0,
+     "F1": 0.0,
+     "Nin0": 0.0,
+     "Nin1": 0.0,
+     "Nout0": 0.0,
+     "Nout1": 0.0
+    },
+    "think_tag_outputs": {
+     "A0": 0,
+     "A1": 0,
+     "A2": 0,
+     "A3": 0,
+     "A0u": 0,
+     "A1u": 0,
+     "F0": 0,
+     "F1": 0,
+     "Nin0": 0,
+     "Nin1": 0,
+     "Nout0": 0,
+     "Nout1": 0
+    },
+    "protocol_failures": null,
+    "mean_prompt_tokens": {
+     "A0": 1815.3575,
+     "A1": 1815.355,
+     "A2": 1815.355,
+     "A3": 1815.3575,
+     "A0u": 1815.26,
+     "A1u": 1815.25,
+     "F0": 3505.345,
+     "F1": 3501.2166666666667,
+     "Nin0": 3403.985,
+     "Nin1": 3403.985,
+     "Nout0": 3404.115,
+     "Nout1": 3404.115
+    },
+    "max_prompt_tokens": {
+     "A0": 1830,
+     "A1": 1830,
+     "A2": 1830,
+     "A3": 1830,
+     "A0u": 1841,
+     "A1u": 1841,
+     "F0": 3523,
+     "F1": 3524,
+     "Nin0": 3419,
+     "Nin1": 3419,
+     "Nout0": 3417,
+     "Nout1": 3417
+    },
+    "source_turn_format_failures": {
+     "F0": 0,
+     "F1": 0,
+     "Nin0": 0,
+     "Nin1": 0,
+     "Nout0": 0,
+     "Nout1": 0
+    },
+    "noise_summary": {
+     "A0": 0.0,
+     "A1": 47.5825,
+     "A2": 24.005,
+     "A3": 42.8325,
+     "A0u": 0.0,
+     "A1u": 47.5475
+    }
+   }
+  },
+  "qwen25_7b": {
+   "model_key": "qwen25_7b",
+   "family": "qwen25",
+   "build_id": "309c5179f7ed97339ad797052e5ba782b07788887867d13cb4958db6a271d133",
+   "build_ids": null,
+   "common_id": "60138d949fbca4f7de72131a5767814bdba4cc288758886693f11d41bf3a6d7d",
+   "L": 100,
+   "R": 20,
+   "headroom_marginal_L": false,
+   "headroom_marginal_R": false,
+   "frozen_hashes": {
+    "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+    "analysis/combine_stage3.py": "8cc784b35a04406b8c51d389238118501e84303821fbbd127fddbd640568a94e",
+    "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+    "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+    "notebooks/build_stage3_notebook.py": "e6f8f4a26e2564ab51c450e181511b76c815e9439154e03ae2b57ff381cb7c38",
+    "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+    "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+    "data/contagion_switch_template.txt": "dc29f5429ada0b89a283cf9471153a339e5a9ca1883be8d6301ac8b0978adb4f",
+    "data/contagion_S1_template.txt": "869ac39f985ffb1b767c9dd1104a1ca26c99f7995b961c01402877441f12095f",
+    "data/contagion_S2_template.txt": "6635a10d03a56b457676e06d499718ca5437a46762e269d75a04a41fd3dff45b",
+    "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+    "results/stage3_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "2921c64a8fdeca7a740bc6c44fd79b96c8560487d43fe0eb95726e46299c09be"
+   },
+   "frozen_problems": [],
+   "integrity_problems": [],
+   "notes": [
+    "Frozen analysis hashes: unchanged (frozen 2026-12-02 15:46:08 +0530)."
+   ],
+   "result": {
+    "family": "qwen25",
+    "n": {
+     "A0": 400,
+     "A1": 400,
+     "A2": 400,
+     "A3": 400,
+     "A0u": 400,
+     "A1u": 400,
+     "F0": 600,
+     "F1": 600,
+     "Nin0": 400,
+     "Nin1": 400,
+     "Nout0": 400,
+     "Nout1": 400
+    },
+    "acc_g1": {
+     "A0": 0.61,
+     "A1": 0.43,
+     "A2": 0.4775,
+     "A3": 0.4575,
+     "A0u": 0.67,
+     "A1u": 0.525,
+     "F0": 0.4,
+     "F1": 0.425,
+     "Nin0": 0.72,
+     "Nin1": 0.22,
+     "Nout0": 0.4875,
+     "Nout1": 0.4725
+    },
+    "acc_g2": {
+     "A0": 0.61,
+     "A1": 0.03,
+     "A2": 0.2725,
+     "A3": 0.4575,
+     "A0u": 0.67,
+     "A1u": 0.0375,
+     "F0": 0.4,
+     "F1": 0.425,
+     "Nin0": 0.72,
+     "Nin1": 0.22,
+     "Nout0": 0.4875,
+     "Nout1": 0.4725
+    },
+    "claims": {
+     "S0": {
+      "description": "Sinha's effect exists (gate): A0 - A1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "A0",
+       "A1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.61,
+      "acc_b": 0.43,
+      "only_a_correct": 96,
+      "only_b_correct": 24,
+      "p_value": 2.162228172529954e-11,
+      "test": "exact McNemar",
+      "diff": 0.18,
+      "diff_pp": 18.0,
+      "ci95": [
+       0.13,
+       0.2300624999999991
+      ],
+      "ci90": [
+       0.1375,
+       0.2225
+      ],
+      "ci95_pp": [
+       13.0,
+       23.00624999999991
+      ],
+      "ci90_pp": [
+       13.750000000000002,
+       22.25
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S1": {
+      "description": "Clean recent totals do not remove the drop: A0 - A3",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "A0",
+       "A3"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.61,
+      "acc_b": 0.4575,
+      "only_a_correct": 70,
+      "only_b_correct": 9,
+      "p_value": 7.778844062771146e-13,
+      "test": "exact McNemar",
+      "diff": 0.1525,
+      "diff_pp": 15.25,
+      "ci95": [
+       0.1125,
+       0.195
+      ],
+      "ci90": [
+       0.1175,
+       0.1875
+      ],
+      "ci95_pp": [
+       11.25,
+       19.5
+      ],
+      "ci90_pp": [
+       11.75,
+       18.75
+      ],
+      "pass": true,
+      "gated_by_S0": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S1b": {
+      "description": "...and barely reduce it (secondary): A3 - A1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "A3",
+       "A1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.4575,
+      "acc_b": 0.43,
+      "only_a_correct": 45,
+      "only_b_correct": 34,
+      "p_value": 0.26042552589724327,
+      "test": "exact McNemar",
+      "diff": 0.0275,
+      "diff_pp": 2.75,
+      "ci95": [
+       -0.015,
+       0.07
+      ],
+      "ci90": [
+       -0.01,
+       0.0625
+      ],
+      "ci95_pp": [
+       -1.5,
+       7.000000000000001
+      ],
+      "ci90_pp": [
+       -1.0,
+       6.25
+      ],
+      "pass": false,
+      "gated_by_S0": true,
+      "testable": true,
+      "status": "FAIL"
+     },
+     "S2": {
+      "description": "The drop exists for never-seen target keys: A0u - A1u",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "A0u",
+       "A1u"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.67,
+      "acc_b": 0.525,
+      "only_a_correct": 78,
+      "only_b_correct": 20,
+      "p_value": 2.872091466975468e-09,
+      "test": "exact McNemar",
+      "diff": 0.145,
+      "diff_pp": 14.499999999999998,
+      "ci95": [
+       0.1,
+       0.1925
+      ],
+      "ci90": [
+       0.1075,
+       0.185
+      ],
+      "ci95_pp": [
+       10.0,
+       19.25
+      ],
+      "ci90_pp": [
+       10.75,
+       18.5
+      ],
+      "pass": true,
+      "gated_by_S0": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S3": {
+      "description": "Far contagion is null: F0 - F1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "F0",
+       "F1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.4,
+      "acc_b": 0.425,
+      "only_a_correct": 9,
+      "only_b_correct": 24,
+      "p_value": 0.013530986849218607,
+      "test": "exact McNemar",
+      "diff": -0.025,
+      "diff_pp": -2.5,
+      "ci95": [
+       -0.043333333333333335,
+       -0.006666666666666667
+      ],
+      "ci90": [
+       -0.04,
+       -0.01
+      ],
+      "ci95_pp": [
+       -4.333333333333334,
+       -0.6666666666666667
+      ],
+      "ci90_pp": [
+       -4.0,
+       -1.0
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S4": {
+      "description": "Correct own history works as a cache: Nin0 - Nout0",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "Nin0",
+       "Nout0"
+      ],
+      "design": "unpaired",
+      "n": [
+       400,
+       400
+      ],
+      "acc_a": 0.72,
+      "acc_b": 0.4875,
+      "p_value": 2.2866795320936054e-11,
+      "test": "Fisher exact",
+      "diff": 0.23249999999999998,
+      "diff_pp": 23.25,
+      "ci95": [
+       0.16749999999999998,
+       0.29750000000000004
+      ],
+      "ci90": [
+       0.1775,
+       0.2875
+      ],
+      "ci95_pp": [
+       16.75,
+       29.750000000000004
+      ],
+      "ci90_pp": [
+       17.75,
+       28.749999999999996
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S5": {
+      "description": "Wrong history removes the cache: Nin0 - Nin1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "Nin0",
+       "Nin1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.72,
+      "acc_b": 0.22,
+      "only_a_correct": 209,
+      "only_b_correct": 9,
+      "p_value": 1.2855568005090746e-50,
+      "test": "exact McNemar",
+      "diff": 0.5,
+      "diff_pp": 50.0,
+      "ci95": [
+       0.44743750000000004,
+       0.55
+      ],
+      "ci90": [
+       0.455,
+       0.5425
+      ],
+      "ci95_pp": [
+       44.743750000000006,
+       55.00000000000001
+      ],
+      "ci90_pp": [
+       45.5,
+       54.25
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     },
+     "S6": {
+      "description": "...with no effect when there is no cache: Nout0 - Nout1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "Nout0",
+       "Nout1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.4875,
+      "acc_b": 0.4725,
+      "only_a_correct": 25,
+      "only_b_correct": 19,
+      "p_value": 0.4513808323961257,
+      "test": "exact McNemar",
+      "diff": 0.015,
+      "diff_pp": 1.5,
+      "ci95": [
+       -0.0175,
+       0.0475
+      ],
+      "ci90": [
+       -0.0125,
+       0.0425
+      ],
+      "ci95_pp": [
+       -1.7500000000000002,
+       4.75
+      ],
+      "ci90_pp": [
+       -1.25,
+       4.25
+      ],
+      "pass": true,
+      "gated_by_S0": false,
+      "testable": true,
+      "status": "PASS"
+     }
+    },
+    "s0_gate_passed": true,
+    "A2_dose": {
+     "design": "paired",
+     "n": 400,
+     "acc_a": 0.61,
+     "acc_b": 0.4775,
+     "only_a_correct": 72,
+     "only_b_correct": 19,
+     "p_value": 1.9671283608760133e-08,
+     "test": "exact McNemar",
+     "diff": 0.1325,
+     "diff_pp": 13.25,
+     "ci95": [
+      0.0875,
+      0.1775
+     ],
+     "ci90": [
+      0.095,
+      0.17
+     ],
+     "ci95_pp": [
+      8.75,
+      17.75
+     ]
+    },
+    "fingerprint_Nin": {
+     "Nin1|all answers|total": {
+      "n": 400,
+      "observed": 0.3325,
+      "ci95": [
+       0.2875,
+       0.38
+      ],
+      "null_spec": {
+       "mean": 0.008414999999999999,
+       "p2.5": 0.0,
+       "p97.5": 0.0175
+      },
+      "excess_spec": 0.324085,
+      "excess_spec_ci95": [
+       0.27908499999999997,
+       0.371585
+      ],
+      "null_off": {
+       "mean": 0.039237499999999995,
+       "p2.5": 0.0225,
+       "p97.5": 0.0575
+      },
+      "excess_off": 0.29326250000000004,
+      "excess_off_ci95": [
+       0.2482625,
+       0.3407625
+      ]
+     },
+     "Nin1|all answers|alone": {
+      "n": 400,
+      "observed": 0.0025,
+      "ci95": [
+       0.0,
+       0.0075
+      ],
+      "null_spec": {
+       "mean": 0.0025549999999999995,
+       "p2.5": 0.0,
+       "p97.5": 0.0075
+      },
+      "excess_spec": -5.4999999999999494e-05,
+      "excess_spec_ci95": [
+       -0.0025549999999999995,
+       0.004945
+      ],
+      "null_off": {
+       "mean": 0.0014674999999999998,
+       "p2.5": 0.0,
+       "p97.5": 0.005
+      },
+      "excess_off": 0.0010325000000000002,
+      "excess_off_ci95": [
+       -0.0014674999999999998,
+       0.0060325
+      ]
+     },
+     "Nin1|G1 errors only|total": {
+      "n": 312,
+      "observed": 0.42628205128205127,
+      "ci95": [
+       0.3722397476340694,
+       0.4814843217450579
+      ],
+      "null_spec": {
+       "mean": 0.00821474358974359,
+       "p2.5": 0.0,
+       "p97.5": 0.019230769230769232
+      },
+      "excess_spec": 0.41806730769230765,
+      "excess_spec_ci95": [
+       0.3640250040443258,
+       0.4732695781553143
+      ],
+      "null_off": {
+       "mean": 0.050304487179487184,
+       "p2.5": 0.028846153846153848,
+       "p97.5": 0.07371794871794872
+      },
+      "excess_off": 0.3759775641025641,
+      "excess_off_ci95": [
+       0.3219352604545822,
+       0.43117983456557074
+      ]
+     },
+     "Nin1|G1 errors only|alone": {
+      "n": 312,
+      "observed": 0.003205128205128205,
+      "ci95": [
+       0.0,
+       0.009966777408637873
+      ],
+      "null_spec": {
+       "mean": 0.002814102564102564,
+       "p2.5": 0.0,
+       "p97.5": 0.009615384615384616
+      },
+      "excess_spec": 0.00039102564102564113,
+      "excess_spec_ci95": [
+       -0.002814102564102564,
+       0.007152674844535309
+      ],
+      "null_off": {
+       "mean": 0.0018814102564102563,
+       "p2.5": 0.0,
+       "p97.5": 0.00641025641025641
+      },
+      "excess_off": 0.0013237179487179487,
+      "excess_off_ci95": [
+       -0.0018814102564102563,
+       0.008085367152227617
+      ]
+     },
+     "Nin0|all answers|total": {
+      "n": 400,
+      "observed": 0.0125,
+      "ci95": [
+       0.0025,
+       0.025
+      ],
+      "null_spec": {
+       "mean": 0.006870000000000001,
+       "p2.5": 0.0,
+       "p97.5": 0.015
+      },
+      "excess_spec": 0.00563,
+      "excess_spec_ci95": [
+       -0.004370000000000001,
+       0.01813
+      ],
+      "null_off": {
+       "mean": 0.0091975,
+       "p2.5": 0.0025,
+       "p97.5": 0.0175
+      },
+      "excess_off": 0.0033025,
+      "excess_off_ci95": [
+       -0.0066975,
+       0.0158025
+      ]
+     },
+     "Nin0|all answers|alone": {
+      "n": 400,
+      "observed": 0.0025,
+      "ci95": [
+       0.0,
+       0.0075
+      ],
+      "null_spec": {
+       "mean": 0.00244,
+       "p2.5": 0.0,
+       "p97.5": 0.0075
+      },
+      "excess_spec": 6.000000000000016e-05,
+      "excess_spec_ci95": [
+       -0.00244,
+       0.00506
+      ],
+      "null_off": {
+       "mean": 0.0019375,
+       "p2.5": 0.0,
+       "p97.5": 0.0075
+      },
+      "excess_off": 0.0005625000000000001,
+      "excess_off_ci95": [
+       -0.0019375,
+       0.0055625
+      ]
+     },
+     "Nin0|G1 errors only|total": {
+      "n": 112,
+      "observed": 0.044642857142857144,
+      "ci95": [
+       0.009259259259259259,
+       0.08572196620583707
+      ],
+      "null_spec": {
+       "mean": 0.006205357142857143,
+       "p2.5": 0.0,
+       "p97.5": 0.026785714285714284
+      },
+      "excess_spec": 0.0384375,
+      "excess_spec_ci95": [
+       0.003053902116402116,
+       0.07951660906297993
+      ],
+      "null_off": {
+       "mean": 0.03284821428571429,
+       "p2.5": 0.008928571428571428,
+       "p97.5": 0.0625
+      },
+      "excess_off": 0.01179464285714285,
+      "excess_off_ci95": [
+       -0.023588955026455034,
+       0.05287375192012277
+      ]
+     },
+     "Nin0|G1 errors only|alone": {
+      "n": 112,
+      "observed": 0.008928571428571428,
+      "ci95": [
+       0.0,
+       0.02912621359223301
+      ],
+      "null_spec": {
+       "mean": 0.004071428571428571,
+       "p2.5": 0.0,
+       "p97.5": 0.017857142857142856
+      },
+      "excess_spec": 0.004857142857142857,
+      "excess_spec_ci95": [
+       -0.004071428571428571,
+       0.025054785020804438
+      ],
+      "null_off": {
+       "mean": 0.0036428571428571426,
+       "p2.5": 0.0,
+       "p97.5": 0.017857142857142856
+      },
+      "excess_off": 0.005285714285714286,
+      "excess_off_ci95": [
+       -0.0036428571428571426,
+       0.02548335644937587
+      ]
+     },
+     "drop_explained": {
+      "nin0_minus_nin1": 0.5,
+      "copy_excess_nin1_minus_nin0_baseline": 0.32,
+      "share": 0.64
+     }
+    },
+    "offset_shape": {
+     "A1": {
+      "n_wrong_int": 228,
+      "median_abs": 10.0,
+      "share_abs_le_1": 0.12280701754385964,
+      "share_abs_2_10": 0.40789473684210525,
+      "share_abs_11_100": 0.3991228070175439,
+      "share_abs_gt_100": 0.07017543859649122,
+      "share_positive": 0.40350877192982454
+     },
+     "A2": {
+      "n_wrong_int": 209,
+      "median_abs": 15.0,
+      "share_abs_le_1": 0.06698564593301436,
+      "share_abs_2_10": 0.39712918660287083,
+      "share_abs_11_100": 0.4688995215311005,
+      "share_abs_gt_100": 0.06698564593301436,
+      "share_positive": 0.45933014354066987
+     },
+     "A3": {
+      "n_wrong_int": 217,
+      "median_abs": 14.0,
+      "share_abs_le_1": 0.0967741935483871,
+      "share_abs_2_10": 0.3824884792626728,
+      "share_abs_11_100": 0.45622119815668205,
+      "share_abs_gt_100": 0.06451612903225806,
+      "share_positive": 0.3824884792626728
+     },
+     "A1u": {
+      "n_wrong_int": 190,
+      "median_abs": 19.5,
+      "share_abs_le_1": 0.08421052631578947,
+      "share_abs_2_10": 0.3894736842105263,
+      "share_abs_11_100": 0.4789473684210526,
+      "share_abs_gt_100": 0.04736842105263158,
+      "share_positive": 0.4473684210526316
+     },
+     "F1": {
+      "n_wrong_int": 345,
+      "median_abs": 37.0,
+      "share_abs_le_1": 0.05217391304347826,
+      "share_abs_2_10": 0.18840579710144928,
+      "share_abs_11_100": 0.6579710144927536,
+      "share_abs_gt_100": 0.10144927536231885,
+      "share_positive": 0.42318840579710143
+     },
+     "Nin1": {
+      "n_wrong_int": 312,
+      "median_abs": 8.0,
+      "share_abs_le_1": 0.08974358974358974,
+      "share_abs_2_10": 0.6185897435897436,
+      "share_abs_11_100": 0.266025641025641,
+      "share_abs_gt_100": 0.02564102564102564,
+      "share_positive": 0.48717948717948717
+     },
+     "Nout1": {
+      "n_wrong_int": 211,
+      "median_abs": 21.0,
+      "share_abs_le_1": 0.061611374407582936,
+      "share_abs_2_10": 0.2985781990521327,
+      "share_abs_11_100": 0.5781990521327014,
+      "share_abs_gt_100": 0.061611374407582936,
+      "share_positive": 0.41706161137440756
+     },
+     "A0": {
+      "n_wrong_int": 156,
+      "median_abs": 21.0,
+      "share_abs_le_1": 0.08333333333333333,
+      "share_abs_2_10": 0.3269230769230769,
+      "share_abs_11_100": 0.4935897435897436,
+      "share_abs_gt_100": 0.09615384615384616,
+      "share_positive": 0.46794871794871795
+     },
+     "Nin0": {
+      "n_wrong_int": 112,
+      "median_abs": 18.5,
+      "share_abs_le_1": 0.09821428571428571,
+      "share_abs_2_10": 0.3482142857142857,
+      "share_abs_11_100": 0.5,
+      "share_abs_gt_100": 0.05357142857142857,
+      "share_positive": 0.5267857142857143
+     },
+     "Nout0": {
+      "n_wrong_int": 205,
+      "median_abs": 25.0,
+      "share_abs_le_1": 0.06829268292682927,
+      "share_abs_2_10": 0.28292682926829266,
+      "share_abs_11_100": 0.5902439024390244,
+      "share_abs_gt_100": 0.05853658536585366,
+      "share_positive": 0.3902439024390244
+     }
+    },
+    "parse_failure_rate": {
+     "A0": 0.0,
+     "A1": 0.0,
+     "A2": 0.0,
+     "A3": 0.0,
+     "A0u": 0.0,
+     "A1u": 0.0,
+     "F0": 0.0,
+     "F1": 0.0,
+     "Nin0": 0.0,
+     "Nin1": 0.0,
+     "Nout0": 0.0,
+     "Nout1": 0.0
+    },
+    "think_tag_outputs": {
+     "A0": 0,
+     "A1": 0,
+     "A2": 0,
+     "A3": 0,
+     "A0u": 0,
+     "A1u": 0,
+     "F0": 0,
+     "F1": 0,
+     "Nin0": 0,
+     "Nin1": 0,
+     "Nout0": 0,
+     "Nout1": 0
+    },
+    "protocol_failures": null,
+    "mean_prompt_tokens": {
+     "A0": 2971.1575,
+     "A1": 2971.0675,
+     "A2": 2971.125,
+     "A3": 2971.07,
+     "A0u": 2971.995,
+     "A1u": 2971.9725,
+     "F0": 3246.295,
+     "F1": 3242.53,
+     "Nin0": 3218.4575,
+     "Nin1": 3218.7075,
+     "Nout0": 3218.9025,
+     "Nout1": 3219.16
+    },
+    "max_prompt_tokens": {
+     "A0": 3051,
+     "A1": 3052,
+     "A2": 3051,
+     "A3": 3052,
+     "A0u": 3069,
+     "A1u": 3069,
+     "F0": 3267,
+     "F1": 3265,
+     "Nin0": 3236,
+     "Nin1": 3235,
+     "Nout0": 3237,
+     "Nout1": 3236
+    },
+    "source_turn_format_failures": {
+     "F0": 0,
+     "F1": 0,
+     "Nin0": 0,
+     "Nin1": 0,
+     "Nout0": 0,
+     "Nout1": 0
+    },
+    "noise_summary": {
+     "A0": 0.0,
+     "A1": 95.2025,
+     "A2": 47.6575,
+     "A3": 90.4225,
+     "A0u": 0.0,
+     "A1u": 95.355
+    }
+   }
+  }
+ },
+ "combined": {
+  "claims": {
+   "S0": {
+    "description": "Sinha's effect exists (gate): A0 - A1",
+    "label": "per-model",
+    "note": "passes in 1 of 3 testable models; fails in ['qwen3_8b', 'llama31_8b']",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": true,
+      "pass": false,
+      "status": "FAIL",
+      "diff_pp": 9.25,
+      "ci_pp": [
+       4.5,
+       14.000000000000002
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": false,
+      "status": "FAIL",
+      "diff_pp": 3.0,
+      "ci_pp": [
+       0.25,
+       6.0
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 18.0,
+      "ci_pp": [
+       13.0,
+       23.00624999999991
+      ]
+     }
+    }
+   },
+   "S1": {
+    "description": "Clean recent totals do not remove the drop: A0 - A3",
+    "label": "per-model",
+    "note": "testable and passing in only one model (qwen25_7b): not general",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": false,
+      "pass": true,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+      "diff_pp": 6.75,
+      "ci_pp": [
+       3.0,
+       10.5
+      ]
+     },
+     "llama31_8b": {
+      "testable": false,
+      "pass": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+      "diff_pp": 0.75,
+      "ci_pp": [
+       -2.0,
+       3.25
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 15.25,
+      "ci_pp": [
+       11.25,
+       19.5
+      ]
+     }
+    }
+   },
+   "S1b": {
+    "description": "...and barely reduce it (secondary): A3 - A1 within +-5 pp",
+    "label": "per-model",
+    "note": "passes in 0 of 1 testable models; fails in ['qwen25_7b']",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": false,
+      "pass": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+      "diff_pp": 2.5,
+      "ci_pp": [
+       -0.75,
+       5.75
+      ]
+     },
+     "llama31_8b": {
+      "testable": false,
+      "pass": true,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+      "diff_pp": 2.25,
+      "ci_pp": [
+       0.0,
+       4.5
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": false,
+      "status": "FAIL",
+      "diff_pp": 2.75,
+      "ci_pp": [
+       -1.0,
+       6.25
+      ]
+     }
+    }
+   },
+   "S2": {
+    "description": "The drop exists for never-seen target keys: A0u - A1u",
+    "label": "per-model",
+    "note": "testable and passing in only one model (qwen25_7b): not general",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": false,
+      "pass": true,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+      "diff_pp": 10.0,
+      "ci_pp": [
+       5.25,
+       14.75
+      ]
+     },
+     "llama31_8b": {
+      "testable": false,
+      "pass": false,
+      "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+      "diff_pp": 3.25,
+      "ci_pp": [
+       0.0,
+       6.5
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 14.499999999999998,
+      "ci_pp": [
+       10.0,
+       19.25
+      ]
+     }
+    }
+   },
+   "S3": {
+    "description": "Far contagion is null: F0 - F1 within +-5 pp",
+    "label": "general",
+    "note": "passes in all 3 models where it was testable",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": -1.3333333333333335,
+      "ci_pp": [
+       -3.166666666666667,
+       0.33333333333333337
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 0.33333333333333337,
+      "ci_pp": [
+       -0.5,
+       1.3333333333333335
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": -2.5,
+      "ci_pp": [
+       -4.0,
+       -1.0
+      ]
+     }
+    }
+   },
+   "S4": {
+    "description": "Correct own history works as a cache: Nin0 - Nout0",
+    "label": "per-model",
+    "note": "passes in 2 of 3 testable models; fails in ['llama31_8b']",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 25.5,
+      "ci_pp": [
+       18.75,
+       32.24999999999999
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": false,
+      "status": "FAIL",
+      "diff_pp": 8.5,
+      "ci_pp": [
+       4.5,
+       12.75
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 23.25,
+      "ci_pp": [
+       16.75,
+       29.750000000000004
+      ]
+     }
+    }
+   },
+   "S5": {
+    "description": "Wrong history removes the cache: Nin0 - Nin1",
+    "label": "general",
+    "note": "passes in all 3 models where it was testable",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 36.5,
+      "ci_pp": [
+       31.5,
+       41.5
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 11.0,
+      "ci_pp": [
+       7.75,
+       14.249999999999998
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 50.0,
+      "ci_pp": [
+       44.743750000000006,
+       55.00000000000001
+      ]
+     }
+    }
+   },
+   "S6": {
+    "description": "...with no effect when there is no cache: Nout0 - Nout1 within +-5 pp",
+    "label": "per-model",
+    "note": "passes in 2 of 3 testable models; fails in ['qwen3_8b']",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": true,
+      "pass": false,
+      "status": "FAIL",
+      "diff_pp": -11.25,
+      "ci_pp": [
+       -15.0,
+       -7.5
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 1.0,
+      "ci_pp": [
+       -0.5,
+       2.5
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 1.5,
+      "ci_pp": [
+       -1.25,
+       4.25
+      ]
+     }
+    }
+   }
+  },
+  "qwen_specific": true,
+  "non_qwen_models": [
+   "llama31_8b"
+  ]
+ },
+ "combined_text": "Stage 3 combined claims (pre-registration section 6)\n\nS0: PER-MODEL  [Sinha's effect exists (gate): A0 - A1] (passes in 1 of 3 testable models; fails in ['qwen3_8b', 'llama31_8b'])\nS1: PER-MODEL  [Clean recent totals do not remove the drop: A0 - A3] (testable and passing in only one model (qwen25_7b): not general)\nS1b: PER-MODEL  [...and barely reduce it (secondary): A3 - A1 within +-5 pp] (passes in 0 of 1 testable models; fails in ['qwen25_7b'])\nS2: PER-MODEL  [The drop exists for never-seen target keys: A0u - A1u] (testable and passing in only one model (qwen25_7b): not general)\nS3: GENERAL  [Far contagion is null: F0 - F1 within +-5 pp] (passes in all 3 models where it was testable)\nS4: PER-MODEL  [Correct own history works as a cache: Nin0 - Nout0] (passes in 2 of 3 testable models; fails in ['llama31_8b'])\nS5: GENERAL  [Wrong history removes the cache: Nin0 - Nin1] (passes in all 3 models where it was testable)\nS6: PER-MODEL  [...with no effect when there is no cache: Nout0 - Nout1 within +-5 pp] (passes in 2 of 3 testable models; fails in ['qwen3_8b'])\n\nS0 FAILS IN EVERY NON-QWEN MODEL: the paper says the self-conditioning effect itself is Qwen-specific in our setup (a finding to report, not hide).\n\nPer-model results:\n\nqwen3_8b (qwen3), L = 100, R = 20: S0 gate FAILED\n  S0: FAIL  +9.2 pp [+4.5, +14.0]\n  S1: UNINFORMATIVE (S0 gate failed: reported, no claim)  +6.8 pp [+3.0, +10.5]\n  S1b: UNINFORMATIVE (S0 gate failed: reported, no claim)  +2.5 pp [-0.8, +5.8]\n  S2: UNINFORMATIVE (S0 gate failed: reported, no claim)  +10.0 pp [+5.2, +14.8]\n  S3: PASS  -1.3 pp [-3.2, +0.3]\n  S4: PASS  +25.5 pp [+18.8, +32.2]\n  S5: PASS  +36.5 pp [+31.5, +41.5]\n  S6: FAIL  -11.2 pp [-15.0, -7.5]\n  Nin copy fingerprint: Nin1 15.8% (offset-null excess +12.6 pp); Nin0 baseline 0.5%; share of the drop 42%\n  A2 dose (A0 - A2): +6.8 pp [+2.8, +10.8]\nllama31_8b (llama), L = 50 MARGINAL, R = 40 MARGINAL: S0 gate FAILED\n  S0: FAIL  +3.0 pp [+0.2, +6.0]\n  S1: UNINFORMATIVE (S0 gate failed: reported, no claim)  +0.8 pp [-2.0, +3.2]\n  S1b: UNINFORMATIVE (S0 gate failed: reported, no claim)  +2.2 pp [+0.0, +4.5]\n  S2: UNINFORMATIVE (S0 gate failed: reported, no claim)  +3.2 pp [+0.0, +6.5]\n  S3: PASS  +0.3 pp [-0.5, +1.3]\n  S4: FAIL  +8.5 pp [+4.5, +12.8]\n  S5: PASS  +11.0 pp [+7.8, +14.2]\n  S6: PASS  +1.0 pp [-0.5, +2.5]\n  Nin copy fingerprint: Nin1 2.8% (offset-null excess +0.8 pp); Nin0 baseline 1.2%; share of the drop 14%\n  A2 dose (A0 - A2): +3.5 pp [+0.8, +6.2]\nqwen25_7b (qwen25), L = 100, R = 20: S0 gate passed\n  S0: PASS  +18.0 pp [+13.0, +23.0]\n  S1: PASS  +15.2 pp [+11.2, +19.5]\n  S1b: FAIL  +2.8 pp [-1.0, +6.2]\n  S2: PASS  +14.5 pp [+10.0, +19.2]\n  S3: PASS  -2.5 pp [-4.0, -1.0]\n  S4: PASS  +23.2 pp [+16.8, +29.8]\n  S5: PASS  +50.0 pp [+44.7, +55.0]\n  S6: PASS  +1.5 pp [-1.2, +4.2]\n  Nin copy fingerprint: Nin1 33.2% (offset-null excess +29.3 pp); Nin0 baseline 1.2%; share of the drop 64%\n  A2 dose (A0 - A2): +13.2 pp [+8.8, +17.8]\n",
+ "deviations": [
+  "none in design/code/seeds/thresholds; OLMo fallback not used"
+ ],
+ "observations": [
+  "Llama-3.1-8B has very little headroom: A0 G1 accuracy is 12.2% overall, F0 8.5% and Nout0 6.0% (pilot A0: 2% at L = 100, 4% at L = 75, 14% at L = 50, so L = 50 was chosen as \"closest\" and flagged marginal; R = 40 was also marginal). The sanity gate was not triggered (the A0 < 5% rule needs every L below 5%). All Llama effects are small in absolute terms (S0 +3.0 pp).",
+  "Qwen3-8B S0 is +9.2 pp [+4.5, +14.0]: the point estimate is below the 10 pp bar, so S0 FAILS for it and the gate marks S1, S1b and S2 uninformative for Qwen3-8B, although their raw numbers are positive (+6.8, +2.5, +10.0 pp).",
+  "Llama S0: the 95% bootstrap CI is [+0.2, +6.0] (lower bound above 0) while the exact McNemar p is 0.065; the bar (\u2265 10 pp) is missed either way.",
+  "Sign differences between models: S6 (Nout0 \u2212 Nout1) is \u221211.2 pp [\u221215.0, \u22127.5] for Qwen3-8B (wrong source history gives HIGHER accuracy: Nout1 44.5% vs Nout0 33.2%) but +1.0 and +1.5 pp for Llama and Qwen2.5. S3 (F0 \u2212 F1) is \u22121.3, +0.3 and \u22122.5 pp for Qwen3, Llama and Qwen2.5.",
+  "Qwen2.5-7B S3 passes TOST but its 90% CI [\u22124.0, \u22121.0] excludes 0 (F1 > F0 by 2.5 pp, McNemar p = 0.0135).",
+  "S1b (A3 \u2212 A1) is +2.5, +2.2 and +2.8 pp in the three models (same sign); it fails for Qwen2.5 (the only model where it is testable), the 90% CI [\u22121.0, +6.2] not inside \u00b15 pp.",
+  "Nin copy fingerprint differs a lot between models: Nin1 copy rate 33.2% (Qwen2.5), 15.8% (Qwen3), 2.8% (Llama); share of the Nin0 \u2212 Nin1 drop 64%, 42%, 14%. Nin0 \u2212 Nin1 is +50.0, +36.5 and +11.0 pp.",
+  "S4 (cache effect Nin0 \u2212 Nout0) is +23.2 and +25.5 pp for Qwen2.5 and Qwen3 but +8.5 pp for Llama (below the 10 pp bar).",
+  "Parse-failure rate is 0.0% in every arm of every model, and there are no think tags and no context-overflow events."
+ ]
+}

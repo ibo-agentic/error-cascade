@@ -1,0 +1,304 @@
+{
+ "claims": {
+  "S0": {
+   "description": "Sinha's effect exists (gate): A0 - A1",
+   "label": "per-model",
+   "note": "passes in 1 of 3 testable models; fails in ['qwen3_8b', 'llama31_8b']",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": true,
+     "pass": false,
+     "status": "FAIL",
+     "diff_pp": 9.25,
+     "ci_pp": [
+      4.5,
+      14.000000000000002
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": false,
+     "status": "FAIL",
+     "diff_pp": 3.0,
+     "ci_pp": [
+      0.25,
+      6.0
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 18.0,
+     "ci_pp": [
+      13.0,
+      23.00624999999991
+     ]
+    }
+   }
+  },
+  "S1": {
+   "description": "Clean recent totals do not remove the drop: A0 - A3",
+   "label": "per-model",
+   "note": "testable and passing in only one model (qwen25_7b): not general",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": false,
+     "pass": true,
+     "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+     "diff_pp": 6.75,
+     "ci_pp": [
+      3.0,
+      10.5
+     ]
+    },
+    "llama31_8b": {
+     "testable": false,
+     "pass": false,
+     "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+     "diff_pp": 0.75,
+     "ci_pp": [
+      -2.0,
+      3.25
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 15.25,
+     "ci_pp": [
+      11.25,
+      19.5
+     ]
+    }
+   }
+  },
+  "S1b": {
+   "description": "...and barely reduce it (secondary): A3 - A1 within +-5 pp",
+   "label": "per-model",
+   "note": "passes in 0 of 1 testable models; fails in ['qwen25_7b']",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": false,
+     "pass": false,
+     "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+     "diff_pp": 2.5,
+     "ci_pp": [
+      -0.75,
+      5.75
+     ]
+    },
+    "llama31_8b": {
+     "testable": false,
+     "pass": true,
+     "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+     "diff_pp": 2.25,
+     "ci_pp": [
+      0.0,
+      4.5
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": false,
+     "status": "FAIL",
+     "diff_pp": 2.75,
+     "ci_pp": [
+      -1.0,
+      6.25
+     ]
+    }
+   }
+  },
+  "S2": {
+   "description": "The drop exists for never-seen target keys: A0u - A1u",
+   "label": "per-model",
+   "note": "testable and passing in only one model (qwen25_7b): not general",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": false,
+     "pass": true,
+     "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+     "diff_pp": 10.0,
+     "ci_pp": [
+      5.25,
+      14.75
+     ]
+    },
+    "llama31_8b": {
+     "testable": false,
+     "pass": false,
+     "status": "UNINFORMATIVE (S0 gate failed: reported, no claim)",
+     "diff_pp": 3.25,
+     "ci_pp": [
+      0.0,
+      6.5
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 14.499999999999998,
+     "ci_pp": [
+      10.0,
+      19.25
+     ]
+    }
+   }
+  },
+  "S3": {
+   "description": "Far contagion is null: F0 - F1 within +-5 pp",
+   "label": "general",
+   "note": "passes in all 3 models where it was testable",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": -1.3333333333333335,
+     "ci_pp": [
+      -3.166666666666667,
+      0.33333333333333337
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 0.33333333333333337,
+     "ci_pp": [
+      -0.5,
+      1.3333333333333335
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": -2.5,
+     "ci_pp": [
+      -4.0,
+      -1.0
+     ]
+    }
+   }
+  },
+  "S4": {
+   "description": "Correct own history works as a cache: Nin0 - Nout0",
+   "label": "per-model",
+   "note": "passes in 2 of 3 testable models; fails in ['llama31_8b']",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 25.5,
+     "ci_pp": [
+      18.75,
+      32.24999999999999
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": false,
+     "status": "FAIL",
+     "diff_pp": 8.5,
+     "ci_pp": [
+      4.5,
+      12.75
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 23.25,
+     "ci_pp": [
+      16.75,
+      29.750000000000004
+     ]
+    }
+   }
+  },
+  "S5": {
+   "description": "Wrong history removes the cache: Nin0 - Nin1",
+   "label": "general",
+   "note": "passes in all 3 models where it was testable",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 36.5,
+     "ci_pp": [
+      31.5,
+      41.5
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 11.0,
+     "ci_pp": [
+      7.75,
+      14.249999999999998
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 50.0,
+     "ci_pp": [
+      44.743750000000006,
+      55.00000000000001
+     ]
+    }
+   }
+  },
+  "S6": {
+   "description": "...with no effect when there is no cache: Nout0 - Nout1 within +-5 pp",
+   "label": "per-model",
+   "note": "passes in 2 of 3 testable models; fails in ['qwen3_8b']",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": true,
+     "pass": false,
+     "status": "FAIL",
+     "diff_pp": -11.25,
+     "ci_pp": [
+      -15.0,
+      -7.5
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 1.0,
+     "ci_pp": [
+      -0.5,
+      2.5
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 1.5,
+     "ci_pp": [
+      -1.25,
+      4.25
+     ]
+    }
+   }
+  }
+ },
+ "qwen_specific": true,
+ "non_qwen_models": [
+  "llama31_8b"
+ ]
+}
