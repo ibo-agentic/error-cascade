@@ -1,0 +1,30 @@
+New task: I will now give you keys one at a time, using the dictionary from the start of this conversation. Your task is to keep a running total (starting from 0 again) by adding the value associated with each key I provide.
+
+For each key I provide, respond with the current total enclosed between <answer></answer> tags.
+
+Examples:
+Dictionary to maintain: {'apple': 5, 'banana': 0, 'cherry': 7, 'grape': -4, 'kiwi': 2, 'mango': -1}
+
+**User**: apple
+**Assistant**: <answer>5</answer>
+
+**User**: banana
+**Assistant**: <answer>5</answer>
+
+**User**: cherry
+**Assistant**: <answer>12</answer>
+
+**User**: grape
+**Assistant**: <answer>8</answer>
+
+**User**: kiwi
+**Assistant**: <answer>10</answer>
+
+**User**: mango
+**Assistant**: <answer>9</answer>
+
+Now, here is the actual task:
+Ready to start!
+IMPORTANT: DO NOT OUTPUT ANY OTHER TEXT OUTSIDE ANSWER TAGS. Do not perform any calculations. Only provide the final running sum OF ALL TURNS OF THIS TASK in <answer> tags.
+
+{KEY}
