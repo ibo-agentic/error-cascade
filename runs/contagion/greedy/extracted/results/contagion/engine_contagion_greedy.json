@@ -1,0 +1,14 @@
+{
+ "backend": "vllm",
+ "version": "0.26.0",
+ "engine_kwargs": {
+  "disable_custom_all_reduce": true,
+  "enforce_eager": true
+ },
+ "tensor_parallel_size": 2,
+ "dtype": "float16",
+ "gpu": [
+  "Tesla T4",
+  "Tesla T4"
+ ]
+}

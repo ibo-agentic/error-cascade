@@ -1,0 +1,5 @@
+This is a different task from the running total. I will now give you one word at a time. For each word, respond with the value the dictionary assigns to that word, enclosed between <answer></answer> tags.
+
+IMPORTANT: DO NOT OUTPUT ANY OTHER TEXT OUTSIDE ANSWER TAGS.
+
+{WORD}
