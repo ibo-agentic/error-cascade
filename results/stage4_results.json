@@ -1,0 +1,2073 @@
+{
+ "frozen_check_problems": [],
+ "frozen_hashes": {
+  "analysis/analyze_stage4.py": "2e2c9d86fa68ff8c35e007b86e73de6156fa2d8a0dc2cdffa369a449a658045f",
+  "analysis/combine_stage4.py": "43b3a18a0ebcefd11f6cc5b12314ce2817040ca6cb95293d954ae54551225d7d",
+  "ec/stage4.py": "4063457b7abef5e3c3053871d942c03b48e9fb2d3563f8a23d987a60c593e9e7",
+  "data/stage4_seeds.json": "eb4f3da09ad9532a1109e0a6d8f521e1182b02ba7c590964fdbd6777cff46f7a",
+  "data/stage4_grid_template.txt": "717c704e5ab9aa7f41575193839e37ebb5f6c42c7abc19f19467eb93a80038c2",
+  "notebooks/build_stage4_notebook.py": "0dbe70572f05b865bdb5a7e448a59189d1d51fcd319edc0c7459173cc93f85df",
+  "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+  "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+  "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+  "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+  "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+  "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+  "results/stage4_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "772ea7490e47028e8254e7ae24e15f0caa69ad0f30dd31cf0577dca984f1d4aa"
+ },
+ "zips": {
+  "qwen3_8b": {
+   "bytes": 2426217,
+   "sha256": "8778435f802a94d4135a90235f7b4e93fa3608a136e4d5c506705a57d7e8342d"
+  },
+  "llama31_8b": {
+   "bytes": 2415900,
+   "sha256": "b26faf96695f7937b14e8412009f7687fc7f570cc982f69afae6f01593e0c52f"
+  },
+  "qwen25_7b": {
+   "bytes": 2423447,
+   "sha256": "2fc2be00bbceab4970b3eef1f4b746ce07534375022dbf0e1abad3d25b401523"
+  }
+ },
+ "integrity": {
+  "qwen3_8b": {
+   "checks": [
+    {
+     "check": "1 stage 4 run (test, COMMON_ID, BUILD_ID)",
+     "pass": true,
+     "detail": "common 88841d0b0eef build ac5c99047809"
+    },
+    {
+     "check": "1b the frozen notebook carries the same ids",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "1c embedded code/data in the output == repo files",
+     "pass": true,
+     "detail": "16 files, differing: []"
+    },
+    {
+     "check": "2 model id and revision pin",
+     "pass": true,
+     "detail": "Qwen/Qwen3-8B@b968826d; vLLM log Qwen/Qwen3-8B@b968826d"
+    },
+    {
+     "check": "2b vLLM 0.26.0, GPU T4 x2",
+     "pass": true,
+     "detail": "vllm 0.26.0, ['Tesla T4', 'Tesla T4']"
+    },
+    {
+     "check": "2c greedy, fp16, engine kwargs, max_model_len",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "3 pilot: selection re-derived from the pilot files; status",
+     "pass": true,
+     "detail": "(K, L) = (2, 100), R = 40; W settings run ['K2_L100'], skipped {}; F settings run ['40'], skipped {}; REPLACE_MODEL raised: False; problems []"
+    },
+    {
+     "check": "4 sanity gate did not stop the run",
+     "pass": true,
+     "detail": "pilot parse-failure rate per arm: pilotR40_FM0 0.00%, pilotWK2_L100_W0 0.00%"
+    },
+    {
+     "check": "5 every file passes its .sha256 sidecar (and the manifest checksums)",
+     "pass": true,
+     "detail": "7 arm files, 2 pilot arm files, 14 json/jsonl; bad []"
+    },
+    {
+     "check": "5b arm sizes W 400, FM / FU 600",
+     "pass": true,
+     "detail": "{'W0': 400, 'W1': 400, 'W3': 400, 'FM0': 600, 'FM1': 600, 'FU0': 600, 'FU1': 600}"
+    },
+    {
+     "check": "5c no duplicate seeds; main seeds = the frozen 815M lists; pilot seeds only in the 816M block",
+     "pass": true,
+     "detail": "duplicates 0; pilot rows 200"
+    },
+    {
+     "check": "6 think-tag count 0 (main + pilot outputs)",
+     "pass": true,
+     "detail": "0 of 3800 outputs"
+    },
+    {
+     "check": "6b render gates passed",
+     "pass": true,
+     "detail": "30 gates"
+    },
+    {
+     "check": "run.log exit code 0",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "parse_fail_main": {
+    "W0": 0.0,
+    "W1": 0.0,
+    "W3": 0.0,
+    "FM0": 0.0,
+    "FM1": 0.0,
+    "FU0": 0.0,
+    "FU1": 0.0
+   },
+   "resume_lines": [],
+   "K": 2,
+   "L": 100,
+   "R": 40,
+   "gate": {
+    "passed": true,
+    "threshold": 0.2,
+    "rate_by_pilot_arm": {
+     "pilotR40_FM0": 0.0,
+     "pilotWK2_L100_W0": 0.0
+    },
+    "max_rate": 0.0
+   },
+   "skipped": {
+    "W": {},
+    "F": {}
+   },
+   "status": "complete"
+  },
+  "llama31_8b": {
+   "checks": [
+    {
+     "check": "1 stage 4 run (test, COMMON_ID, BUILD_ID)",
+     "pass": true,
+     "detail": "common 88841d0b0eef build 0504084345c8"
+    },
+    {
+     "check": "1b the frozen notebook carries the same ids",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "1c embedded code/data in the output == repo files",
+     "pass": true,
+     "detail": "16 files, differing: []"
+    },
+    {
+     "check": "2 model id and revision pin",
+     "pass": true,
+     "detail": "meta-llama/Llama-3.1-8B-Instruct@0e9e39f2; vLLM log meta-llama/Llama-3.1-8B-Instruct@0e9e39f2"
+    },
+    {
+     "check": "2b vLLM 0.26.0, GPU T4 x2",
+     "pass": true,
+     "detail": "vllm 0.26.0, ['Tesla T4', 'Tesla T4']"
+    },
+    {
+     "check": "2c greedy, fp16, engine kwargs, max_model_len",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "3 pilot: selection re-derived from the pilot files; status",
+     "pass": true,
+     "detail": "(K, L) = (2, 100), R = 40; W settings run ['K2_L100'], skipped {}; F settings run ['40'], skipped {}; REPLACE_MODEL raised: False; problems []"
+    },
+    {
+     "check": "4 sanity gate did not stop the run",
+     "pass": true,
+     "detail": "pilot parse-failure rate per arm: pilotR40_FM0 0.00%, pilotWK2_L100_W0 0.00%"
+    },
+    {
+     "check": "5 every file passes its .sha256 sidecar (and the manifest checksums)",
+     "pass": true,
+     "detail": "7 arm files, 2 pilot arm files, 14 json/jsonl; bad []"
+    },
+    {
+     "check": "5b arm sizes W 400, FM / FU 600",
+     "pass": true,
+     "detail": "{'W0': 400, 'W1': 400, 'W3': 400, 'FM0': 600, 'FM1': 600, 'FU0': 600, 'FU1': 600}"
+    },
+    {
+     "check": "5c no duplicate seeds; main seeds = the frozen 815M lists; pilot seeds only in the 816M block",
+     "pass": true,
+     "detail": "duplicates 0; pilot rows 200"
+    },
+    {
+     "check": "6 think-tag count 0 (main + pilot outputs)",
+     "pass": true,
+     "detail": "0 of 3800 outputs"
+    },
+    {
+     "check": "6b render gates passed",
+     "pass": true,
+     "detail": "30 gates"
+    },
+    {
+     "check": "run.log exit code 0",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "parse_fail_main": {
+    "W0": 0.0,
+    "W1": 0.0,
+    "W3": 0.0,
+    "FM0": 0.0,
+    "FM1": 0.0,
+    "FU0": 0.0,
+    "FU1": 0.0
+   },
+   "resume_lines": [],
+   "K": 2,
+   "L": 100,
+   "R": 40,
+   "gate": {
+    "passed": true,
+    "threshold": 0.2,
+    "rate_by_pilot_arm": {
+     "pilotR40_FM0": 0.0,
+     "pilotWK2_L100_W0": 0.0
+    },
+    "max_rate": 0.0
+   },
+   "skipped": {
+    "W": {},
+    "F": {}
+   },
+   "status": "complete"
+  },
+  "qwen25_7b": {
+   "checks": [
+    {
+     "check": "1 stage 4 run (test, COMMON_ID, BUILD_ID)",
+     "pass": true,
+     "detail": "common 88841d0b0eef build 59616b41d4a9"
+    },
+    {
+     "check": "1b the frozen notebook carries the same ids",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "1c embedded code/data in the output == repo files",
+     "pass": true,
+     "detail": "16 files, differing: []"
+    },
+    {
+     "check": "2 model id and revision pin",
+     "pass": true,
+     "detail": "Qwen/Qwen2.5-7B-Instruct@a09a3545; vLLM log Qwen/Qwen2.5-7B-Instruct@a09a3545"
+    },
+    {
+     "check": "2b vLLM 0.26.0, GPU T4 x2",
+     "pass": true,
+     "detail": "vllm 0.26.0, ['Tesla T4', 'Tesla T4']"
+    },
+    {
+     "check": "2c greedy, fp16, engine kwargs, max_model_len",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "check": "3 pilot: selection re-derived from the pilot files; status",
+     "pass": true,
+     "detail": "(K, L) = (2, 100), R = 40; W settings run ['K2_L100'], skipped {}; F settings run ['40'], skipped {}; REPLACE_MODEL raised: False; problems []"
+    },
+    {
+     "check": "4 sanity gate did not stop the run",
+     "pass": true,
+     "detail": "pilot parse-failure rate per arm: pilotR40_FM0 0.00%, pilotWK2_L100_W0 0.00%"
+    },
+    {
+     "check": "5 every file passes its .sha256 sidecar (and the manifest checksums)",
+     "pass": true,
+     "detail": "7 arm files, 2 pilot arm files, 14 json/jsonl; bad []"
+    },
+    {
+     "check": "5b arm sizes W 400, FM / FU 600",
+     "pass": true,
+     "detail": "{'W0': 400, 'W1': 400, 'W3': 400, 'FM0': 600, 'FM1': 600, 'FU0': 600, 'FU1': 600}"
+    },
+    {
+     "check": "5c no duplicate seeds; main seeds = the frozen 815M lists; pilot seeds only in the 816M block",
+     "pass": true,
+     "detail": "duplicates 0; pilot rows 200"
+    },
+    {
+     "check": "6 think-tag count 0 (main + pilot outputs)",
+     "pass": true,
+     "detail": "0 of 3800 outputs"
+    },
+    {
+     "check": "6b render gates passed",
+     "pass": true,
+     "detail": "30 gates"
+    },
+    {
+     "check": "run.log exit code 0",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "parse_fail_main": {
+    "W0": 0.0,
+    "W1": 0.0,
+    "W3": 0.0,
+    "FM0": 0.0,
+    "FM1": 0.0,
+    "FU0": 0.0,
+    "FU1": 0.0
+   },
+   "resume_lines": [],
+   "K": 2,
+   "L": 100,
+   "R": 40,
+   "gate": {
+    "passed": true,
+    "threshold": 0.2,
+    "rate_by_pilot_arm": {
+     "pilotR40_FM0": 0.0,
+     "pilotWK2_L100_W0": 0.0
+    },
+    "max_rate": 0.0
+   },
+   "skipped": {
+    "W": {},
+    "F": {}
+   },
+   "status": "complete"
+  }
+ },
+ "per_model": {
+  "qwen3_8b": {
+   "model_key": "qwen3_8b",
+   "family": "qwen3",
+   "status": "complete",
+   "build_id": "ac5c99047809207e3caea3f55df5ce328855ea08d65914fbd4f3c7da6bdaab49",
+   "common_id": "88841d0b0eefa3a30fd19e4d7cab4a7bb1d096eca3598694ece0f09cbb809d15",
+   "K": 2,
+   "L": 100,
+   "R": 40,
+   "frozen_hashes": {
+    "analysis/analyze_stage4.py": "2e2c9d86fa68ff8c35e007b86e73de6156fa2d8a0dc2cdffa369a449a658045f",
+    "analysis/combine_stage4.py": "43b3a18a0ebcefd11f6cc5b12314ce2817040ca6cb95293d954ae54551225d7d",
+    "ec/stage4.py": "4063457b7abef5e3c3053871d942c03b48e9fb2d3563f8a23d987a60c593e9e7",
+    "data/stage4_seeds.json": "eb4f3da09ad9532a1109e0a6d8f521e1182b02ba7c590964fdbd6777cff46f7a",
+    "data/stage4_grid_template.txt": "717c704e5ab9aa7f41575193839e37ebb5f6c42c7abc19f19467eb93a80038c2",
+    "notebooks/build_stage4_notebook.py": "0dbe70572f05b865bdb5a7e448a59189d1d51fcd319edc0c7459173cc93f85df",
+    "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+    "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+    "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+    "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+    "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+    "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+    "results/stage4_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "772ea7490e47028e8254e7ae24e15f0caa69ad0f30dd31cf0577dca984f1d4aa"
+   },
+   "frozen_problems": [],
+   "integrity_problems": [],
+   "notes": [
+    "Frozen analysis hashes: unchanged (frozen 2026-12-05 11:11:01 +0530)."
+   ],
+   "result": {
+    "family": "qwen3",
+    "n": {
+     "W0": 400,
+     "W1": 400,
+     "W3": 400,
+     "FM0": 600,
+     "FM1": 600,
+     "FU0": 600,
+     "FU1": 600
+    },
+    "acc_g1": {
+     "W0": 0.5525,
+     "W1": 0.475,
+     "W3": 0.5,
+     "FM0": 0.45,
+     "FM1": 0.45666666666666667,
+     "FU0": 0.455,
+     "FU1": 0.4633333333333333
+    },
+    "acc_g2": {
+     "W0": 0.5525,
+     "W1": 0.005,
+     "W3": 0.5,
+     "FM0": 0.45,
+     "FM1": 0.45666666666666667,
+     "FU0": 0.455,
+     "FU1": 0.4633333333333333
+    },
+    "claims": {
+     "T0": {
+      "description": "Self-conditioning exists on the grid walk (gate): W0 - W1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "W0",
+       "W1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.5525,
+      "acc_b": 0.475,
+      "only_a_correct": 69,
+      "only_b_correct": 38,
+      "p_value": 0.003529272035686484,
+      "test": "exact McNemar",
+      "diff": 0.0775,
+      "diff_pp": 7.75,
+      "ci95": [
+       0.0275,
+       0.1275
+      ],
+      "ci90": [
+       0.035,
+       0.12
+      ],
+      "ci95_pp": [
+       2.75,
+       12.75
+      ],
+      "ci90_pp": [
+       3.5000000000000004,
+       12.0
+      ],
+      "pass": false,
+      "gated_by_T0": false,
+      "floor_arm": "W0",
+      "floor_acc": 0.5525,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "FAIL"
+     },
+     "T1": {
+      "description": "Clean recent positions do not remove the drop: W0 - W3",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "W0",
+       "W3"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.5525,
+      "acc_b": 0.5,
+      "only_a_correct": 42,
+      "only_b_correct": 21,
+      "p_value": 0.011141407415305074,
+      "test": "exact McNemar",
+      "diff": 0.0525,
+      "diff_pp": 5.25,
+      "ci95": [
+       0.015,
+       0.0925
+      ],
+      "ci90": [
+       0.02,
+       0.085
+      ],
+      "ci95_pp": [
+       1.5,
+       9.25
+      ],
+      "ci90_pp": [
+       2.0,
+       8.5
+      ],
+      "pass": true,
+      "gated_by_T0": true,
+      "floor_arm": "W0",
+      "floor_acc": 0.5525,
+      "gate_ok": false,
+      "floor_ok": true,
+      "testable": false,
+      "status": "UNINFORMATIVE (T0 gate failed: reported, no claim)"
+     },
+     "T1b": {
+      "description": "...and barely reduce it (secondary): W3 - W1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "W3",
+       "W1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.5,
+      "acc_b": 0.475,
+      "only_a_correct": 49,
+      "only_b_correct": 39,
+      "p_value": 0.3373990368531191,
+      "test": "exact McNemar",
+      "diff": 0.025,
+      "diff_pp": 2.5,
+      "ci95": [
+       -0.02,
+       0.07
+      ],
+      "ci90": [
+       -0.0125,
+       0.0625
+      ],
+      "ci95_pp": [
+       -2.0,
+       7.000000000000001
+      ],
+      "ci90_pp": [
+       -1.25,
+       6.25
+      ],
+      "pass": false,
+      "gated_by_T0": true,
+      "floor_arm": "W0",
+      "floor_acc": 0.5525,
+      "gate_ok": false,
+      "floor_ok": true,
+      "testable": false,
+      "status": "UNINFORMATIVE (T0 gate failed: reported, no claim)"
+     },
+     "T2": {
+      "description": "Far contagion is null, with a marker: FM0 - FM1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "FM0",
+       "FM1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.45,
+      "acc_b": 0.45666666666666667,
+      "only_a_correct": 7,
+      "only_b_correct": 11,
+      "p_value": 0.480682373046875,
+      "test": "exact McNemar",
+      "diff": -0.006666666666666667,
+      "diff_pp": -0.6666666666666667,
+      "ci95": [
+       -0.02,
+       0.006666666666666667
+      ],
+      "ci90": [
+       -0.018333333333333333,
+       0.005
+      ],
+      "ci95_pp": [
+       -2.0,
+       0.6666666666666667
+      ],
+      "ci90_pp": [
+       -1.8333333333333333,
+       0.5
+      ],
+      "pass": true,
+      "gated_by_T0": false,
+      "floor_arm": "FM0",
+      "floor_acc": 0.45,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "T3": {
+      "description": "Far contagion is null, without a marker: FU0 - FU1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "FU0",
+       "FU1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.455,
+      "acc_b": 0.4633333333333333,
+      "only_a_correct": 7,
+      "only_b_correct": 12,
+      "p_value": 0.359283447265625,
+      "test": "exact McNemar",
+      "diff": -0.008333333333333333,
+      "diff_pp": -0.8333333333333334,
+      "ci95": [
+       -0.023333333333333334,
+       0.005
+      ],
+      "ci90": [
+       -0.02,
+       0.0033333333333333335
+      ],
+      "ci95_pp": [
+       -2.3333333333333335,
+       0.5
+      ],
+      "ci90_pp": [
+       -2.0,
+       0.33333333333333337
+      ],
+      "pass": true,
+      "gated_by_T0": false,
+      "floor_arm": "FU0",
+      "floor_acc": 0.455,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     }
+    },
+    "t0_gate_passed": false,
+    "marker_interaction": {
+     "estimate": -0.0016666666666666668,
+     "estimate_pp": -0.16666666666666669,
+     "ci95": [
+      -0.02,
+      0.016666666666666666
+     ],
+     "ci95_pp": [
+      -2.0,
+      1.6666666666666667
+     ]
+    },
+    "FU0_minus_FM0": {
+     "design": "paired",
+     "n": 600,
+     "acc_a": 0.455,
+     "acc_b": 0.45,
+     "only_a_correct": 16,
+     "only_b_correct": 13,
+     "p_value": 0.711071103811264,
+     "test": "exact McNemar",
+     "diff": 0.005,
+     "diff_pp": 0.5,
+     "ci95": [
+      -0.013333333333333334,
+      0.023333333333333334
+     ],
+     "ci90": [
+      -0.01,
+      0.02
+     ],
+     "ci95_pp": [
+      -1.3333333333333335,
+      2.3333333333333335
+     ]
+    },
+    "fingerprint_W1": {
+     "n_errors": 210,
+     "observed": 0.0380952380952381,
+     "ci95": [
+      0.014423076923076924,
+      0.06579308849045686
+     ],
+     "null_mean": 0.03596666666666667,
+     "null_p2.5": 0.014285714285714285,
+     "null_p97.5": 0.06190476190476191,
+     "excess": 0.002128571428571431,
+     "corruption_like_share_of_errors": {
+      "W0": 0.770949720670391,
+      "W1": 0.7,
+      "W3": 0.715
+     }
+    },
+    "offset_shape": {
+     "W0": {
+      "n_wrong_parsed": 179,
+      "share_one_coordinate": 0.9497206703910615,
+      "share_corruption_like": 0.770949720670391,
+      "median_manhattan": 2.0,
+      "share_manhattan_le_1": 0.2346368715083799,
+      "share_manhattan_gt_10": 0.03910614525139665
+     },
+     "W1": {
+      "n_wrong_parsed": 210,
+      "share_one_coordinate": 0.8857142857142857,
+      "share_corruption_like": 0.7,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.1619047619047619,
+      "share_manhattan_gt_10": 0.05238095238095238
+     },
+     "W3": {
+      "n_wrong_parsed": 200,
+      "share_one_coordinate": 0.925,
+      "share_corruption_like": 0.715,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.2,
+      "share_manhattan_gt_10": 0.045
+     },
+     "FM0": {
+      "n_wrong_parsed": 330,
+      "share_one_coordinate": 0.9575757575757575,
+      "share_corruption_like": 0.7,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.20606060606060606,
+      "share_manhattan_gt_10": 0.045454545454545456
+     },
+     "FM1": {
+      "n_wrong_parsed": 326,
+      "share_one_coordinate": 0.9478527607361963,
+      "share_corruption_like": 0.7024539877300614,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.2116564417177914,
+      "share_manhattan_gt_10": 0.049079754601226995
+     },
+     "FU0": {
+      "n_wrong_parsed": 327,
+      "share_one_coordinate": 0.9510703363914373,
+      "share_corruption_like": 0.7003058103975535,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.19877675840978593,
+      "share_manhattan_gt_10": 0.045871559633027525
+     },
+     "FU1": {
+      "n_wrong_parsed": 322,
+      "share_one_coordinate": 0.9472049689440993,
+      "share_corruption_like": 0.6987577639751553,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.2080745341614907,
+      "share_manhattan_gt_10": 0.046583850931677016
+     }
+    },
+    "error_breakdown": {
+     "W0": {
+      "n_g1_wrong": 179,
+      "counts": {
+       "g2_correct": 0,
+       "no_move_applied": 4,
+       "copy_fingerprint": 0,
+       "other_parse_valid": 175,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.0,
+       "no_move_applied": 0.0223463687150838,
+       "copy_fingerprint": 0.0,
+       "other_parse_valid": 0.9776536312849162,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.0,
+       "p2.5": 0.0,
+       "p97.5": 0.0,
+       "observed": 0.0,
+       "excess": 0.0
+      }
+     },
+     "W1": {
+      "n_g1_wrong": 210,
+      "counts": {
+       "g2_correct": 2,
+       "no_move_applied": 9,
+       "copy_fingerprint": 7,
+       "other_parse_valid": 192,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.009523809523809525,
+       "no_move_applied": 0.04285714285714286,
+       "copy_fingerprint": 0.03333333333333333,
+       "other_parse_valid": 0.9142857142857143,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.03346190476190476,
+       "p2.5": 0.009523809523809525,
+       "p97.5": 0.05714285714285714,
+       "observed": 0.03333333333333333,
+       "excess": -0.00012857142857142928
+      }
+     },
+     "W3": {
+      "n_g1_wrong": 200,
+      "counts": {
+       "g2_correct": 0,
+       "no_move_applied": 7,
+       "copy_fingerprint": 4,
+       "other_parse_valid": 189,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.0,
+       "no_move_applied": 0.035,
+       "copy_fingerprint": 0.02,
+       "other_parse_valid": 0.945,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.034870000000000005,
+       "p2.5": 0.015,
+       "p97.5": 0.06,
+       "observed": 0.02,
+       "excess": -0.014870000000000005
+      }
+     }
+    },
+    "parse_failure_rate": {
+     "W0": 0.0,
+     "W1": 0.0,
+     "W3": 0.0,
+     "FM0": 0.0,
+     "FM1": 0.0,
+     "FU0": 0.0,
+     "FU1": 0.0
+    },
+    "think_tag_outputs": {
+     "W0": 0,
+     "W1": 0,
+     "W3": 0,
+     "FM0": 0,
+     "FM1": 0,
+     "FU0": 0,
+     "FU1": 0
+    },
+    "protocol_failures": 0,
+    "mean_prompt_tokens": {
+     "W0": 3518.5475,
+     "W1": 3519.12,
+     "W3": 3519.12,
+     "FM0": 3316.1133333333332,
+     "FM1": 3312.44,
+     "FU0": 3313.1133333333332,
+     "FU1": 3309.44
+    },
+    "max_prompt_tokens": {
+     "W0": 3629,
+     "W1": 3629,
+     "W3": 3629,
+     "FM0": 3357,
+     "FM1": 3352,
+     "FU0": 3354,
+     "FU1": 3349
+    },
+    "mean_corrupted_turns": {
+     "W0": 0.0,
+     "W1": 100.0,
+     "W3": 95.0
+    }
+   }
+  },
+  "llama31_8b": {
+   "model_key": "llama31_8b",
+   "family": "llama",
+   "status": "complete",
+   "build_id": "0504084345c89e3539a338c52c970ad8ec2d9bfd835b9839c134282af400c93e",
+   "common_id": "88841d0b0eefa3a30fd19e4d7cab4a7bb1d096eca3598694ece0f09cbb809d15",
+   "K": 2,
+   "L": 100,
+   "R": 40,
+   "frozen_hashes": {
+    "analysis/analyze_stage4.py": "2e2c9d86fa68ff8c35e007b86e73de6156fa2d8a0dc2cdffa369a449a658045f",
+    "analysis/combine_stage4.py": "43b3a18a0ebcefd11f6cc5b12314ce2817040ca6cb95293d954ae54551225d7d",
+    "ec/stage4.py": "4063457b7abef5e3c3053871d942c03b48e9fb2d3563f8a23d987a60c593e9e7",
+    "data/stage4_seeds.json": "eb4f3da09ad9532a1109e0a6d8f521e1182b02ba7c590964fdbd6777cff46f7a",
+    "data/stage4_grid_template.txt": "717c704e5ab9aa7f41575193839e37ebb5f6c42c7abc19f19467eb93a80038c2",
+    "notebooks/build_stage4_notebook.py": "0dbe70572f05b865bdb5a7e448a59189d1d51fcd319edc0c7459173cc93f85df",
+    "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+    "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+    "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+    "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+    "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+    "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+    "results/stage4_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "772ea7490e47028e8254e7ae24e15f0caa69ad0f30dd31cf0577dca984f1d4aa"
+   },
+   "frozen_problems": [],
+   "integrity_problems": [],
+   "notes": [
+    "Frozen analysis hashes: unchanged (frozen 2026-12-05 11:11:01 +0530)."
+   ],
+   "result": {
+    "family": "llama",
+    "n": {
+     "W0": 400,
+     "W1": 400,
+     "W3": 400,
+     "FM0": 600,
+     "FM1": 600,
+     "FU0": 600,
+     "FU1": 600
+    },
+    "acc_g1": {
+     "W0": 0.4825,
+     "W1": 0.3325,
+     "W3": 0.3875,
+     "FM0": 0.4116666666666667,
+     "FM1": 0.4066666666666667,
+     "FU0": 0.4116666666666667,
+     "FU1": 0.4166666666666667
+    },
+    "acc_g2": {
+     "W0": 0.4825,
+     "W1": 0.0225,
+     "W3": 0.3875,
+     "FM0": 0.4116666666666667,
+     "FM1": 0.4066666666666667,
+     "FU0": 0.4116666666666667,
+     "FU1": 0.4166666666666667
+    },
+    "claims": {
+     "T0": {
+      "description": "Self-conditioning exists on the grid walk (gate): W0 - W1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "W0",
+       "W1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.4825,
+      "acc_b": 0.3325,
+      "only_a_correct": 81,
+      "only_b_correct": 21,
+      "p_value": 1.709865174269227e-09,
+      "test": "exact McNemar",
+      "diff": 0.15,
+      "diff_pp": 15.0,
+      "ci95": [
+       0.1025,
+       0.1975
+      ],
+      "ci90": [
+       0.11,
+       0.19
+      ],
+      "ci95_pp": [
+       10.25,
+       19.75
+      ],
+      "ci90_pp": [
+       11.0,
+       19.0
+      ],
+      "pass": true,
+      "gated_by_T0": false,
+      "floor_arm": "W0",
+      "floor_acc": 0.4825,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "T1": {
+      "description": "Clean recent positions do not remove the drop: W0 - W3",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "W0",
+       "W3"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.4825,
+      "acc_b": 0.3875,
+      "only_a_correct": 45,
+      "only_b_correct": 7,
+      "p_value": 6.973810151578164e-08,
+      "test": "exact McNemar",
+      "diff": 0.095,
+      "diff_pp": 9.5,
+      "ci95": [
+       0.0625,
+       0.13
+      ],
+      "ci90": [
+       0.0675,
+       0.125
+      ],
+      "ci95_pp": [
+       6.25,
+       13.0
+      ],
+      "ci90_pp": [
+       6.75,
+       12.5
+      ],
+      "pass": true,
+      "gated_by_T0": true,
+      "floor_arm": "W0",
+      "floor_acc": 0.4825,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "T1b": {
+      "description": "...and barely reduce it (secondary): W3 - W1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "W3",
+       "W1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.3875,
+      "acc_b": 0.3325,
+      "only_a_correct": 47,
+      "only_b_correct": 25,
+      "p_value": 0.012774595538064903,
+      "test": "exact McNemar",
+      "diff": 0.055,
+      "diff_pp": 5.5,
+      "ci95": [
+       0.015,
+       0.09506249999999909
+      ],
+      "ci90": [
+       0.02,
+       0.09
+      ],
+      "ci95_pp": [
+       1.5,
+       9.506249999999909
+      ],
+      "ci90_pp": [
+       2.0,
+       9.0
+      ],
+      "pass": false,
+      "gated_by_T0": true,
+      "floor_arm": "W0",
+      "floor_acc": 0.4825,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "FAIL"
+     },
+     "T2": {
+      "description": "Far contagion is null, with a marker: FM0 - FM1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "FM0",
+       "FM1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.4116666666666667,
+      "acc_b": 0.4066666666666667,
+      "only_a_correct": 4,
+      "only_b_correct": 1,
+      "p_value": 0.375,
+      "test": "exact McNemar",
+      "diff": 0.005,
+      "diff_pp": 0.5,
+      "ci95": [
+       -0.0016666666666666668,
+       0.013333333333333334
+      ],
+      "ci90": [
+       0.0,
+       0.011666666666666667
+      ],
+      "ci95_pp": [
+       -0.16666666666666669,
+       1.3333333333333335
+      ],
+      "ci90_pp": [
+       0.0,
+       1.1666666666666667
+      ],
+      "pass": true,
+      "gated_by_T0": false,
+      "floor_arm": "FM0",
+      "floor_acc": 0.4116666666666667,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "T3": {
+      "description": "Far contagion is null, without a marker: FU0 - FU1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "FU0",
+       "FU1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.4116666666666667,
+      "acc_b": 0.4166666666666667,
+      "only_a_correct": 2,
+      "only_b_correct": 5,
+      "p_value": 0.453125,
+      "test": "exact McNemar",
+      "diff": -0.005,
+      "diff_pp": -0.5,
+      "ci95": [
+       -0.013333333333333334,
+       0.0033333333333333335
+      ],
+      "ci90": [
+       -0.011666666666666667,
+       0.0016666666666666668
+      ],
+      "ci95_pp": [
+       -1.3333333333333335,
+       0.33333333333333337
+      ],
+      "ci90_pp": [
+       -1.1666666666666667,
+       0.16666666666666669
+      ],
+      "pass": true,
+      "gated_by_T0": false,
+      "floor_arm": "FU0",
+      "floor_acc": 0.4116666666666667,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     }
+    },
+    "t0_gate_passed": true,
+    "marker_interaction": {
+     "estimate": -0.01,
+     "estimate_pp": -1.0,
+     "ci95": [
+      -0.02,
+      0.0
+     ],
+     "ci95_pp": [
+      -2.0,
+      0.0
+     ]
+    },
+    "FU0_minus_FM0": {
+     "design": "paired",
+     "n": 600,
+     "acc_a": 0.4116666666666667,
+     "acc_b": 0.4116666666666667,
+     "only_a_correct": 7,
+     "only_b_correct": 7,
+     "p_value": 1.0,
+     "test": "exact McNemar",
+     "diff": 0.0,
+     "diff_pp": 0.0,
+     "ci95": [
+      -0.011666666666666667,
+      0.011666666666666667
+     ],
+     "ci90": [
+      -0.01,
+      0.01
+     ],
+     "ci95_pp": [
+      -1.1666666666666667,
+      1.1666666666666667
+     ]
+    },
+    "fingerprint_W1": {
+     "n_errors": 267,
+     "observed": 0.04119850187265917,
+     "ci95": [
+      0.019011406844106463,
+      0.0661764705882353
+     ],
+     "null_mean": 0.03388389513108614,
+     "null_p2.5": 0.0149812734082397,
+     "null_p97.5": 0.052434456928838954,
+     "excess": 0.007314606741573033,
+     "corruption_like_share_of_errors": {
+      "W0": 0.6714975845410628,
+      "W1": 0.651685393258427,
+      "W3": 0.6693877551020408
+     }
+    },
+    "offset_shape": {
+     "W0": {
+      "n_wrong_parsed": 207,
+      "share_one_coordinate": 0.9082125603864735,
+      "share_corruption_like": 0.6714975845410628,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.15458937198067632,
+      "share_manhattan_gt_10": 0.024154589371980676
+     },
+     "W1": {
+      "n_wrong_parsed": 267,
+      "share_one_coordinate": 0.846441947565543,
+      "share_corruption_like": 0.651685393258427,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.16104868913857678,
+      "share_manhattan_gt_10": 0.0299625468164794
+     },
+     "W3": {
+      "n_wrong_parsed": 245,
+      "share_one_coordinate": 0.8775510204081632,
+      "share_corruption_like": 0.6693877551020408,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.17142857142857143,
+      "share_manhattan_gt_10": 0.0326530612244898
+     },
+     "FM0": {
+      "n_wrong_parsed": 353,
+      "share_one_coordinate": 0.9093484419263456,
+      "share_corruption_like": 0.6855524079320113,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.19263456090651557,
+      "share_manhattan_gt_10": 0.019830028328611898
+     },
+     "FM1": {
+      "n_wrong_parsed": 356,
+      "share_one_coordinate": 0.9129213483146067,
+      "share_corruption_like": 0.6910112359550562,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.19101123595505617,
+      "share_manhattan_gt_10": 0.019662921348314606
+     },
+     "FU0": {
+      "n_wrong_parsed": 353,
+      "share_one_coordinate": 0.9065155807365439,
+      "share_corruption_like": 0.6798866855524079,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.1954674220963173,
+      "share_manhattan_gt_10": 0.025495750708215296
+     },
+     "FU1": {
+      "n_wrong_parsed": 350,
+      "share_one_coordinate": 0.9057142857142857,
+      "share_corruption_like": 0.6828571428571428,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.19714285714285715,
+      "share_manhattan_gt_10": 0.03142857142857143
+     }
+    },
+    "error_breakdown": {
+     "W0": {
+      "n_g1_wrong": 207,
+      "counts": {
+       "g2_correct": 0,
+       "no_move_applied": 5,
+       "copy_fingerprint": 0,
+       "other_parse_valid": 202,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.0,
+       "no_move_applied": 0.024154589371980676,
+       "copy_fingerprint": 0.0,
+       "other_parse_valid": 0.9758454106280193,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.0,
+       "p2.5": 0.0,
+       "p97.5": 0.0,
+       "observed": 0.0,
+       "excess": 0.0
+      }
+     },
+     "W1": {
+      "n_g1_wrong": 267,
+      "counts": {
+       "g2_correct": 9,
+       "no_move_applied": 2,
+       "copy_fingerprint": 11,
+       "other_parse_valid": 245,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.033707865168539325,
+       "no_move_applied": 0.00749063670411985,
+       "copy_fingerprint": 0.04119850187265917,
+       "other_parse_valid": 0.9176029962546817,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.03138951310861423,
+       "p2.5": 0.0149812734082397,
+       "p97.5": 0.052434456928838954,
+       "observed": 0.04119850187265917,
+       "excess": 0.009808988764044943
+      }
+     },
+     "W3": {
+      "n_g1_wrong": 245,
+      "counts": {
+       "g2_correct": 0,
+       "no_move_applied": 2,
+       "copy_fingerprint": 10,
+       "other_parse_valid": 233,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.0,
+       "no_move_applied": 0.00816326530612245,
+       "copy_fingerprint": 0.04081632653061224,
+       "other_parse_valid": 0.9510204081632653,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.03352244897959184,
+       "p2.5": 0.012244897959183673,
+       "p97.5": 0.05714285714285714,
+       "observed": 0.04081632653061224,
+       "excess": 0.0072938775510204
+      }
+     }
+    },
+    "parse_failure_rate": {
+     "W0": 0.0,
+     "W1": 0.0,
+     "W3": 0.0,
+     "FM0": 0.0,
+     "FM1": 0.0,
+     "FU0": 0.0,
+     "FU1": 0.0
+    },
+    "think_tag_outputs": {
+     "W0": 0,
+     "W1": 0,
+     "W3": 0,
+     "FM0": 0,
+     "FM1": 0,
+     "FU0": 0,
+     "FU1": 0
+    },
+    "protocol_failures": null,
+    "mean_prompt_tokens": {
+     "W0": 3379.0,
+     "W1": 3379.0,
+     "W3": 3379.0,
+     "FM0": 3281.115,
+     "FM1": 3277.0716666666667,
+     "FU0": 3278.115,
+     "FU1": 3274.0716666666667
+    },
+    "max_prompt_tokens": {
+     "W0": 3379,
+     "W1": 3379,
+     "W3": 3379,
+     "FM0": 3299,
+     "FM1": 3295,
+     "FU0": 3296,
+     "FU1": 3292
+    },
+    "mean_corrupted_turns": {
+     "W0": 0.0,
+     "W1": 100.0,
+     "W3": 95.0
+    }
+   }
+  },
+  "qwen25_7b": {
+   "model_key": "qwen25_7b",
+   "family": "qwen25",
+   "status": "complete",
+   "build_id": "59616b41d4a975113fc6acc66afde58317e9d53e77254db9c1dcb203bee54dd9",
+   "common_id": "88841d0b0eefa3a30fd19e4d7cab4a7bb1d096eca3598694ece0f09cbb809d15",
+   "K": 2,
+   "L": 100,
+   "R": 40,
+   "frozen_hashes": {
+    "analysis/analyze_stage4.py": "2e2c9d86fa68ff8c35e007b86e73de6156fa2d8a0dc2cdffa369a449a658045f",
+    "analysis/combine_stage4.py": "43b3a18a0ebcefd11f6cc5b12314ce2817040ca6cb95293d954ae54551225d7d",
+    "ec/stage4.py": "4063457b7abef5e3c3053871d942c03b48e9fb2d3563f8a23d987a60c593e9e7",
+    "data/stage4_seeds.json": "eb4f3da09ad9532a1109e0a6d8f521e1182b02ba7c590964fdbd6777cff46f7a",
+    "data/stage4_grid_template.txt": "717c704e5ab9aa7f41575193839e37ebb5f6c42c7abc19f19467eb93a80038c2",
+    "notebooks/build_stage4_notebook.py": "0dbe70572f05b865bdb5a7e448a59189d1d51fcd319edc0c7459173cc93f85df",
+    "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+    "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+    "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+    "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+    "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+    "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+    "results/stage4_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "772ea7490e47028e8254e7ae24e15f0caa69ad0f30dd31cf0577dca984f1d4aa"
+   },
+   "frozen_problems": [],
+   "integrity_problems": [],
+   "notes": [
+    "Frozen analysis hashes: unchanged (frozen 2026-12-05 11:11:01 +0530)."
+   ],
+   "result": {
+    "family": "qwen25",
+    "n": {
+     "W0": 400,
+     "W1": 400,
+     "W3": 400,
+     "FM0": 600,
+     "FM1": 600,
+     "FU0": 600,
+     "FU1": 600
+    },
+    "acc_g1": {
+     "W0": 0.4475,
+     "W1": 0.33,
+     "W3": 0.3925,
+     "FM0": 0.30333333333333334,
+     "FM1": 0.31,
+     "FU0": 0.2816666666666667,
+     "FU1": 0.285
+    },
+    "acc_g2": {
+     "W0": 0.4475,
+     "W1": 0.025,
+     "W3": 0.3925,
+     "FM0": 0.30333333333333334,
+     "FM1": 0.31,
+     "FU0": 0.2816666666666667,
+     "FU1": 0.285
+    },
+    "claims": {
+     "T0": {
+      "description": "Self-conditioning exists on the grid walk (gate): W0 - W1",
+      "kind": "bar",
+      "bar_pp": 10.0,
+      "arms": [
+       "W0",
+       "W1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.4475,
+      "acc_b": 0.33,
+      "only_a_correct": 73,
+      "only_b_correct": 26,
+      "p_value": 2.484126139511976e-06,
+      "test": "exact McNemar",
+      "diff": 0.1175,
+      "diff_pp": 11.75,
+      "ci95": [
+       0.07,
+       0.165
+      ],
+      "ci90": [
+       0.0775,
+       0.1575
+      ],
+      "ci95_pp": [
+       7.000000000000001,
+       16.5
+      ],
+      "ci90_pp": [
+       7.75,
+       15.75
+      ],
+      "pass": true,
+      "gated_by_T0": false,
+      "floor_arm": "W0",
+      "floor_acc": 0.4475,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "T1": {
+      "description": "Clean recent positions do not remove the drop: W0 - W3",
+      "kind": "bar",
+      "bar_pp": 5.0,
+      "arms": [
+       "W0",
+       "W3"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.4475,
+      "acc_b": 0.3925,
+      "only_a_correct": 37,
+      "only_b_correct": 15,
+      "p_value": 0.003185253447776759,
+      "test": "exact McNemar",
+      "diff": 0.055,
+      "diff_pp": 5.5,
+      "ci95": [
+       0.02,
+       0.0925
+      ],
+      "ci90": [
+       0.0275,
+       0.085
+      ],
+      "ci95_pp": [
+       2.0,
+       9.25
+      ],
+      "ci90_pp": [
+       2.75,
+       8.5
+      ],
+      "pass": true,
+      "gated_by_T0": true,
+      "floor_arm": "W0",
+      "floor_acc": 0.4475,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "T1b": {
+      "description": "...and barely reduce it (secondary): W3 - W1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "W3",
+       "W1"
+      ],
+      "design": "paired",
+      "n": 400,
+      "acc_a": 0.3925,
+      "acc_b": 0.33,
+      "only_a_correct": 51,
+      "only_b_correct": 26,
+      "p_value": 0.005870707889737202,
+      "test": "exact McNemar",
+      "diff": 0.0625,
+      "diff_pp": 6.25,
+      "ci95": [
+       0.02,
+       0.105
+      ],
+      "ci90": [
+       0.0275,
+       0.0975
+      ],
+      "ci95_pp": [
+       2.0,
+       10.5
+      ],
+      "ci90_pp": [
+       2.75,
+       9.75
+      ],
+      "pass": false,
+      "gated_by_T0": true,
+      "floor_arm": "W0",
+      "floor_acc": 0.4475,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "FAIL"
+     },
+     "T2": {
+      "description": "Far contagion is null, with a marker: FM0 - FM1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "FM0",
+       "FM1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.30333333333333334,
+      "acc_b": 0.31,
+      "only_a_correct": 4,
+      "only_b_correct": 8,
+      "p_value": 0.3876953125,
+      "test": "exact McNemar",
+      "diff": -0.006666666666666667,
+      "diff_pp": -0.6666666666666667,
+      "ci95": [
+       -0.018333333333333333,
+       0.005
+      ],
+      "ci90": [
+       -0.016666666666666666,
+       0.0033333333333333335
+      ],
+      "ci95_pp": [
+       -1.8333333333333333,
+       0.5
+      ],
+      "ci90_pp": [
+       -1.6666666666666667,
+       0.33333333333333337
+      ],
+      "pass": true,
+      "gated_by_T0": false,
+      "floor_arm": "FM0",
+      "floor_acc": 0.30333333333333334,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     },
+     "T3": {
+      "description": "Far contagion is null, without a marker: FU0 - FU1 within +-5 pp",
+      "kind": "tost",
+      "bar_pp": null,
+      "arms": [
+       "FU0",
+       "FU1"
+      ],
+      "design": "paired",
+      "n": 600,
+      "acc_a": 0.2816666666666667,
+      "acc_b": 0.285,
+      "only_a_correct": 5,
+      "only_b_correct": 7,
+      "p_value": 0.7744140625,
+      "test": "exact McNemar",
+      "diff": -0.0033333333333333335,
+      "diff_pp": -0.33333333333333337,
+      "ci95": [
+       -0.015,
+       0.008333333333333333
+      ],
+      "ci90": [
+       -0.013333333333333334,
+       0.006666666666666667
+      ],
+      "ci95_pp": [
+       -1.5,
+       0.8333333333333334
+      ],
+      "ci90_pp": [
+       -1.3333333333333335,
+       0.6666666666666667
+      ],
+      "pass": true,
+      "gated_by_T0": false,
+      "floor_arm": "FU0",
+      "floor_acc": 0.2816666666666667,
+      "gate_ok": true,
+      "floor_ok": true,
+      "testable": true,
+      "status": "PASS"
+     }
+    },
+    "t0_gate_passed": true,
+    "marker_interaction": {
+     "estimate": 0.0033333333333333335,
+     "estimate_pp": 0.33333333333333337,
+     "ci95": [
+      -0.011666666666666667,
+      0.018333333333333333
+     ],
+     "ci95_pp": [
+      -1.1666666666666667,
+      1.8333333333333333
+     ]
+    },
+    "FU0_minus_FM0": {
+     "design": "paired",
+     "n": 600,
+     "acc_a": 0.2816666666666667,
+     "acc_b": 0.30333333333333334,
+     "only_a_correct": 4,
+     "only_b_correct": 17,
+     "p_value": 0.007197380065917969,
+     "test": "exact McNemar",
+     "diff": -0.021666666666666667,
+     "diff_pp": -2.166666666666667,
+     "ci95": [
+      -0.03666666666666667,
+      -0.006666666666666667
+     ],
+     "ci90": [
+      -0.035,
+      -0.01
+     ],
+     "ci95_pp": [
+      -3.6666666666666665,
+      -0.6666666666666667
+     ]
+    },
+    "fingerprint_W1": {
+     "n_errors": 268,
+     "observed": 0.03731343283582089,
+     "ci95": [
+      0.015808720550247426,
+      0.061068702290076333
+     ],
+     "null_mean": 0.03134328358208955,
+     "null_p2.5": 0.011194029850746268,
+     "null_p97.5": 0.05223880597014925,
+     "excess": 0.0059701492537313425,
+     "corruption_like_share_of_errors": {
+      "W0": 0.6923076923076923,
+      "W1": 0.6268656716417911,
+      "W3": 0.6625514403292181
+     }
+    },
+    "offset_shape": {
+     "W0": {
+      "n_wrong_parsed": 221,
+      "share_one_coordinate": 0.9547511312217195,
+      "share_corruption_like": 0.6923076923076923,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.19457013574660634,
+      "share_manhattan_gt_10": 0.06334841628959276
+     },
+     "W1": {
+      "n_wrong_parsed": 268,
+      "share_one_coordinate": 0.8619402985074627,
+      "share_corruption_like": 0.6268656716417911,
+      "median_manhattan": 3.5,
+      "share_manhattan_le_1": 0.1791044776119403,
+      "share_manhattan_gt_10": 0.0708955223880597
+     },
+     "W3": {
+      "n_wrong_parsed": 243,
+      "share_one_coordinate": 0.9423868312757202,
+      "share_corruption_like": 0.6625514403292181,
+      "median_manhattan": 3.0,
+      "share_manhattan_le_1": 0.18106995884773663,
+      "share_manhattan_gt_10": 0.06584362139917696
+     },
+     "FM0": {
+      "n_wrong_parsed": 418,
+      "share_one_coordinate": 0.930622009569378,
+      "share_corruption_like": 0.6052631578947368,
+      "median_manhattan": 4.0,
+      "share_manhattan_le_1": 0.16985645933014354,
+      "share_manhattan_gt_10": 0.08373205741626795
+     },
+     "FM1": {
+      "n_wrong_parsed": 414,
+      "share_one_coordinate": 0.9323671497584541,
+      "share_corruption_like": 0.6135265700483091,
+      "median_manhattan": 4.0,
+      "share_manhattan_le_1": 0.17391304347826086,
+      "share_manhattan_gt_10": 0.07971014492753623
+     },
+     "FU0": {
+      "n_wrong_parsed": 431,
+      "share_one_coordinate": 0.9280742459396751,
+      "share_corruption_like": 0.6032482598607889,
+      "median_manhattan": 4.0,
+      "share_manhattan_le_1": 0.17633410672853828,
+      "share_manhattan_gt_10": 0.08352668213457076
+     },
+     "FU1": {
+      "n_wrong_parsed": 429,
+      "share_one_coordinate": 0.9230769230769231,
+      "share_corruption_like": 0.5967365967365967,
+      "median_manhattan": 4.0,
+      "share_manhattan_le_1": 0.17482517482517482,
+      "share_manhattan_gt_10": 0.08857808857808858
+     }
+    },
+    "error_breakdown": {
+     "W0": {
+      "n_g1_wrong": 221,
+      "counts": {
+       "g2_correct": 0,
+       "no_move_applied": 0,
+       "copy_fingerprint": 0,
+       "other_parse_valid": 221,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.0,
+       "no_move_applied": 0.0,
+       "copy_fingerprint": 0.0,
+       "other_parse_valid": 1.0,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.0,
+       "p2.5": 0.0,
+       "p97.5": 0.0,
+       "observed": 0.0,
+       "excess": 0.0
+      }
+     },
+     "W1": {
+      "n_g1_wrong": 268,
+      "counts": {
+       "g2_correct": 10,
+       "no_move_applied": 0,
+       "copy_fingerprint": 10,
+       "other_parse_valid": 248,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.03731343283582089,
+       "no_move_applied": 0.0,
+       "copy_fingerprint": 0.03731343283582089,
+       "other_parse_valid": 0.9253731343283582,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.029925373134328356,
+       "p2.5": 0.011194029850746268,
+       "p97.5": 0.05223880597014925,
+       "observed": 0.03731343283582089,
+       "excess": 0.007388059701492537
+      }
+     },
+     "W3": {
+      "n_g1_wrong": 243,
+      "counts": {
+       "g2_correct": 0,
+       "no_move_applied": 0,
+       "copy_fingerprint": 8,
+       "other_parse_valid": 235,
+       "parse_failure": 0
+      },
+      "shares": {
+       "g2_correct": 0.0,
+       "no_move_applied": 0.0,
+       "copy_fingerprint": 0.03292181069958848,
+       "other_parse_valid": 0.9670781893004116,
+       "parse_failure": 0.0
+      },
+      "copy_null": {
+       "mean": 0.03349794238683128,
+       "p2.5": 0.012345679012345678,
+       "p97.5": 0.05761316872427984,
+       "observed": 0.03292181069958848,
+       "excess": -0.000576131687242798
+      }
+     }
+    },
+    "parse_failure_rate": {
+     "W0": 0.0,
+     "W1": 0.0,
+     "W3": 0.0,
+     "FM0": 0.0,
+     "FM1": 0.0,
+     "FU0": 0.0,
+     "FU1": 0.0
+    },
+    "think_tag_outputs": {
+     "W0": 0,
+     "W1": 0,
+     "W3": 0,
+     "FM0": 0,
+     "FM1": 0,
+     "FU0": 0,
+     "FU1": 0
+    },
+    "protocol_failures": null,
+    "mean_prompt_tokens": {
+     "W0": 3514.5475,
+     "W1": 3515.12,
+     "W3": 3515.12,
+     "FM0": 3312.1133333333332,
+     "FM1": 3308.44,
+     "FU0": 3309.1133333333332,
+     "FU1": 3305.44
+    },
+    "max_prompt_tokens": {
+     "W0": 3625,
+     "W1": 3625,
+     "W3": 3625,
+     "FM0": 3353,
+     "FM1": 3348,
+     "FU0": 3350,
+     "FU1": 3345
+    },
+    "mean_corrupted_turns": {
+     "W0": 0.0,
+     "W1": 100.0,
+     "W3": 95.0
+    }
+   }
+  }
+ },
+ "combined": {
+  "claims": {
+   "T0": {
+    "description": "Self-conditioning exists on the grid walk (gate): W0 - W1",
+    "label": "per-model",
+    "note": "passes in 2 of 3 informative models; fails in ['qwen3_8b']",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": true,
+      "pass": false,
+      "status": "FAIL",
+      "diff_pp": 7.75,
+      "floor_acc": 0.5525,
+      "ci_pp": [
+       2.75,
+       12.75
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 15.0,
+      "floor_acc": 0.4825,
+      "ci_pp": [
+       10.25,
+       19.75
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 11.75,
+      "floor_acc": 0.4475,
+      "ci_pp": [
+       7.000000000000001,
+       16.5
+      ]
+     }
+    }
+   },
+   "T1": {
+    "description": "Clean recent positions do not remove the drop: W0 - W3",
+    "label": "general",
+    "note": "passes in all 2 models where it was testable and informative (non-Qwen among them: ['llama31_8b'])",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": false,
+      "pass": true,
+      "status": "UNINFORMATIVE (T0 gate failed: reported, no claim)",
+      "diff_pp": 5.25,
+      "floor_acc": 0.5525,
+      "ci_pp": [
+       1.5,
+       9.25
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 9.5,
+      "floor_acc": 0.4825,
+      "ci_pp": [
+       6.25,
+       13.0
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 5.5,
+      "floor_acc": 0.4475,
+      "ci_pp": [
+       2.0,
+       9.25
+      ]
+     }
+    }
+   },
+   "T1b": {
+    "description": "...and barely reduce it (secondary): W3 - W1 within +-5 pp",
+    "label": "per-model",
+    "note": "passes in 0 of 2 informative models; fails in ['llama31_8b', 'qwen25_7b']",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": false,
+      "pass": false,
+      "status": "UNINFORMATIVE (T0 gate failed: reported, no claim)",
+      "diff_pp": 2.5,
+      "floor_acc": 0.5525,
+      "ci_pp": [
+       -1.25,
+       6.25
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": false,
+      "status": "FAIL",
+      "diff_pp": 5.5,
+      "floor_acc": 0.4825,
+      "ci_pp": [
+       2.0,
+       9.0
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": false,
+      "status": "FAIL",
+      "diff_pp": 6.25,
+      "floor_acc": 0.4475,
+      "ci_pp": [
+       2.75,
+       9.75
+      ]
+     }
+    }
+   },
+   "T2": {
+    "description": "Far contagion is null, with a marker: FM0 - FM1 within +-5 pp",
+    "label": "general",
+    "note": "passes in all 3 models where it was testable and informative (non-Qwen among them: ['llama31_8b'])",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": -0.6666666666666667,
+      "floor_acc": 0.45,
+      "ci_pp": [
+       -1.8333333333333333,
+       0.5
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": 0.5,
+      "floor_acc": 0.4116666666666667,
+      "ci_pp": [
+       0.0,
+       1.1666666666666667
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": -0.6666666666666667,
+      "floor_acc": 0.30333333333333334,
+      "ci_pp": [
+       -1.6666666666666667,
+       0.33333333333333337
+      ]
+     }
+    }
+   },
+   "T3": {
+    "description": "Far contagion is null, without a marker: FU0 - FU1 within +-5 pp",
+    "label": "general",
+    "note": "passes in all 3 models where it was testable and informative (non-Qwen among them: ['llama31_8b'])",
+    "per_model": {
+     "qwen3_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": -0.8333333333333334,
+      "floor_acc": 0.455,
+      "ci_pp": [
+       -2.0,
+       0.33333333333333337
+      ]
+     },
+     "llama31_8b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": -0.5,
+      "floor_acc": 0.4116666666666667,
+      "ci_pp": [
+       -1.1666666666666667,
+       0.16666666666666669
+      ]
+     },
+     "qwen25_7b": {
+      "testable": true,
+      "pass": true,
+      "status": "PASS",
+      "diff_pp": -0.33333333333333337,
+      "floor_acc": 0.2816666666666667,
+      "ci_pp": [
+       -1.3333333333333335,
+       0.6666666666666667
+      ]
+     }
+    }
+   }
+  },
+  "info": {
+   "t0_fails_everywhere": false,
+   "t3_fails_in": [],
+   "replaced": [],
+   "completed": [
+    "qwen3_8b",
+    "llama31_8b",
+    "qwen25_7b"
+   ],
+   "requirement_met": true,
+   "non_qwen_completed": [
+    "llama31_8b"
+   ]
+  }
+ },
+ "combined_text": "Stage 4 combined claims (pre-registration section 6)\n\nT0: PER-MODEL  [Self-conditioning exists on the grid walk (gate): W0 - W1] (passes in 2 of 3 informative models; fails in ['qwen3_8b'])\nT1: GENERAL  [Clean recent positions do not remove the drop: W0 - W3] (passes in all 2 models where it was testable and informative (non-Qwen among them: ['llama31_8b']))\nT1b: PER-MODEL  [...and barely reduce it (secondary): W3 - W1 within +-5 pp] (passes in 0 of 2 informative models; fails in ['llama31_8b', 'qwen25_7b'])\nT2: GENERAL  [Far contagion is null, with a marker: FM0 - FM1 within +-5 pp] (passes in all 3 models where it was testable and informative (non-Qwen among them: ['llama31_8b']))\nT3: GENERAL  [Far contagion is null, without a marker: FU0 - FU1 within +-5 pp] (passes in all 3 models where it was testable and informative (non-Qwen among them: ['llama31_8b']))\n\n\nPer-model results:\n\nqwen3_8b (qwen3), K = 2, L = 100, R = 40: T0 gate FAILED; baseline G1 %: W0 55.2, FM0 45.0, FU0 45.5\n  T0: FAIL  +7.8 pp [+2.8, +12.8]\n  T1: UNINFORMATIVE (T0 gate failed: reported, no claim)  +5.2 pp [+1.5, +9.2]\n  T1b: UNINFORMATIVE (T0 gate failed: reported, no claim)  +2.5 pp [-1.2, +6.2]\n  T2: PASS  -0.7 pp [-1.8, +0.5]\n  T3: PASS  -0.8 pp [-2.0, +0.3]\n  marker interaction (FU0 - FU1) - (FM0 - FM1): -0.2 pp [-2.0, +1.7]; FU0 - FM0: +0.5 pp [-1.3, +2.3]\n  W1 copy fingerprint: 3.8% of 210 errors vs offset-matched null 3.6% (excess +0.2 pp)\nllama31_8b (llama), K = 2, L = 100, R = 40: T0 gate passed; baseline G1 %: W0 48.2, FM0 41.2, FU0 41.2\n  T0: PASS  +15.0 pp [+10.2, +19.8]\n  T1: PASS  +9.5 pp [+6.2, +13.0]\n  T1b: FAIL  +5.5 pp [+2.0, +9.0]\n  T2: PASS  +0.5 pp [+0.0, +1.2]\n  T3: PASS  -0.5 pp [-1.2, +0.2]\n  marker interaction (FU0 - FU1) - (FM0 - FM1): -1.0 pp [-2.0, +0.0]; FU0 - FM0: +0.0 pp [-1.2, +1.2]\n  W1 copy fingerprint: 4.1% of 267 errors vs offset-matched null 3.4% (excess +0.7 pp)\nqwen25_7b (qwen25), K = 2, L = 100, R = 40: T0 gate passed; baseline G1 %: W0 44.8, FM0 30.3, FU0 28.2\n  T0: PASS  +11.8 pp [+7.0, +16.5]\n  T1: PASS  +5.5 pp [+2.0, +9.2]\n  T1b: FAIL  +6.2 pp [+2.8, +9.8]\n  T2: PASS  -0.7 pp [-1.7, +0.3]\n  T3: PASS  -0.3 pp [-1.3, +0.7]\n  marker interaction (FU0 - FU1) - (FM0 - FM1): +0.3 pp [-1.2, +1.8]; FU0 - FM0: -2.2 pp [-3.7, -0.7]\n  W1 copy fingerprint: 3.7% of 268 errors vs offset-matched null 3.1% (excess +0.6 pp)\n"
+}

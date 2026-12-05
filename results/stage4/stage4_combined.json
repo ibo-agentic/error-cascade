@@ -1,0 +1,218 @@
+{
+ "claims": {
+  "T0": {
+   "description": "Self-conditioning exists on the grid walk (gate): W0 - W1",
+   "label": "per-model",
+   "note": "passes in 2 of 3 informative models; fails in ['qwen3_8b']",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": true,
+     "pass": false,
+     "status": "FAIL",
+     "diff_pp": 7.75,
+     "floor_acc": 0.5525,
+     "ci_pp": [
+      2.75,
+      12.75
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 15.0,
+     "floor_acc": 0.4825,
+     "ci_pp": [
+      10.25,
+      19.75
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 11.75,
+     "floor_acc": 0.4475,
+     "ci_pp": [
+      7.000000000000001,
+      16.5
+     ]
+    }
+   }
+  },
+  "T1": {
+   "description": "Clean recent positions do not remove the drop: W0 - W3",
+   "label": "general",
+   "note": "passes in all 2 models where it was testable and informative (non-Qwen among them: ['llama31_8b'])",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": false,
+     "pass": true,
+     "status": "UNINFORMATIVE (T0 gate failed: reported, no claim)",
+     "diff_pp": 5.25,
+     "floor_acc": 0.5525,
+     "ci_pp": [
+      1.5,
+      9.25
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 9.5,
+     "floor_acc": 0.4825,
+     "ci_pp": [
+      6.25,
+      13.0
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 5.5,
+     "floor_acc": 0.4475,
+     "ci_pp": [
+      2.0,
+      9.25
+     ]
+    }
+   }
+  },
+  "T1b": {
+   "description": "...and barely reduce it (secondary): W3 - W1 within +-5 pp",
+   "label": "per-model",
+   "note": "passes in 0 of 2 informative models; fails in ['llama31_8b', 'qwen25_7b']",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": false,
+     "pass": false,
+     "status": "UNINFORMATIVE (T0 gate failed: reported, no claim)",
+     "diff_pp": 2.5,
+     "floor_acc": 0.5525,
+     "ci_pp": [
+      -1.25,
+      6.25
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": false,
+     "status": "FAIL",
+     "diff_pp": 5.5,
+     "floor_acc": 0.4825,
+     "ci_pp": [
+      2.0,
+      9.0
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": false,
+     "status": "FAIL",
+     "diff_pp": 6.25,
+     "floor_acc": 0.4475,
+     "ci_pp": [
+      2.75,
+      9.75
+     ]
+    }
+   }
+  },
+  "T2": {
+   "description": "Far contagion is null, with a marker: FM0 - FM1 within +-5 pp",
+   "label": "general",
+   "note": "passes in all 3 models where it was testable and informative (non-Qwen among them: ['llama31_8b'])",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": -0.6666666666666667,
+     "floor_acc": 0.45,
+     "ci_pp": [
+      -1.8333333333333333,
+      0.5
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": 0.5,
+     "floor_acc": 0.4116666666666667,
+     "ci_pp": [
+      0.0,
+      1.1666666666666667
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": -0.6666666666666667,
+     "floor_acc": 0.30333333333333334,
+     "ci_pp": [
+      -1.6666666666666667,
+      0.33333333333333337
+     ]
+    }
+   }
+  },
+  "T3": {
+   "description": "Far contagion is null, without a marker: FU0 - FU1 within +-5 pp",
+   "label": "general",
+   "note": "passes in all 3 models where it was testable and informative (non-Qwen among them: ['llama31_8b'])",
+   "per_model": {
+    "qwen3_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": -0.8333333333333334,
+     "floor_acc": 0.455,
+     "ci_pp": [
+      -2.0,
+      0.33333333333333337
+     ]
+    },
+    "llama31_8b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": -0.5,
+     "floor_acc": 0.4116666666666667,
+     "ci_pp": [
+      -1.1666666666666667,
+      0.16666666666666669
+     ]
+    },
+    "qwen25_7b": {
+     "testable": true,
+     "pass": true,
+     "status": "PASS",
+     "diff_pp": -0.33333333333333337,
+     "floor_acc": 0.2816666666666667,
+     "ci_pp": [
+      -1.3333333333333335,
+      0.6666666666666667
+     ]
+    }
+   }
+  }
+ },
+ "info": {
+  "t0_fails_everywhere": false,
+  "t3_fails_in": [],
+  "replaced": [],
+  "completed": [
+   "qwen3_8b",
+   "llama31_8b",
+   "qwen25_7b"
+  ],
+  "requirement_met": true,
+  "non_qwen_completed": [
+   "llama31_8b"
+  ]
+ }
+}
