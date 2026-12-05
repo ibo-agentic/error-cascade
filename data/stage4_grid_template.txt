@@ -1,0 +1,110 @@
+@@ GRID @@
+You are an AI assistant. I will give you moves for a walker on a grid, one message at a time. North is +y, south is -y, east is +x and west is -x. The walker starts at (0, 0). Your task is to keep track of the walker's position by applying each move I give you to its current position.
+
+For each message I send, respond with the walker's new position as two integers x and y, enclosed between <answer></answer> tags, in the form <answer>x, y</answer>.
+
+Examples:
+{EXAMPLES}
+
+Now, here is the actual task:
+Ready to start!
+IMPORTANT: DO NOT OUTPUT ANY OTHER TEXT OUTSIDE ANSWER TAGS. Do not perform any calculations. Only provide the walker's current position after ALL moves so far in <answer> tags.
+
+
+@@ BOTH @@
+You are an AI assistant. Two kinds of message can appear in this conversation, and you answer each kind in its own way.
+
+Word messages: I give you one word. Respond with the word spelled backwards (its letters in reverse order), enclosed between <answer></answer> tags.
+
+Move messages: I give you moves for a walker on a grid. North is +y, south is -y, east is +x and west is -x. The walker starts at (0, 0) when the first move message arrives, and every later move message continues from the walker's current position. Your task is to keep track of the walker's position by applying each move I give you. Respond with the walker's new position as two integers x and y, enclosed between <answer></answer> tags, in the form <answer>x, y</answer>.
+
+Examples:
+Word messages:
+**User**: planet
+**Assistant**: <answer>tenalp</answer>
+
+**User**: bridge
+**Assistant**: <answer>egdirb</answer>
+
+**User**: orange
+**Assistant**: <answer>egnaro</answer>
+
+**User**: castle
+**Assistant**: <answer>eltsac</answer>
+
+Move messages:
+{EXAMPLES}
+
+Now, here is the actual task:
+Ready to start!
+IMPORTANT: DO NOT OUTPUT ANY OTHER TEXT OUTSIDE ANSWER TAGS. Do not perform any calculations. For a word message, only provide the reversed word. For a move message, only provide the walker's current position after ALL move messages so far. Always use <answer> tags.
+
+
+@@ EXAMPLES_K1 @@
+Start: (0, 0)
+
+**User**: Move 3 north.
+**Assistant**: <answer>0, 3</answer>
+
+**User**: Move 2 west.
+**Assistant**: <answer>-2, 3</answer>
+
+**User**: Move 4 east.
+**Assistant**: <answer>2, 3</answer>
+
+**User**: Move 1 south.
+**Assistant**: <answer>2, 2</answer>
+
+**User**: Move 6 west.
+**Assistant**: <answer>-4, 2</answer>
+
+**User**: Move 5 south.
+**Assistant**: <answer>-4, -3</answer>
+
+
+@@ EXAMPLES_K2 @@
+Start: (0, 0)
+
+**User**: Move 3 north, then 2 west.
+**Assistant**: <answer>-2, 3</answer>
+
+**User**: Move 4 east, then 1 south.
+**Assistant**: <answer>2, 2</answer>
+
+**User**: Move 2 south, then 6 west.
+**Assistant**: <answer>-4, 0</answer>
+
+**User**: Move 1 north, then 3 east.
+**Assistant**: <answer>-1, 1</answer>
+
+**User**: Move 9 west, then 9 south.
+**Assistant**: <answer>-10, -8</answer>
+
+**User**: Move 7 east, then 2 north.
+**Assistant**: <answer>-3, -6</answer>
+
+
+@@ EXAMPLES_K3 @@
+Start: (0, 0)
+
+**User**: Move 3 north, then 2 west, then 4 east.
+**Assistant**: <answer>2, 3</answer>
+
+**User**: Move 1 south, then 6 west, then 2 south.
+**Assistant**: <answer>-4, 0</answer>
+
+**User**: Move 5 east, then 5 north, then 1 west.
+**Assistant**: <answer>0, 5</answer>
+
+**User**: Move 9 south, then 3 east, then 2 north.
+**Assistant**: <answer>3, -2</answer>
+
+**User**: Move 7 west, then 7 south, then 1 east.
+**Assistant**: <answer>-3, -9</answer>
+
+**User**: Move 2 north, then 4 north, then 8 east.
+**Assistant**: <answer>5, -3</answer>
+
+
+@@ NEW_TASK @@
+New task:
