@@ -44,3 +44,14 @@ The notebook resumes from the finished files of an earlier session. Finished arm
 - **`PROTOCOL FAILURE`** (Qwen3 only: think tags in outputs): the results are saved; download, commit and report. Do not rerun.
 - **`STOP: ... Hugging Face token has NO access`** or **no token found** (Llama): no GPU time was used. Fix the secret / accept the license and run again, or tell Ibo if nobody on the team has access.
 - **Any other failure** (out of memory, download error, vLLM error): do not edit the notebook. Run it again as a resume (section 4) if the failed version saved files, else from the start, and report the error text to Ibo if it repeats.
+
+## 6. Stage 5 (14B scale check; its own notebook; not part of Stage 4's claim counting)
+Spec: `results/stage5_prereg.md` (frozen, tag `stage5-freeze-v1`). Same rules as above (do not edit anything in the notebook except, when resuming, the single line `RESUME_FROM = ...`; never change `N_SAMPLES`, `MAX_MODEL_LEN`, `TP`).
+- **Notebook:** `notebooks/stage5_qwen25_14b_awq.ipynb` (Qwen/Qwen2.5-14B-Instruct-AWQ, 4-bit; one notebook = one model = one run). Its first cell prints the BUILD_ID and COMMON_ID.
+- **No Hugging Face token and no secret are needed:** the model is ungated.
+- **Kaggle settings:** accelerator **GPU T4 x2**, Internet **On**, **Save Version -> Save & Run All (Commit)**. Expected time: about 3.7 h typical, up to about 9 h worst case.
+- **If the model fails to LOAD** (an engine, kernel, quantization or out-of-memory error before the pilot has produced any `headroom_pilot` file): **stop. Do not rerun, do not edit anything.** Download the log (the notebook output including `run.log`) and send it to Ibo; a rerun would fail the same way, and a written amendment may be needed.
+- **A good run** ends with `OK: sanity gate passed; prompt lengths matched; 0 think tags`. Download the whole output, save it as `runs/stage5/qwen25_14b_awq/raw_output.zip` and tell Ibo (analysis: `analysis/analyze_stage5.py` on `runs/stage5/qwen25_14b_awq/extracted/results/stage5/qwen25_14b_awq`).
+- **`NOT TESTABLE`** (no pilot setting reached 30-85%, or none fits the context window): a pre-registered outcome, not an error. **Stop, do not rerun.** Download and report; there is no replacement model.
+- **`SANITY GATE FAILED`** and **`PROTOCOL FAILURE`** (think tags): as in section 5. A session that ends before the notebook finishes is resumed as in section 4, with the Stage 5 output folder (`results/stage5/qwen25_14b_awq`).
+
