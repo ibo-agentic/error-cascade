@@ -1,0 +1,281 @@
+{
+ "model_key": "qwen25_14b_awq",
+ "family": "qwen25",
+ "status": "complete",
+ "build_id": "b4e2d90a50d0692f362c26b141bb24f15b14c7a879c41e5bf4f404af3c4f21b0",
+ "common_id": "98cb92d806f0b9afaece792994dd7118a3eba724d27031ca0f6976650a311cf3",
+ "K": 2,
+ "L": 100,
+ "R": 40,
+ "frozen_hashes": {
+  "analysis/analyze_stage5.py": "c9dec65fb1cc85aa21bda51b51653307d26a1f55c5d9f43067959c83a109b11f",
+  "ec/stage5.py": "1849d5675509bbf62176600aea9d44a0a9470a3376c4047648db414417044785",
+  "data/stage5_seeds.json": "a56dd9f940264cda5b1f71d9ea1014fb032558a65d2385e9b007cbd0bfb3cfed",
+  "notebooks/build_stage5_notebook.py": "29a653c2199434207053c03736164e4e9d50794f6cfb035dcec465dc29a1c407",
+  "ec/stage4.py": "4063457b7abef5e3c3053871d942c03b48e9fb2d3563f8a23d987a60c593e9e7",
+  "data/stage4_seeds.json": "eb4f3da09ad9532a1109e0a6d8f521e1182b02ba7c590964fdbd6777cff46f7a",
+  "data/stage4_grid_template.txt": "717c704e5ab9aa7f41575193839e37ebb5f6c42c7abc19f19467eb93a80038c2",
+  "analysis/analyze_stage4.py": "2e2c9d86fa68ff8c35e007b86e73de6156fa2d8a0dc2cdffa369a449a658045f",
+  "ec/stage3.py": "035725a137afe53d1a96aa54b2b2fce0e3404c1e3bc612336a7f696e51ae47ca",
+  "analysis/analyze_stage3.py": "7b9a17a813dbcec8d3d43c8a2be553a1704308867739f2db2090fa117b3cdc27",
+  "ec/contagion.py": "dd889eee747bac7966c8c6ade959522ed1efef1ecf8d2fe9f030e368bfb49581",
+  "ec/sinha.py": "3d8ddedccb50f7aa069f3a237b50624ce917b0721801fbefb3b80eaf080dac8f",
+  "data/contagion_seeds.json": "a86eb48445a8472f978d9956ca2ce793880af527a3ee48a4d7a9e6cf4d1acf34",
+  "data/stage3_seeds.json": "54f96d9d68ca5cdea9c6ab129774245e47ccacadb9967fe13e2b38063970ede7",
+  "results/stage5_prereg.md (without the FROZEN-ANALYSIS line and the table between the FROZEN-TABLE markers)": "5e6c8c9368a086f0652f6b798050a08e1e3de020b45b9acfd4b235bc2bc3fb5a"
+ },
+ "frozen_problems": [],
+ "integrity_problems": [],
+ "quantization_check": {
+  "kv_cache_lines": [
+   "(Worker_TP1 pid=233) INFO 12-06 08:08:12 [model_runner.py:305] Model loading took 4.66 GiB and 58.316811 seconds",
+   "(Worker_TP0 pid=232) INFO 12-06 08:08:12 [model_runner.py:305] Model loading took 4.66 GiB and 58.305214 seconds",
+   "(Worker_TP0 pid=232) INFO 12-06 08:08:31 [gpu_worker.py:560] Available KV cache memory: 7.73 GiB",
+   "(EngineCore pid=196) INFO 12-06 08:08:31 [kv_cache_utils.py:2177] GPU KV cache size: 84,448 tokens",
+   "(EngineCore pid=196) INFO 12-06 08:08:31 [kv_cache_utils.py:2178] Maximum concurrency for 8,192 tokens per request: 10.31x"
+  ],
+  "kernel_lines": [
+   "(Worker_TP1 pid=233) INFO 12-06 08:07:14 [auto_awq.py:473] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod",
+   "(Worker_TP0 pid=232) INFO 12-06 08:07:14 [auto_awq.py:473] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod",
+   "(Worker_TP0 pid=232) INFO 12-06 08:08:04 [weight_utils.py:530] Time spent downloading weights for Qwen/Qwen2.5-14B-Instruct-AWQ: 48.628765 seconds",
+   "08:08:56 BACKEND: vllm 0.26.0 {'disable_custom_all_reduce': True, 'enforce_eager': True} quantization {'quant_method': 'awq', 'bits': 4, 'group_size': 128, 'zero_point': True, 'version': 'gemm'}"
+  ],
+  "marlin_kernel_reported": true,
+  "fallback_warning": false,
+  "expected": "MarlinLinearKernel for AutoAWQMarlinLinearMethod (vLLM 0.26.0, compute capability 7.5)"
+ },
+ "notes": [
+  "Frozen analysis hashes: unchanged (frozen 2026-12-06 13:01:05 +0530)."
+ ],
+ "result": {
+  "family": "qwen25",
+  "n": {
+   "W0": 400,
+   "W1": 400,
+   "FU0": 600,
+   "FU1": 600
+  },
+  "acc_g1": {
+   "W0": 0.595,
+   "W1": 0.52,
+   "FU0": 0.6,
+   "FU1": 0.5966666666666667
+  },
+  "acc_g2": {
+   "W0": 0.595,
+   "W1": 0.03,
+   "FU0": 0.6,
+   "FU1": 0.5966666666666667
+  },
+  "claims": {
+   "U0": {
+    "description": "Within-task harm exists at 14B: W0 - W1",
+    "kind": "bar",
+    "bar_pp": 10.0,
+    "arms": [
+     "W0",
+     "W1"
+    ],
+    "design": "paired",
+    "n": 400,
+    "acc_a": 0.595,
+    "acc_b": 0.52,
+    "only_a_correct": 62,
+    "only_b_correct": 32,
+    "p_value": 0.0025873089569213087,
+    "test": "exact McNemar",
+    "diff": 0.075,
+    "diff_pp": 7.5,
+    "ci95": [
+     0.0275,
+     0.1225
+    ],
+    "ci90": [
+     0.035,
+     0.115
+    ],
+    "ci95_pp": [
+     2.75,
+     12.25
+    ],
+    "ci90_pp": [
+     3.5000000000000004,
+     11.5
+    ],
+    "pass": false,
+    "floor_arm": "W0",
+    "floor_acc": 0.595,
+    "floor_ok": true,
+    "testable": true,
+    "status": "FAIL"
+   },
+   "U1": {
+    "description": "No cross-task spread without a marker at 14B (primary): FU0 - FU1 within +-5 pp",
+    "kind": "tost",
+    "bar_pp": null,
+    "arms": [
+     "FU0",
+     "FU1"
+    ],
+    "design": "paired",
+    "n": 600,
+    "acc_a": 0.6,
+    "acc_b": 0.5966666666666667,
+    "only_a_correct": 11,
+    "only_b_correct": 9,
+    "p_value": 0.8238029479980469,
+    "test": "exact McNemar",
+    "diff": 0.0033333333333333335,
+    "diff_pp": 0.33333333333333337,
+    "ci95": [
+     -0.011666666666666667,
+     0.018333333333333333
+    ],
+    "ci90": [
+     -0.008333333333333333,
+     0.015
+    ],
+    "ci95_pp": [
+     -1.1666666666666667,
+     1.8333333333333333
+    ],
+    "ci90_pp": [
+     -0.8333333333333334,
+     1.5
+    ],
+    "pass": true,
+    "floor_arm": "FU0",
+    "floor_acc": 0.6,
+    "floor_ok": true,
+    "testable": true,
+    "status": "PASS"
+   }
+  },
+  "FU0_minus_FU1": {
+   "design": "paired",
+   "n": 600,
+   "acc_a": 0.6,
+   "acc_b": 0.5966666666666667,
+   "only_a_correct": 11,
+   "only_b_correct": 9,
+   "p_value": 0.8238029479980469,
+   "test": "exact McNemar",
+   "diff": 0.0033333333333333335,
+   "diff_pp": 0.33333333333333337,
+   "ci95": [
+    -0.011666666666666667,
+    0.018333333333333333
+   ],
+   "ci90": [
+    -0.008333333333333333,
+    0.015
+   ],
+   "ci95_pp": [
+    -1.1666666666666667,
+    1.8333333333333333
+   ]
+  },
+  "fingerprint_W1": {
+   "n_errors": 192,
+   "observed": 0.041666666666666664,
+   "ci95": [
+    0.015625,
+    0.07216494845360824
+   ],
+   "null_mean": 0.03767708333333333,
+   "null_p2.5": 0.015625,
+   "null_p97.5": 0.06770833333333333,
+   "excess": 0.003989583333333331,
+   "corruption_like_share_of_errors": {
+    "W0": 0.7037037037037037,
+    "W1": 0.75
+   }
+  },
+  "error_breakdown": {
+   "W0": {
+    "n_g1_wrong": 162,
+    "counts": {
+     "g2_correct": 0,
+     "no_move_applied": 3,
+     "copy_fingerprint": 0,
+     "other_parse_valid": 159,
+     "parse_failure": 0
+    },
+    "shares": {
+     "g2_correct": 0.0,
+     "no_move_applied": 0.018518518518518517,
+     "copy_fingerprint": 0.0,
+     "other_parse_valid": 0.9814814814814815,
+     "parse_failure": 0.0
+    },
+    "copy_null": {
+     "mean": 0.0,
+     "p2.5": 0.0,
+     "p97.5": 0.0,
+     "observed": 0.0,
+     "excess": 0.0
+    }
+   },
+   "W1": {
+    "n_g1_wrong": 192,
+    "counts": {
+     "g2_correct": 12,
+     "no_move_applied": 2,
+     "copy_fingerprint": 8,
+     "other_parse_valid": 170,
+     "parse_failure": 0
+    },
+    "shares": {
+     "g2_correct": 0.0625,
+     "no_move_applied": 0.010416666666666666,
+     "copy_fingerprint": 0.041666666666666664,
+     "other_parse_valid": 0.8854166666666666,
+     "parse_failure": 0.0
+    },
+    "copy_null": {
+     "mean": 0.03494791666666667,
+     "p2.5": 0.010416666666666666,
+     "p97.5": 0.0625,
+     "observed": 0.041666666666666664,
+     "excess": 0.0067187499999999956
+    }
+   }
+  },
+  "parse_failure_rate": {
+   "W0": 0.0,
+   "W1": 0.0,
+   "FU0": 0.0,
+   "FU1": 0.0
+  },
+  "think_tag_outputs": {
+   "W0": 0,
+   "W1": 0,
+   "FU0": 0,
+   "FU1": 0
+  },
+  "protocol_failures": 0,
+  "mean_prompt_tokens": {
+   "W0": 3514.7575,
+   "W1": 3515.14,
+   "FU0": 3310.2183333333332,
+   "FU1": 3306.735
+  },
+  "max_prompt_tokens": {
+   "W0": 3618,
+   "W1": 3618,
+   "FU0": 3340,
+   "FU1": 3339
+  },
+  "mean_output_tokens": {
+   "W0": 12.88,
+   "W1": 12.905,
+   "FU0": 12.611666666666666,
+   "FU1": 12.605
+  },
+  "paper_claims": [
+   "U0: FAIL: within-task harm below our bar at 14B (4-bit): +7.5 pp, 95% CI [+2.8, +12.2].",
+   "U1: PASS: the cross-task null also holds for a 14B model (4-bit).",
+   "Pairing statement (harm within, none across, same model and run): NOT MADE (it needs both U0 and U1 to pass and be informative)."
+  ]
+ }
+}
