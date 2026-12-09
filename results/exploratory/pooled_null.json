@@ -1,0 +1,3001 @@
+{
+ "tag": "[E] exploratory, post hoc",
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261209,
+  "note": "row CIs reuse the frozen resampling (same seeds, same indices) so they equal the frozen CIs"
+ },
+ "reproduction": {
+  "checks": [
+   {
+    "claim": "Stage 3 Qwen3-8B S0",
+    "file": "results/stage3/stage3_results_qwen3_8b.json",
+    "n": 400,
+    "recomputed_diff_pp": 9.25,
+    "stored_diff_pp": 9.25,
+    "recomputed_ci95_pp": [
+     4.5,
+     14.000000000000002
+    ],
+    "stored_ci95_pp": [
+     4.5,
+     14.000000000000002
+    ],
+    "recomputed_acc": [
+     0.4225,
+     0.33
+    ],
+    "stored_acc": [
+     0.4225,
+     0.33
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Llama-3.1-8B S0",
+    "file": "results/stage3/stage3_results_llama31_8b.json",
+    "n": 400,
+    "recomputed_diff_pp": 3.0,
+    "stored_diff_pp": 3.0,
+    "recomputed_ci95_pp": [
+     0.25,
+     6.0
+    ],
+    "stored_ci95_pp": [
+     0.25,
+     6.0
+    ],
+    "recomputed_acc": [
+     0.1225,
+     0.0925
+    ],
+    "stored_acc": [
+     0.1225,
+     0.0925
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Qwen2.5-7B S0",
+    "file": "results/stage3/stage3_results_qwen25_7b.json",
+    "n": 400,
+    "recomputed_diff_pp": 18.0,
+    "stored_diff_pp": 18.0,
+    "recomputed_ci95_pp": [
+     13.0,
+     23.00624999999991
+    ],
+    "stored_ci95_pp": [
+     13.0,
+     23.00624999999991
+    ],
+    "recomputed_acc": [
+     0.61,
+     0.43
+    ],
+    "stored_acc": [
+     0.61,
+     0.43
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Qwen3-8B T0",
+    "file": "results/stage4/stage4_results_qwen3_8b.json",
+    "n": 400,
+    "recomputed_diff_pp": 7.75,
+    "stored_diff_pp": 7.75,
+    "recomputed_ci95_pp": [
+     2.75,
+     12.75
+    ],
+    "stored_ci95_pp": [
+     2.75,
+     12.75
+    ],
+    "recomputed_acc": [
+     0.5525,
+     0.475
+    ],
+    "stored_acc": [
+     0.5525,
+     0.475
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Llama-3.1-8B T0",
+    "file": "results/stage4/stage4_results_llama31_8b.json",
+    "n": 400,
+    "recomputed_diff_pp": 15.0,
+    "stored_diff_pp": 15.0,
+    "recomputed_ci95_pp": [
+     10.25,
+     19.75
+    ],
+    "stored_ci95_pp": [
+     10.25,
+     19.75
+    ],
+    "recomputed_acc": [
+     0.4825,
+     0.3325
+    ],
+    "stored_acc": [
+     0.4825,
+     0.3325
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Qwen2.5-7B T0",
+    "file": "results/stage4/stage4_results_qwen25_7b.json",
+    "n": 400,
+    "recomputed_diff_pp": 11.75,
+    "stored_diff_pp": 11.75,
+    "recomputed_ci95_pp": [
+     7.000000000000001,
+     16.5
+    ],
+    "stored_ci95_pp": [
+     7.000000000000001,
+     16.5
+    ],
+    "recomputed_acc": [
+     0.4475,
+     0.33
+    ],
+    "stored_acc": [
+     0.4475,
+     0.33
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 5 Qwen2.5-14B-AWQ U0",
+    "file": "results/stage5_results.json",
+    "n": 400,
+    "recomputed_diff_pp": 7.5,
+    "stored_diff_pp": 7.5,
+    "recomputed_ci95_pp": [
+     2.75,
+     12.25
+    ],
+    "stored_ci95_pp": [
+     2.75,
+     12.25
+    ],
+    "recomputed_acc": [
+     0.595,
+     0.52
+    ],
+    "stored_acc": [
+     0.595,
+     0.52
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Contagion Qwen3-8B H2",
+    "file": "results/contagion_results.json",
+    "n": 800,
+    "recomputed_diff_pp": 12.375,
+    "stored_diff_pp": 12.375,
+    "recomputed_ci95_pp": [
+     9.125,
+     15.625
+    ],
+    "stored_ci95_pp": [
+     9.125,
+     15.625
+    ],
+    "recomputed_acc": [
+     0.40625,
+     0.2825
+    ],
+    "stored_acc": [
+     0.40625,
+     0.2825
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Qwen3-8B S5",
+    "file": "results/stage3/stage3_results_qwen3_8b.json",
+    "n": 400,
+    "recomputed_diff_pp": 36.5,
+    "stored_diff_pp": 36.5,
+    "recomputed_ci95_pp": [
+     31.5,
+     41.5
+    ],
+    "stored_ci95_pp": [
+     31.5,
+     41.5
+    ],
+    "recomputed_acc": [
+     0.5875,
+     0.2225
+    ],
+    "stored_acc": [
+     0.5875,
+     0.2225
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Llama-3.1-8B S5",
+    "file": "results/stage3/stage3_results_llama31_8b.json",
+    "n": 400,
+    "recomputed_diff_pp": 11.0,
+    "stored_diff_pp": 11.0,
+    "recomputed_ci95_pp": [
+     7.75,
+     14.249999999999998
+    ],
+    "stored_ci95_pp": [
+     7.75,
+     14.249999999999998
+    ],
+    "recomputed_acc": [
+     0.145,
+     0.035
+    ],
+    "stored_acc": [
+     0.145,
+     0.035
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Qwen2.5-7B S5",
+    "file": "results/stage3/stage3_results_qwen25_7b.json",
+    "n": 400,
+    "recomputed_diff_pp": 50.0,
+    "stored_diff_pp": 50.0,
+    "recomputed_ci95_pp": [
+     44.743750000000006,
+     55.00000000000001
+    ],
+    "stored_ci95_pp": [
+     44.743750000000006,
+     55.00000000000001
+    ],
+    "recomputed_acc": [
+     0.72,
+     0.22
+    ],
+    "stored_acc": [
+     0.72,
+     0.22
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Contagion Qwen3-8B H1",
+    "file": "results/contagion_results.json",
+    "n": 800,
+    "recomputed_diff_pp": 0.5,
+    "stored_diff_pp": 0.5,
+    "recomputed_ci95_pp": [
+     -1.125,
+     2.125
+    ],
+    "stored_ci95_pp": [
+     -1.125,
+     2.125
+    ],
+    "recomputed_acc": [
+     0.26375,
+     0.25875
+    ],
+    "stored_acc": [
+     0.26375,
+     0.25875
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Qwen3-8B S3",
+    "file": "results/stage3/stage3_results_qwen3_8b.json",
+    "n": 600,
+    "recomputed_diff_pp": -1.3333333333333335,
+    "stored_diff_pp": -1.3333333333333335,
+    "recomputed_ci95_pp": [
+     -3.5000000000000004,
+     0.6666666666666667
+    ],
+    "stored_ci95_pp": [
+     -3.5000000000000004,
+     0.6666666666666667
+    ],
+    "recomputed_acc": [
+     0.22666666666666666,
+     0.24
+    ],
+    "stored_acc": [
+     0.22666666666666666,
+     0.24
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Llama-3.1-8B S3",
+    "file": "results/stage3/stage3_results_llama31_8b.json",
+    "n": 600,
+    "recomputed_diff_pp": 0.33333333333333337,
+    "stored_diff_pp": 0.33333333333333337,
+    "recomputed_ci95_pp": [
+     -0.8333333333333334,
+     1.5
+    ],
+    "stored_ci95_pp": [
+     -0.8333333333333334,
+     1.5
+    ],
+    "recomputed_acc": [
+     0.085,
+     0.08166666666666667
+    ],
+    "stored_acc": [
+     0.085,
+     0.08166666666666667
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Qwen2.5-7B S3",
+    "file": "results/stage3/stage3_results_qwen25_7b.json",
+    "n": 600,
+    "recomputed_diff_pp": -2.5,
+    "stored_diff_pp": -2.5,
+    "recomputed_ci95_pp": [
+     -4.333333333333334,
+     -0.6666666666666667
+    ],
+    "stored_ci95_pp": [
+     -4.333333333333334,
+     -0.6666666666666667
+    ],
+    "recomputed_acc": [
+     0.4,
+     0.425
+    ],
+    "stored_acc": [
+     0.4,
+     0.425
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Qwen3-8B T2",
+    "file": "results/stage4/stage4_results_qwen3_8b.json",
+    "n": 600,
+    "recomputed_diff_pp": -0.6666666666666667,
+    "stored_diff_pp": -0.6666666666666667,
+    "recomputed_ci95_pp": [
+     -2.0,
+     0.6666666666666667
+    ],
+    "stored_ci95_pp": [
+     -2.0,
+     0.6666666666666667
+    ],
+    "recomputed_acc": [
+     0.45,
+     0.45666666666666667
+    ],
+    "stored_acc": [
+     0.45,
+     0.45666666666666667
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Llama-3.1-8B T2",
+    "file": "results/stage4/stage4_results_llama31_8b.json",
+    "n": 600,
+    "recomputed_diff_pp": 0.5,
+    "stored_diff_pp": 0.5,
+    "recomputed_ci95_pp": [
+     -0.16666666666666669,
+     1.3333333333333335
+    ],
+    "stored_ci95_pp": [
+     -0.16666666666666669,
+     1.3333333333333335
+    ],
+    "recomputed_acc": [
+     0.4116666666666667,
+     0.4066666666666667
+    ],
+    "stored_acc": [
+     0.4116666666666667,
+     0.4066666666666667
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Qwen2.5-7B T2",
+    "file": "results/stage4/stage4_results_qwen25_7b.json",
+    "n": 600,
+    "recomputed_diff_pp": -0.6666666666666667,
+    "stored_diff_pp": -0.6666666666666667,
+    "recomputed_ci95_pp": [
+     -1.8333333333333333,
+     0.5
+    ],
+    "stored_ci95_pp": [
+     -1.8333333333333333,
+     0.5
+    ],
+    "recomputed_acc": [
+     0.30333333333333334,
+     0.31
+    ],
+    "stored_acc": [
+     0.30333333333333334,
+     0.31
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Qwen3-8B T3",
+    "file": "results/stage4/stage4_results_qwen3_8b.json",
+    "n": 600,
+    "recomputed_diff_pp": -0.8333333333333334,
+    "stored_diff_pp": -0.8333333333333334,
+    "recomputed_ci95_pp": [
+     -2.3333333333333335,
+     0.5
+    ],
+    "stored_ci95_pp": [
+     -2.3333333333333335,
+     0.5
+    ],
+    "recomputed_acc": [
+     0.455,
+     0.4633333333333333
+    ],
+    "stored_acc": [
+     0.455,
+     0.4633333333333333
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Llama-3.1-8B T3",
+    "file": "results/stage4/stage4_results_llama31_8b.json",
+    "n": 600,
+    "recomputed_diff_pp": -0.5,
+    "stored_diff_pp": -0.5,
+    "recomputed_ci95_pp": [
+     -1.3333333333333335,
+     0.33333333333333337
+    ],
+    "stored_ci95_pp": [
+     -1.3333333333333335,
+     0.33333333333333337
+    ],
+    "recomputed_acc": [
+     0.4116666666666667,
+     0.4166666666666667
+    ],
+    "stored_acc": [
+     0.4116666666666667,
+     0.4166666666666667
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 4 Qwen2.5-7B T3",
+    "file": "results/stage4/stage4_results_qwen25_7b.json",
+    "n": 600,
+    "recomputed_diff_pp": -0.33333333333333337,
+    "stored_diff_pp": -0.33333333333333337,
+    "recomputed_ci95_pp": [
+     -1.5,
+     0.8333333333333334
+    ],
+    "stored_ci95_pp": [
+     -1.5,
+     0.8333333333333334
+    ],
+    "recomputed_acc": [
+     0.2816666666666667,
+     0.285
+    ],
+    "stored_acc": [
+     0.2816666666666667,
+     0.285
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 5 Qwen2.5-14B-AWQ U1",
+    "file": "results/stage5_results.json",
+    "n": 600,
+    "recomputed_diff_pp": 0.33333333333333337,
+    "stored_diff_pp": 0.33333333333333337,
+    "recomputed_ci95_pp": [
+     -1.1666666666666667,
+     1.8333333333333333
+    ],
+    "stored_ci95_pp": [
+     -1.1666666666666667,
+     1.8333333333333333
+    ],
+    "recomputed_acc": [
+     0.6,
+     0.5966666666666667
+    ],
+    "stored_acc": [
+     0.6,
+     0.5966666666666667
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Qwen3-8B S6",
+    "file": "results/stage3/stage3_results_qwen3_8b.json",
+    "n": 400,
+    "recomputed_diff_pp": -11.25,
+    "stored_diff_pp": -11.25,
+    "recomputed_ci95_pp": [
+     -15.75,
+     -7.000000000000001
+    ],
+    "stored_ci95_pp": [
+     -15.75,
+     -7.000000000000001
+    ],
+    "recomputed_acc": [
+     0.3325,
+     0.445
+    ],
+    "stored_acc": [
+     0.3325,
+     0.445
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Llama-3.1-8B S6",
+    "file": "results/stage3/stage3_results_llama31_8b.json",
+    "n": 400,
+    "recomputed_diff_pp": 1.0,
+    "stored_diff_pp": 1.0,
+    "recomputed_ci95_pp": [
+     -0.75,
+     2.75
+    ],
+    "stored_ci95_pp": [
+     -0.75,
+     2.75
+    ],
+    "recomputed_acc": [
+     0.06,
+     0.05
+    ],
+    "stored_acc": [
+     0.06,
+     0.05
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   },
+   {
+    "claim": "Stage 3 Qwen2.5-7B S6",
+    "file": "results/stage3/stage3_results_qwen25_7b.json",
+    "n": 400,
+    "recomputed_diff_pp": 1.5,
+    "stored_diff_pp": 1.5,
+    "recomputed_ci95_pp": [
+     -1.7500000000000002,
+     4.75
+    ],
+    "stored_ci95_pp": [
+     -1.7500000000000002,
+     4.75
+    ],
+    "recomputed_acc": [
+     0.4875,
+     0.4725
+    ],
+    "stored_acc": [
+     0.4875,
+     0.4725
+    ],
+    "max_abs_difference_pt": 0.0,
+    "match": true
+   }
+  ],
+  "mismatches": [],
+  "ok": true
+ },
+ "pools": {
+  "all": {
+   "rows": [
+    "contagion:qwen3_8b:H1",
+    "stage3:qwen25_7b:S3",
+    "stage4:qwen3_8b:T2",
+    "stage4:llama31_8b:T2",
+    "stage4:qwen25_7b:T2",
+    "stage4:qwen3_8b:T3",
+    "stage4:llama31_8b:T3",
+    "stage4:qwen25_7b:T3",
+    "stage5:qwen25_14b_awq:U1"
+   ],
+   "models": [
+    "llama31_8b",
+    "qwen25_14b_awq",
+    "qwen25_7b",
+    "qwen3_8b"
+   ],
+   "meta": {
+    "k": 9,
+    "Q": 13.032088251003161,
+    "df": 8,
+    "tau2_pp2": 0.22384954064228096,
+    "I2": 0.38613061499302004,
+    "fixed": {
+     "pooled_pp": -0.23500380452362027,
+     "se_pp": 0.19365327178874342,
+     "ci95": [
+      -0.614557245711773,
+      0.14454963666453244
+     ],
+     "ci90": [
+      -0.553535163238422,
+      0.08352755419118149
+     ],
+     "upper95": 0.14454963666453244,
+     "margins_pass": {
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+     }
+    },
+    "random": {
+     "pooled_pp": -0.3312273781796473,
+     "se_pp": 0.26059467269478864,
+     "ci95": [
+      -0.841983555253216,
+      0.17952879889392137
+     ],
+     "ci90": [
+      -0.7598675679403613,
+      0.09741281158106657
+     ],
+     "upper95": 0.17952879889392137,
+     "margins_pass": {
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+     }
+    },
+    "w_fixed": [
+     1.4559287251614195,
+     1.1129726065410686,
+     1.9764371524109292,
+     7.297489985093892,
+     2.972595173692084,
+     1.934440104953871,
+     5.152566284732664,
+     2.941216423703681,
+     1.8218898231063838
+    ],
+    "w_random": [
+     1.0980608406359078,
+     0.8909922235615536,
+     1.3702187433136455,
+     2.77098148952559,
+     1.7848985652799876,
+     1.3499011467361992,
+     2.392759009699969,
+     1.773537298573972,
+     1.2941128249806362
+    ]
+   },
+   "cluster": {
+    "fixed": {
+     "seed": {
+      "ci95": [
+       -0.6316103712245644,
+       0.17667636396524056
+      ],
+      "ci90": [
+       -0.5698073995994647,
+       0.10571273686505192
+      ],
+      "width95": 0.808286735189805,
+      "analytic_width95": 0.7591068823763054,
+      "width_ratio": 1.064786466774675,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.17667636396524056
+     },
+     "model": {
+      "ci95": [
+       -0.7259727845293887,
+       0.11769652484285309
+      ],
+      "ci90": [
+       -0.6411589227698328,
+       0.09763801780543471
+      ],
+      "width95": 0.8436693093722418,
+      "analytic_width95": 0.7591068823763054,
+      "width_ratio": 1.111397260332066,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.11769652484285309
+     },
+     "both": {
+      "ci95": [
+       -1.0117226199278488,
+       0.4414284430162497
+      ],
+      "ci90": [
+       -0.8771756086118717,
+       0.32886154990559685
+      ],
+      "width95": 1.4531510629440985,
+      "analytic_width95": 0.7591068823763054,
+      "width_ratio": 1.9142904598561399,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.4414284430162497
+     }
+    },
+    "random": {
+     "seed": {
+      "ci95": [
+       -0.7457109948860463,
+       0.07651067656624529
+      ],
+      "ci90": [
+       -0.6737808552122393,
+       0.01849649581982991
+      ],
+      "width95": 0.8222216714522916,
+      "analytic_width95": 1.0215123541471374,
+      "width_ratio": 0.8049062432913658,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.07651067656624529
+     },
+     "model": {
+      "ci95": [
+       -0.7872991018000101,
+       0.09608180155582782
+      ],
+      "ci90": [
+       -0.6649998228527499,
+       0.05949864579405869
+      ],
+      "width95": 0.8833809033558379,
+      "analytic_width95": 1.0215123541471374,
+      "width_ratio": 0.8647775034432885,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.09608180155582782
+     },
+     "both": {
+      "ci95": [
+       -1.065389617223974,
+       0.4066931872893393
+      ],
+      "ci90": [
+       -0.9299294027840195,
+       0.28248345884910314
+      ],
+      "width95": 1.4720828045133134,
+      "analytic_width95": 1.0215123541471374,
+      "width_ratio": 1.4410817436881203,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.4066931872893393
+     }
+    },
+    "model_t": {
+     "models": 4,
+     "model_means_pp": {
+      "Llama-3.1-8B": 0.0,
+      "Qwen2.5-14B-AWQ": 0.33333333333333337,
+      "Qwen2.5-7B": -1.1666666666666667,
+      "Qwen3-8B": -0.3333333333333333
+     },
+     "mean_pp": -0.2916666666666667,
+     "se_pp": 0.3218508396182352,
+     "ci95": [
+      -1.3157960383318912,
+      0.7324627049985577
+     ],
+     "ci90": [
+      -1.0489816922883741,
+      0.4656483589550408
+     ]
+    }
+   }
+  },
+  "marked": {
+   "rows": [
+    "contagion:qwen3_8b:H1",
+    "stage3:qwen25_7b:S3",
+    "stage4:qwen3_8b:T2",
+    "stage4:llama31_8b:T2",
+    "stage4:qwen25_7b:T2"
+   ],
+   "models": [
+    "llama31_8b",
+    "qwen25_7b",
+    "qwen3_8b"
+   ],
+   "meta": {
+    "k": 5,
+    "Q": 11.147769533762943,
+    "df": 4,
+    "tau2_pp2": 0.7053121922167678,
+    "I2": 0.6411838271427024,
+    "fixed": {
+     "pooled_pp": -0.11508797091407416,
+     "se_pp": 0.2598022827864179,
+     "ci95": [
+      -0.6242910922932731,
+      0.3941151504651247
+     ],
+     "ci90": [
+      -0.5424247949644448,
+      0.31224885313629647
+     ],
+     "upper95": 0.3941151504651247,
+     "margins_pass": {
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+     }
+    },
+    "random": {
+     "pooled_pp": -0.4163640382758592,
+     "se_pp": 0.48143088667681105,
+     "ci95": [
+      -1.3599512446504884,
+      0.5272231680987701
+     ],
+     "ci90": [
+      -1.2082475579497585,
+      0.37551948139804014
+     ],
+     "upper95": 0.5272231680987701,
+     "margins_pass": {
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+     }
+    },
+    "w_fixed": [
+     1.4559287251614195,
+     1.1129726065410686,
+     1.9764371524109292,
+     7.297489985093892,
+     2.972595173692084
+    ],
+    "w_random": [
+     0.7183087554200631,
+     0.6235164584058197,
+     0.8255776283542787,
+     1.1871611689257209,
+     0.9599521605205686
+    ]
+   },
+   "cluster": {
+    "fixed": {
+     "seed": {
+      "ci95": [
+       -0.620296837580254,
+       0.4072307804773522
+      ],
+      "ci90": [
+       -0.5390611293995182,
+       0.3153707320810498
+      ],
+      "width95": 1.0275276180576063,
+      "analytic_width95": 1.0184062427583978,
+      "width_ratio": 1.0089565194283403,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.4072307804773522
+     },
+     "model": {
+      "ci95": [
+       -1.16609536015959,
+       0.5
+      ],
+      "ci90": [
+       -0.8719767670144126,
+       0.37209191170169315
+      ],
+      "width95": 1.66609536015959,
+      "analytic_width95": 1.0184062427583978,
+      "width_ratio": 1.6359830588301365,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.5
+     },
+     "both": {
+      "ci95": [
+       -1.378164635325613,
+       0.8110875585996896
+      ],
+      "ci90": [
+       -1.1667242837976979,
+       0.653563255927828
+      ],
+      "width95": 2.1892521939253027,
+      "analytic_width95": 1.0184062427583978,
+      "width_ratio": 2.149684577733555,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.8110875585996896
+     }
+    },
+    "random": {
+     "seed": {
+      "ci95": [
+       -0.9815728060367652,
+       0.1546716628066723
+      ],
+      "ci90": [
+       -0.8886758283952597,
+       0.054784433075062464
+      ],
+      "width95": 1.1362444688434374,
+      "analytic_width95": 1.8871744127492587,
+      "width_ratio": 0.6020876826048858,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.1546716628066723
+     },
+     "model": {
+      "ci95": [
+       -1.3885714100978195,
+       0.5
+      ],
+      "ci90": [
+       -0.9740863981511279,
+       0.25418004292864504
+      ],
+      "width95": 1.8885714100978195,
+      "analytic_width95": 1.8871744127492587,
+      "width_ratio": 1.0007402587376784,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.5
+     },
+     "both": {
+      "ci95": [
+       -1.5802466189604023,
+       0.7161278648480164
+      ],
+      "ci90": [
+       -1.3661159842107669,
+       0.5553329760832825
+      ],
+      "width95": 2.296374483808419,
+      "analytic_width95": 1.8871744127492587,
+      "width_ratio": 1.2168321424319402,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.7161278648480164
+     }
+    },
+    "model_t": {
+     "models": 3,
+     "model_means_pp": {
+      "Llama-3.1-8B": 0.5,
+      "Qwen2.5-7B": -1.5833333333333335,
+      "Qwen3-8B": -0.08333333333333337
+     },
+     "mean_pp": -0.388888888888889,
+     "se_pp": 0.6205085528802411,
+     "ci95": [
+      -3.058937191932566,
+      2.2811594141547884
+     ],
+     "ci90": [
+      -2.200773863299193,
+      1.422996085521415
+     ]
+    }
+   }
+  },
+  "unmarked": {
+   "rows": [
+    "stage4:qwen3_8b:T3",
+    "stage4:llama31_8b:T3",
+    "stage4:qwen25_7b:T3",
+    "stage5:qwen25_14b_awq:U1"
+   ],
+   "models": [
+    "llama31_8b",
+    "qwen25_14b_awq",
+    "qwen25_7b",
+    "qwen3_8b"
+   ],
+   "meta": {
+    "k": 4,
+    "Q": 1.4049220834562148,
+    "df": 3,
+    "tau2_pp2": 0.0,
+    "I2": 0.0,
+    "fixed": {
+     "pooled_pp": -0.38492675723422853,
+     "se_pp": 0.2904950662850046,
+     "ci95": [
+      -0.9542866293304513,
+      0.1844331148619942
+     ],
+     "ci90": [
+      -0.8627487289933835,
+      0.09289521452492644
+     ],
+     "upper95": 0.1844331148619942,
+     "margins_pass": {
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+     }
+    },
+    "random": {
+     "pooled_pp": -0.38492675723422853,
+     "se_pp": 0.2904950662850046,
+     "ci95": [
+      -0.9542866293304513,
+      0.1844331148619942
+     ],
+     "ci90": [
+      -0.8627487289933835,
+      0.09289521452492644
+     ],
+     "upper95": 0.1844331148619942,
+     "margins_pass": {
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+     }
+    },
+    "w_fixed": [
+     1.934440104953871,
+     5.152566284732664,
+     2.941216423703681,
+     1.8218898231063838
+    ],
+    "w_random": [
+     1.934440104953871,
+     5.152566284732664,
+     2.941216423703681,
+     1.8218898231063838
+    ]
+   },
+   "cluster": {
+    "fixed": {
+     "seed": {
+      "ci95": [
+       -0.9807928013350957,
+       0.20522289980157535
+      ],
+      "ci90": [
+       -0.882531211131389,
+       0.10054231201970044
+      ],
+      "width95": 1.186015701136671,
+      "analytic_width95": 1.1387197441924455,
+      "width_ratio": 1.0415343258825873,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.20522289980157535
+     },
+     "model": {
+      "ci95": [
+       -0.6651588198263866,
+       0.02835855337075972
+      ],
+      "ci90": [
+       -0.5909852951813801,
+       -0.07104695513772888
+      ],
+      "width95": 0.6935173731971463,
+      "analytic_width95": 1.1387197441924455,
+      "width_ratio": 0.6090325356472793,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.02835855337075972
+     },
+     "both": {
+      "ci95": [
+       -1.2351505849341065,
+       0.4939876306698945
+      ],
+      "ci90": [
+       -1.0784519031496396,
+       0.33333333333333337
+      ],
+      "width95": 1.729138215604001,
+      "analytic_width95": 1.1387197441924455,
+      "width_ratio": 1.5184932240112048,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.4939876306698945
+     }
+    },
+    "random": {
+     "seed": {
+      "ci95": [
+       -0.9807928013350957,
+       0.20522289980157535
+      ],
+      "ci90": [
+       -0.882531211131389,
+       0.10054231201970044
+      ],
+      "width95": 1.186015701136671,
+      "analytic_width95": 1.1387197441924455,
+      "width_ratio": 1.0415343258825873,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.20522289980157535
+     },
+     "model": {
+      "ci95": [
+       -0.6651588198263866,
+       0.02835855337075972
+      ],
+      "ci90": [
+       -0.5909852951813801,
+       -0.07104695513772888
+      ],
+      "width95": 0.6935173731971463,
+      "analytic_width95": 1.1387197441924455,
+      "width_ratio": 0.6090325356472793,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.02835855337075972
+     },
+     "both": {
+      "ci95": [
+       -1.2351505849341065,
+       0.4939876306698945
+      ],
+      "ci90": [
+       -1.0784519031496396,
+       0.33333333333333337
+      ],
+      "width95": 1.729138215604001,
+      "analytic_width95": 1.1387197441924455,
+      "width_ratio": 1.5184932240112048,
+      "margins_pass": {
+       "2": true,
+       "3": true,
+       "4": true,
+       "5": true
+      },
+      "upper95": 0.4939876306698945
+     }
+    },
+    "model_t": {
+     "models": 4,
+     "model_means_pp": {
+      "Llama-3.1-8B": -0.5,
+      "Qwen2.5-14B-AWQ": 0.33333333333333337,
+      "Qwen2.5-7B": -0.33333333333333337,
+      "Qwen3-8B": -0.8333333333333334
+     },
+     "mean_pp": -0.33333333333333337,
+     "se_pp": 0.2453266907313291,
+     "ci95": [
+      -1.1139628632404226,
+      0.44729619657375574
+     ],
+     "ci90": [
+      -0.9105870366241507,
+      0.243920369957484
+     ]
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "stage3:qwen3_8b:S0",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "S0",
+   "group": "within",
+   "marker": null,
+   "arms": [
+    "A0",
+    "A1"
+   ],
+   "description": "Sinha running sum, own history corrupted",
+   "n": 400,
+   "acc_clean": 0.4225,
+   "acc_wrong": 0.33,
+   "harm_pp": 9.25,
+   "ci95": [
+    4.5,
+    14.000000000000002
+   ],
+   "ci90": [
+    5.25,
+    13.25
+   ],
+   "var_pp2": 5.817826272627263,
+   "se_pp": 2.4120170547961024,
+   "clean_only": 67,
+   "wrong_only": 30,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 14.000000000000002,
+   "frozen_diff_pp": 9.25,
+   "frozen_ci95_pp": [
+    4.5,
+    14.000000000000002
+   ],
+   "frozen_ci90_pp": [
+    5.25,
+    13.25
+   ],
+   "sources": [
+    "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/stage3_qwen3_8b_main_A0.jsonl",
+    "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/stage3_qwen3_8b_main_A1.jsonl",
+    "results/stage3/stage3_results_qwen3_8b.json"
+   ],
+   "seeds_key": "stage3:400:813242326:813214904:325391781578"
+  },
+  {
+   "id": "stage3:llama31_8b:S0",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "llama31_8b",
+   "model_label": "Llama-3.1-8B",
+   "test": "S0",
+   "group": "within",
+   "marker": null,
+   "arms": [
+    "A0",
+    "A1"
+   ],
+   "description": "Sinha running sum, own history corrupted",
+   "n": 400,
+   "acc_clean": 0.1225,
+   "acc_wrong": 0.0925,
+   "harm_pp": 3.0,
+   "ci95": [
+    0.25,
+    6.0
+   ],
+   "ci90": [
+    0.5,
+    5.5
+   ],
+   "var_pp2": 2.2400887588758875,
+   "se_pp": 1.496692606675094,
+   "clean_only": 24,
+   "wrong_only": 12,
+   "informative": false,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 6.0,
+   "frozen_diff_pp": 3.0,
+   "frozen_ci95_pp": [
+    0.25,
+    6.0
+   ],
+   "frozen_ci90_pp": [
+    0.5,
+    5.5
+   ],
+   "sources": [
+    "runs/stage3/llama31_8b/extracted/results/stage3/llama31_8b/stage3_llama31_8b_main_A0.jsonl",
+    "runs/stage3/llama31_8b/extracted/results/stage3/llama31_8b/stage3_llama31_8b_main_A1.jsonl",
+    "results/stage3/stage3_results_llama31_8b.json"
+   ],
+   "seeds_key": "stage3:400:813242326:813214904:325391781578"
+  },
+  {
+   "id": "stage3:qwen25_7b:S0",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "qwen25_7b",
+   "model_label": "Qwen2.5-7B",
+   "test": "S0",
+   "group": "within",
+   "marker": null,
+   "arms": [
+    "A0",
+    "A1"
+   ],
+   "description": "Sinha running sum, own history corrupted",
+   "n": 400,
+   "acc_clean": 0.61,
+   "acc_wrong": 0.43,
+   "harm_pp": 18.0,
+   "ci95": [
+    13.0,
+    23.00624999999991
+   ],
+   "ci90": [
+    13.750000000000002,
+    22.25
+   ],
+   "var_pp2": 6.682486643039304,
+   "se_pp": 2.5850506074425903,
+   "clean_only": 96,
+   "wrong_only": 24,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 23.00624999999991,
+   "frozen_diff_pp": 18.0,
+   "frozen_ci95_pp": [
+    13.0,
+    23.00624999999991
+   ],
+   "frozen_ci90_pp": [
+    13.750000000000002,
+    22.25
+   ],
+   "sources": [
+    "runs/stage3/qwen25_7b/extracted/results/stage3/qwen25_7b/stage3_qwen25_7b_main_A0.jsonl",
+    "runs/stage3/qwen25_7b/extracted/results/stage3/qwen25_7b/stage3_qwen25_7b_main_A1.jsonl",
+    "results/stage3/stage3_results_qwen25_7b.json"
+   ],
+   "seeds_key": "stage3:400:813242326:813214904:325391781578"
+  },
+  {
+   "id": "stage4:qwen3_8b:T0",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "T0",
+   "group": "within",
+   "marker": null,
+   "arms": [
+    "W0",
+    "W1"
+   ],
+   "description": "grid walk, own history corrupted",
+   "n": 400,
+   "acc_clean": 0.5525,
+   "acc_wrong": 0.475,
+   "harm_pp": 7.75,
+   "ci95": [
+    2.75,
+    12.75
+   ],
+   "ci90": [
+    3.5000000000000004,
+    12.0
+   ],
+   "var_pp2": 6.422107985173518,
+   "se_pp": 2.534187835416609,
+   "clean_only": 69,
+   "wrong_only": 38,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 12.75,
+   "frozen_diff_pp": 7.75,
+   "frozen_ci95_pp": [
+    2.75,
+    12.75
+   ],
+   "frozen_ci90_pp": [
+    3.5000000000000004,
+    12.0
+   ],
+   "sources": [
+    "runs/stage4/qwen3_8b/extracted/results/stage4/qwen3_8b/stage4_qwen3_8b_main_W0.jsonl",
+    "runs/stage4/qwen3_8b/extracted/results/stage4/qwen3_8b/stage4_qwen3_8b_main_W1.jsonl",
+    "results/stage4/stage4_results_qwen3_8b.json"
+   ],
+   "seeds_key": "stage4:400:815854275:815321279:326207802329"
+  },
+  {
+   "id": "stage4:llama31_8b:T0",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "llama31_8b",
+   "model_label": "Llama-3.1-8B",
+   "test": "T0",
+   "group": "within",
+   "marker": null,
+   "arms": [
+    "W0",
+    "W1"
+   ],
+   "description": "grid walk, own history corrupted",
+   "n": 400,
+   "acc_clean": 0.4825,
+   "acc_wrong": 0.3325,
+   "harm_pp": 15.0,
+   "ci95": [
+    10.25,
+    19.75
+   ],
+   "ci90": [
+    11.0,
+    19.0
+   ],
+   "var_pp2": 5.8904618905640564,
+   "se_pp": 2.4270273773824753,
+   "clean_only": 81,
+   "wrong_only": 21,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 19.75,
+   "frozen_diff_pp": 15.0,
+   "frozen_ci95_pp": [
+    10.25,
+    19.75
+   ],
+   "frozen_ci90_pp": [
+    11.0,
+    19.0
+   ],
+   "sources": [
+    "runs/stage4/llama31_8b/extracted/results/stage4/llama31_8b/stage4_llama31_8b_main_W0.jsonl",
+    "runs/stage4/llama31_8b/extracted/results/stage4/llama31_8b/stage4_llama31_8b_main_W1.jsonl",
+    "results/stage4/stage4_results_llama31_8b.json"
+   ],
+   "seeds_key": "stage4:400:815854275:815321279:326207802329"
+  },
+  {
+   "id": "stage4:qwen25_7b:T0",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "qwen25_7b",
+   "model_label": "Qwen2.5-7B",
+   "test": "T0",
+   "group": "within",
+   "marker": null,
+   "arms": [
+    "W0",
+    "W1"
+   ],
+   "description": "grid walk, own history corrupted",
+   "n": 400,
+   "acc_clean": 0.4475,
+   "acc_wrong": 0.33,
+   "harm_pp": 11.75,
+   "ci95": [
+    7.000000000000001,
+    16.5
+   ],
+   "ci90": [
+    7.75,
+    15.75
+   ],
+   "var_pp2": 5.956898127312732,
+   "se_pp": 2.4406757521868268,
+   "clean_only": 73,
+   "wrong_only": 26,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 16.5,
+   "frozen_diff_pp": 11.75,
+   "frozen_ci95_pp": [
+    7.000000000000001,
+    16.5
+   ],
+   "frozen_ci90_pp": [
+    7.75,
+    15.75
+   ],
+   "sources": [
+    "runs/stage4/qwen25_7b/extracted/results/stage4/qwen25_7b/stage4_qwen25_7b_main_W0.jsonl",
+    "runs/stage4/qwen25_7b/extracted/results/stage4/qwen25_7b/stage4_qwen25_7b_main_W1.jsonl",
+    "results/stage4/stage4_results_qwen25_7b.json"
+   ],
+   "seeds_key": "stage4:400:815854275:815321279:326207802329"
+  },
+  {
+   "id": "stage5:qwen25_14b_awq:U0",
+   "kind": "stage5",
+   "stage": "Stage 5",
+   "model": "qwen25_14b_awq",
+   "model_label": "Qwen2.5-14B-AWQ",
+   "test": "U0",
+   "group": "within",
+   "marker": null,
+   "arms": [
+    "W0",
+    "W1"
+   ],
+   "description": "grid walk, own history corrupted",
+   "n": 400,
+   "acc_clean": 0.595,
+   "acc_wrong": 0.52,
+   "harm_pp": 7.5,
+   "ci95": [
+    2.75,
+    12.25
+   ],
+   "ci90": [
+    3.5000000000000004,
+    11.5
+   ],
+   "var_pp2": 5.739650355035503,
+   "se_pp": 2.3957567395366968,
+   "clean_only": 62,
+   "wrong_only": 32,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 12.25,
+   "frozen_diff_pp": 7.5,
+   "frozen_ci95_pp": [
+    2.75,
+    12.25
+   ],
+   "frozen_ci90_pp": [
+    3.5000000000000004,
+    11.5
+   ],
+   "sources": [
+    "runs/stage5/qwen25_14b_awq/extracted/results/stage5/qwen25_14b_awq/stage5_qwen25_14b_awq_main_W0.jsonl",
+    "runs/stage5/qwen25_14b_awq/extracted/results/stage5/qwen25_14b_awq/stage5_qwen25_14b_awq_main_W1.jsonl",
+    "results/stage5_results.json"
+   ],
+   "seeds_key": "stage5:400:817210358:817925755:326994619885"
+  },
+  {
+   "id": "contagion:qwen3_8b:H2",
+   "kind": "contagion",
+   "stage": "Contagion",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "H2",
+   "group": "near",
+   "marker": null,
+   "arms": [
+    "N0",
+    "N1"
+   ],
+   "description": "shared-word leak: target word among the wrong source words",
+   "n": 800,
+   "acc_clean": 0.40625,
+   "acc_wrong": 0.2825,
+   "harm_pp": 12.375,
+   "ci95": [
+    9.125,
+    15.625
+   ],
+   "ci90": [
+    9.625,
+    15.125
+   ],
+   "var_pp2": 2.836503649739974,
+   "se_pp": 1.6841922840756556,
+   "clean_only": 148,
+   "wrong_only": 49,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 15.625,
+   "frozen_diff_pp": 12.375,
+   "frozen_ci95_pp": [
+    9.125,
+    15.625
+   ],
+   "frozen_ci90_pp": [
+    9.625,
+    15.125
+   ],
+   "sources": [
+    "runs/contagion/greedy/extracted/results/contagion/contagion_greedy_main_N0.jsonl",
+    "runs/contagion/greedy/extracted/results/contagion/contagion_greedy_main_N1.jsonl",
+    "results/contagion_results.json"
+   ],
+   "seeds_key": "contagion:800:810702566:810200338:648411293222"
+  },
+  {
+   "id": "stage3:qwen3_8b:S5",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "S5",
+   "group": "near",
+   "marker": null,
+   "arms": [
+    "Nin0",
+    "Nin1"
+   ],
+   "description": "shared-word leak: target word among the wrong source words",
+   "n": 400,
+   "acc_clean": 0.5875,
+   "acc_wrong": 0.2225,
+   "harm_pp": 36.5,
+   "ci95": [
+    31.5,
+    41.5
+   ],
+   "ci90": [
+    32.25,
+    40.75
+   ],
+   "var_pp2": 6.426308528352836,
+   "se_pp": 2.535016474966748,
+   "clean_only": 151,
+   "wrong_only": 5,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 41.5,
+   "frozen_diff_pp": 36.5,
+   "frozen_ci95_pp": [
+    31.5,
+    41.5
+   ],
+   "frozen_ci90_pp": [
+    32.25,
+    40.75
+   ],
+   "sources": [
+    "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/stage3_qwen3_8b_main_Nin0.jsonl",
+    "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/stage3_qwen3_8b_main_Nin1.jsonl",
+    "results/stage3/stage3_results_qwen3_8b.json"
+   ],
+   "seeds_key": "stage3:400:813924954:813542334:325407085046"
+  },
+  {
+   "id": "stage3:llama31_8b:S5",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "llama31_8b",
+   "model_label": "Llama-3.1-8B",
+   "test": "S5",
+   "group": "near",
+   "marker": null,
+   "arms": [
+    "Nin0",
+    "Nin1"
+   ],
+   "description": "shared-word leak: target word among the wrong source words",
+   "n": 400,
+   "acc_clean": 0.145,
+   "acc_wrong": 0.035,
+   "harm_pp": 11.0,
+   "ci95": [
+    7.75,
+    14.249999999999998
+   ],
+   "ci90": [
+    8.25,
+    13.750000000000002
+   ],
+   "var_pp2": 2.848584707845785,
+   "se_pp": 1.6877750762011463,
+   "clean_only": 47,
+   "wrong_only": 3,
+   "informative": false,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 14.249999999999998,
+   "frozen_diff_pp": 11.0,
+   "frozen_ci95_pp": [
+    7.75,
+    14.249999999999998
+   ],
+   "frozen_ci90_pp": [
+    8.25,
+    13.750000000000002
+   ],
+   "sources": [
+    "runs/stage3/llama31_8b/extracted/results/stage3/llama31_8b/stage3_llama31_8b_main_Nin0.jsonl",
+    "runs/stage3/llama31_8b/extracted/results/stage3/llama31_8b/stage3_llama31_8b_main_Nin1.jsonl",
+    "results/stage3/stage3_results_llama31_8b.json"
+   ],
+   "seeds_key": "stage3:400:813888119:813000950:325393401809"
+  },
+  {
+   "id": "stage3:qwen25_7b:S5",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "qwen25_7b",
+   "model_label": "Qwen2.5-7B",
+   "test": "S5",
+   "group": "near",
+   "marker": null,
+   "arms": [
+    "Nin0",
+    "Nin1"
+   ],
+   "description": "shared-word leak: target word among the wrong source words",
+   "n": 400,
+   "acc_clean": 0.72,
+   "acc_wrong": 0.22,
+   "harm_pp": 50.0,
+   "ci95": [
+    44.743750000000006,
+    55.00000000000001
+   ],
+   "ci90": [
+    45.5,
+    54.25
+   ],
+   "var_pp2": 7.176218731248123,
+   "se_pp": 2.678846529991616,
+   "clean_only": 209,
+   "wrong_only": 9,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": 55.00000000000001,
+   "frozen_diff_pp": 50.0,
+   "frozen_ci95_pp": [
+    44.743750000000006,
+    55.00000000000001
+   ],
+   "frozen_ci90_pp": [
+    45.5,
+    54.25
+   ],
+   "sources": [
+    "runs/stage3/qwen25_7b/extracted/results/stage3/qwen25_7b/stage3_qwen25_7b_main_Nin0.jsonl",
+    "runs/stage3/qwen25_7b/extracted/results/stage3/qwen25_7b/stage3_qwen25_7b_main_Nin1.jsonl",
+    "results/stage3/stage3_results_qwen25_7b.json"
+   ],
+   "seeds_key": "stage3:400:813924954:813542334:325407085046"
+  },
+  {
+   "id": "contagion:qwen3_8b:H1",
+   "kind": "contagion",
+   "stage": "Contagion",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "H1",
+   "group": "cross",
+   "marker": "marked",
+   "arms": [
+    "F0",
+    "F1"
+   ],
+   "description": "word reversal earlier, running sum after a 'New task:' header",
+   "n": 800,
+   "acc_clean": 0.26375,
+   "acc_wrong": 0.25875,
+   "harm_pp": 0.5,
+   "ci95": [
+    -1.125,
+    2.125
+   ],
+   "ci90": [
+    -0.8750000000000001,
+    1.875
+   ],
+   "var_pp2": 0.6868468096809681,
+   "se_pp": 0.8287622154037719,
+   "clean_only": 24,
+   "wrong_only": 20,
+   "informative": true,
+   "margins_pass": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 2.125,
+   "frozen_diff_pp": 0.5,
+   "frozen_ci95_pp": [
+    -1.125,
+    2.125
+   ],
+   "frozen_ci90_pp": [
+    -0.8750000000000001,
+    1.875
+   ],
+   "sources": [
+    "runs/contagion/greedy/extracted/results/contagion/contagion_greedy_main_F0.jsonl",
+    "runs/contagion/greedy/extracted/results/contagion/contagion_greedy_main_F1.jsonl",
+    "results/contagion_results.json"
+   ],
+   "seeds_key": "contagion:800:810702566:810200338:648411293222",
+   "seed_level_recheck": {
+    "ci95": [
+     -1.125,
+     2.125
+    ],
+    "width95": 3.25,
+    "frozen_width95": 3.25,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 44,
+    "discordance_rate": 0.055,
+    "mde_exact_pp": 2.389465329641785,
+    "mde_normal_pp": 2.3195299895812904,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage3:qwen3_8b:S3",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "S3",
+   "group": "cross",
+   "marker": "marked",
+   "arms": [
+    "F0",
+    "F1"
+   ],
+   "description": "word reversal earlier, running sum after a 'New task:' header",
+   "n": 600,
+   "acc_clean": 0.22666666666666666,
+   "acc_wrong": 0.24,
+   "harm_pp": -1.3333333333333335,
+   "ci95": [
+    -3.5000000000000004,
+    0.6666666666666667
+   ],
+   "ci90": [
+    -3.166666666666667,
+    0.33333333333333337
+   ],
+   "var_pp2": 1.1333896400751184,
+   "se_pp": 1.0646077400033866,
+   "clean_only": 16,
+   "wrong_only": 24,
+   "informative": false,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": true,
+    "5": true
+   },
+   "upper95": 0.6666666666666667,
+   "frozen_diff_pp": -1.3333333333333335,
+   "frozen_ci95_pp": [
+    -3.5000000000000004,
+    0.6666666666666667
+   ],
+   "frozen_ci90_pp": [
+    -3.166666666666667,
+    0.33333333333333337
+   ],
+   "sources": [
+    "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/stage3_qwen3_8b_main_F0.jsonl",
+    "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/stage3_qwen3_8b_main_F1.jsonl",
+    "results/stage3/stage3_results_qwen3_8b.json"
+   ],
+   "seeds_key": "stage3:600:813372103:813517186:488105887126",
+   "seed_level_recheck": {
+    "ci95": [
+     -3.3333333333333335,
+     0.6666666666666667
+    ],
+    "width95": 4.0,
+    "frozen_width95": 4.166666666666667,
+    "ratio": 0.96
+   },
+   "power": {
+    "n_discordant": 40,
+    "discordance_rate": 0.06666666666666667,
+    "mde_exact_pp": 3.0452473927880868,
+    "mde_normal_pp": 2.947331112998164,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage3:llama31_8b:S3",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "llama31_8b",
+   "model_label": "Llama-3.1-8B",
+   "test": "S3",
+   "group": "cross",
+   "marker": "marked",
+   "arms": [
+    "F0",
+    "F1"
+   ],
+   "description": "word reversal earlier, running sum after a 'New task:' header",
+   "n": 600,
+   "acc_clean": 0.085,
+   "acc_wrong": 0.08166666666666667,
+   "harm_pp": 0.33333333333333337,
+   "ci95": [
+    -0.8333333333333334,
+    1.5
+   ],
+   "ci90": [
+    -0.5,
+    1.3333333333333335
+   ],
+   "var_pp2": 0.3308318495738463,
+   "se_pp": 0.5751798410704658,
+   "clean_only": 7,
+   "wrong_only": 5,
+   "informative": false,
+   "margins_pass": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 1.5,
+   "frozen_diff_pp": 0.33333333333333337,
+   "frozen_ci95_pp": [
+    -0.8333333333333334,
+    1.5
+   ],
+   "frozen_ci90_pp": [
+    -0.5,
+    1.3333333333333335
+   ],
+   "sources": [
+    "runs/stage3/llama31_8b/extracted/results/stage3/llama31_8b/stage3_llama31_8b_main_F0.jsonl",
+    "runs/stage3/llama31_8b/extracted/results/stage3/llama31_8b/stage3_llama31_8b_main_F1.jsonl",
+    "results/stage3/stage3_results_llama31_8b.json"
+   ],
+   "seeds_key": "stage3:600:813372103:813517186:488105887126",
+   "seed_level_recheck": {
+    "ci95": [
+     -0.8333333333333334,
+     1.5
+    ],
+    "width95": 2.3333333333333335,
+    "frozen_width95": 2.3333333333333335,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 12,
+    "discordance_rate": 0.02,
+    "mde_exact_pp": 1.6347656233652343,
+    "mde_normal_pp": 1.6143197350259018,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage3:qwen25_7b:S3",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "qwen25_7b",
+   "model_label": "Qwen2.5-7B",
+   "test": "S3",
+   "group": "cross",
+   "marker": "marked",
+   "arms": [
+    "F0",
+    "F1"
+   ],
+   "description": "word reversal earlier, running sum after a 'New task:' header",
+   "n": 600,
+   "acc_clean": 0.4,
+   "acc_wrong": 0.425,
+   "harm_pp": -2.5,
+   "ci95": [
+    -4.333333333333334,
+    -0.6666666666666667
+   ],
+   "ci90": [
+    -4.0,
+    -1.0
+   ],
+   "var_pp2": 0.8984947105821693,
+   "se_pp": 0.9478896088586315,
+   "clean_only": 9,
+   "wrong_only": 24,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": true
+   },
+   "upper95": -0.6666666666666667,
+   "frozen_diff_pp": -2.5,
+   "frozen_ci95_pp": [
+    -4.333333333333334,
+    -0.6666666666666667
+   ],
+   "frozen_ci90_pp": [
+    -4.0,
+    -1.0
+   ],
+   "sources": [
+    "runs/stage3/qwen25_7b/extracted/results/stage3/qwen25_7b/stage3_qwen25_7b_main_F0.jsonl",
+    "runs/stage3/qwen25_7b/extracted/results/stage3/qwen25_7b/stage3_qwen25_7b_main_F1.jsonl",
+    "results/stage3/stage3_results_qwen25_7b.json"
+   ],
+   "seeds_key": "stage3:600:813372103:813517186:488105887126",
+   "seed_level_recheck": {
+    "ci95": [
+     -4.333333333333334,
+     -0.6666666666666667
+    ],
+    "width95": 3.666666666666667,
+    "frozen_width95": 3.666666666666667,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 33,
+    "discordance_rate": 0.055,
+    "mde_exact_pp": 2.7795410128454594,
+    "mde_normal_pp": 2.6770464263734333,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage4:qwen3_8b:T2",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "T2",
+   "group": "cross",
+   "marker": "marked",
+   "arms": [
+    "FM0",
+    "FM1"
+   ],
+   "description": "word reversal earlier, grid walk after a 'New task:' header",
+   "n": 600,
+   "acc_clean": 0.45,
+   "acc_wrong": 0.45666666666666667,
+   "harm_pp": -0.6666666666666667,
+   "ci95": [
+    -2.0,
+    0.6666666666666667
+   ],
+   "ci90": [
+    -1.8333333333333333,
+    0.5
+   ],
+   "var_pp2": 0.5059609402606928,
+   "se_pp": 0.7113093140545067,
+   "clean_only": 7,
+   "wrong_only": 11,
+   "informative": true,
+   "margins_pass": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 0.6666666666666667,
+   "frozen_diff_pp": -0.6666666666666667,
+   "frozen_ci95_pp": [
+    -2.0,
+    0.6666666666666667
+   ],
+   "frozen_ci90_pp": [
+    -1.8333333333333333,
+    0.5
+   ],
+   "sources": [
+    "runs/stage4/qwen3_8b/extracted/results/stage4/qwen3_8b/stage4_qwen3_8b_main_FM0.jsonl",
+    "runs/stage4/qwen3_8b/extracted/results/stage4/qwen3_8b/stage4_qwen3_8b_main_FM1.jsonl",
+    "results/stage4/stage4_results_qwen3_8b.json"
+   ],
+   "seeds_key": "stage4:600:815926871:815218285:489296950110",
+   "seed_level_recheck": {
+    "ci95": [
+     -2.0,
+     0.6666666666666667
+    ],
+    "width95": 2.666666666666667,
+    "frozen_width95": 2.666666666666667,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 18,
+    "discordance_rate": 0.03,
+    "mde_exact_pp": 2.022949216727051,
+    "mde_normal_pp": 1.9771298162592026,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage4:llama31_8b:T2",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "llama31_8b",
+   "model_label": "Llama-3.1-8B",
+   "test": "T2",
+   "group": "cross",
+   "marker": "marked",
+   "arms": [
+    "FM0",
+    "FM1"
+   ],
+   "description": "word reversal earlier, grid walk after a 'New task:' header",
+   "n": 600,
+   "acc_clean": 0.4116666666666667,
+   "acc_wrong": 0.4066666666666667,
+   "harm_pp": 0.5,
+   "ci95": [
+    -0.16666666666666669,
+    1.3333333333333335
+   ],
+   "ci90": [
+    0.0,
+    1.1666666666666667
+   ],
+   "var_pp2": 0.13703341861963975,
+   "se_pp": 0.3701802515257125,
+   "clean_only": 4,
+   "wrong_only": 1,
+   "informative": true,
+   "margins_pass": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 1.3333333333333335,
+   "frozen_diff_pp": 0.5,
+   "frozen_ci95_pp": [
+    -0.16666666666666669,
+    1.3333333333333335
+   ],
+   "frozen_ci90_pp": [
+    0.0,
+    1.1666666666666667
+   ],
+   "sources": [
+    "runs/stage4/llama31_8b/extracted/results/stage4/llama31_8b/stage4_llama31_8b_main_FM0.jsonl",
+    "runs/stage4/llama31_8b/extracted/results/stage4/llama31_8b/stage4_llama31_8b_main_FM1.jsonl",
+    "results/stage4/stage4_results_llama31_8b.json"
+   ],
+   "seeds_key": "stage4:600:815926871:815218285:489296950110",
+   "seed_level_recheck": {
+    "ci95": [
+     -0.16666666666666669,
+     1.3333333333333335
+    ],
+    "width95": 1.5000000000000002,
+    "frozen_width95": 1.5000000000000002,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 5,
+    "discordance_rate": 0.008333333333333333,
+    "mde_exact_pp": null,
+    "mde_normal_pp": 1.0420389082015482,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage4:qwen25_7b:T2",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "qwen25_7b",
+   "model_label": "Qwen2.5-7B",
+   "test": "T2",
+   "group": "cross",
+   "marker": "marked",
+   "arms": [
+    "FM0",
+    "FM1"
+   ],
+   "description": "word reversal earlier, grid walk after a 'New task:' header",
+   "n": 600,
+   "acc_clean": 0.30333333333333334,
+   "acc_wrong": 0.31,
+   "harm_pp": -0.6666666666666667,
+   "ci95": [
+    -1.8333333333333333,
+    0.5
+   ],
+   "ci90": [
+    -1.6666666666666667,
+    0.33333333333333337
+   ],
+   "var_pp2": 0.336406386194175,
+   "se_pp": 0.580005505313678,
+   "clean_only": 4,
+   "wrong_only": 8,
+   "informative": true,
+   "margins_pass": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 0.5,
+   "frozen_diff_pp": -0.6666666666666667,
+   "frozen_ci95_pp": [
+    -1.8333333333333333,
+    0.5
+   ],
+   "frozen_ci90_pp": [
+    -1.6666666666666667,
+    0.33333333333333337
+   ],
+   "sources": [
+    "runs/stage4/qwen25_7b/extracted/results/stage4/qwen25_7b/stage4_qwen25_7b_main_FM0.jsonl",
+    "runs/stage4/qwen25_7b/extracted/results/stage4/qwen25_7b/stage4_qwen25_7b_main_FM1.jsonl",
+    "results/stage4/stage4_results_qwen25_7b.json"
+   ],
+   "seeds_key": "stage4:600:815926871:815218285:489296950110",
+   "seed_level_recheck": {
+    "ci95": [
+     -1.8333333333333333,
+     0.5
+    ],
+    "width95": 2.333333333333333,
+    "frozen_width95": 2.333333333333333,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 12,
+    "discordance_rate": 0.02,
+    "mde_exact_pp": 1.6347656233652343,
+    "mde_normal_pp": 1.6143197350259018,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage4:qwen3_8b:T3",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "T3",
+   "group": "cross",
+   "marker": "unmarked",
+   "arms": [
+    "FU0",
+    "FU1"
+   ],
+   "description": "word reversal earlier, grid walk, no marker",
+   "n": 600,
+   "acc_clean": 0.455,
+   "acc_wrong": 0.4633333333333333,
+   "harm_pp": -0.8333333333333334,
+   "ci95": [
+    -2.3333333333333335,
+    0.5
+   ],
+   "ci90": [
+    -2.0,
+    0.33333333333333337
+   ],
+   "var_pp2": 0.5169454445444545,
+   "se_pp": 0.71898918249474,
+   "clean_only": 7,
+   "wrong_only": 12,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 0.5,
+   "frozen_diff_pp": -0.8333333333333334,
+   "frozen_ci95_pp": [
+    -2.3333333333333335,
+    0.5
+   ],
+   "frozen_ci90_pp": [
+    -2.0,
+    0.33333333333333337
+   ],
+   "sources": [
+    "runs/stage4/qwen3_8b/extracted/results/stage4/qwen3_8b/stage4_qwen3_8b_main_FU0.jsonl",
+    "runs/stage4/qwen3_8b/extracted/results/stage4/qwen3_8b/stage4_qwen3_8b_main_FU1.jsonl",
+    "results/stage4/stage4_results_qwen3_8b.json"
+   ],
+   "seeds_key": "stage4:600:815926871:815218285:489296950110",
+   "seed_level_recheck": {
+    "ci95": [
+     -2.3333333333333335,
+     0.6666666666666667
+    ],
+    "width95": 3.0,
+    "frozen_width95": 2.8333333333333335,
+    "ratio": 1.0588235294117647
+   },
+   "power": {
+    "n_discordant": 19,
+    "discordance_rate": 0.03166666666666667,
+    "mde_exact_pp": 2.0804443338570566,
+    "mde_normal_pp": 2.031307787505951,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage4:llama31_8b:T3",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "llama31_8b",
+   "model_label": "Llama-3.1-8B",
+   "test": "T3",
+   "group": "cross",
+   "marker": "unmarked",
+   "arms": [
+    "FU0",
+    "FU1"
+   ],
+   "description": "word reversal earlier, grid walk, no marker",
+   "n": 600,
+   "acc_clean": 0.4116666666666667,
+   "acc_wrong": 0.4166666666666667,
+   "harm_pp": -0.5,
+   "ci95": [
+    -1.3333333333333335,
+    0.33333333333333337
+   ],
+   "ci90": [
+    -1.1666666666666667,
+    0.16666666666666669
+   ],
+   "var_pp2": 0.19407804669355824,
+   "se_pp": 0.440542899946825,
+   "clean_only": 2,
+   "wrong_only": 5,
+   "informative": true,
+   "margins_pass": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 0.33333333333333337,
+   "frozen_diff_pp": -0.5,
+   "frozen_ci95_pp": [
+    -1.3333333333333335,
+    0.33333333333333337
+   ],
+   "frozen_ci90_pp": [
+    -1.1666666666666667,
+    0.16666666666666669
+   ],
+   "sources": [
+    "runs/stage4/llama31_8b/extracted/results/stage4/llama31_8b/stage4_llama31_8b_main_FU0.jsonl",
+    "runs/stage4/llama31_8b/extracted/results/stage4/llama31_8b/stage4_llama31_8b_main_FU1.jsonl",
+    "results/stage4/stage4_results_llama31_8b.json"
+   ],
+   "seeds_key": "stage4:600:815926871:815218285:489296950110",
+   "seed_level_recheck": {
+    "ci95": [
+     -1.3333333333333335,
+     0.33333333333333337
+    ],
+    "width95": 1.666666666666667,
+    "frozen_width95": 1.666666666666667,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 7,
+    "discordance_rate": 0.011666666666666667,
+    "mde_exact_pp": null,
+    "mde_normal_pp": 1.2329570636028748,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage4:qwen25_7b:T3",
+   "kind": "stage4",
+   "stage": "Stage 4",
+   "model": "qwen25_7b",
+   "model_label": "Qwen2.5-7B",
+   "test": "T3",
+   "group": "cross",
+   "marker": "unmarked",
+   "arms": [
+    "FU0",
+    "FU1"
+   ],
+   "description": "word reversal earlier, grid walk, no marker",
+   "n": 600,
+   "acc_clean": 0.2816666666666667,
+   "acc_wrong": 0.285,
+   "harm_pp": -0.33333333333333337,
+   "ci95": [
+    -1.5,
+    0.8333333333333334
+   ],
+   "ci90": [
+    -1.3333333333333335,
+    0.6666666666666667
+   ],
+   "var_pp2": 0.33999538148259273,
+   "se_pp": 0.5830912291250767,
+   "clean_only": 5,
+   "wrong_only": 7,
+   "informative": true,
+   "margins_pass": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 0.8333333333333334,
+   "frozen_diff_pp": -0.33333333333333337,
+   "frozen_ci95_pp": [
+    -1.5,
+    0.8333333333333334
+   ],
+   "frozen_ci90_pp": [
+    -1.3333333333333335,
+    0.6666666666666667
+   ],
+   "sources": [
+    "runs/stage4/qwen25_7b/extracted/results/stage4/qwen25_7b/stage4_qwen25_7b_main_FU0.jsonl",
+    "runs/stage4/qwen25_7b/extracted/results/stage4/qwen25_7b/stage4_qwen25_7b_main_FU1.jsonl",
+    "results/stage4/stage4_results_qwen25_7b.json"
+   ],
+   "seeds_key": "stage4:600:815926871:815218285:489296950110",
+   "seed_level_recheck": {
+    "ci95": [
+     -1.5,
+     0.8333333333333334
+    ],
+    "width95": 2.3333333333333335,
+    "frozen_width95": 2.3333333333333335,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 12,
+    "discordance_rate": 0.02,
+    "mde_exact_pp": 1.6347656233652343,
+    "mde_normal_pp": 1.6143197350259018,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage5:qwen25_14b_awq:U1",
+   "kind": "stage5",
+   "stage": "Stage 5",
+   "model": "qwen25_14b_awq",
+   "model_label": "Qwen2.5-14B-AWQ",
+   "test": "U1",
+   "group": "cross",
+   "marker": "unmarked",
+   "arms": [
+    "FU0",
+    "FU1"
+   ],
+   "description": "word reversal earlier, grid walk, no marker",
+   "n": 600,
+   "acc_clean": 0.6,
+   "acc_wrong": 0.5966666666666667,
+   "harm_pp": 0.33333333333333337,
+   "ci95": [
+    -1.1666666666666667,
+    1.8333333333333333
+   ],
+   "ci90": [
+    -0.8333333333333334,
+    1.5
+   ],
+   "var_pp2": 0.5488806113944729,
+   "se_pp": 0.7408647726774926,
+   "clean_only": 11,
+   "wrong_only": 9,
+   "informative": true,
+   "margins_pass": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 1.8333333333333333,
+   "frozen_diff_pp": 0.33333333333333337,
+   "frozen_ci95_pp": [
+    -1.1666666666666667,
+    1.8333333333333333
+   ],
+   "frozen_ci90_pp": [
+    -0.8333333333333334,
+    1.5
+   ],
+   "sources": [
+    "runs/stage5/qwen25_14b_awq/extracted/results/stage5/qwen25_14b_awq/stage5_qwen25_14b_awq_main_FU0.jsonl",
+    "runs/stage5/qwen25_14b_awq/extracted/results/stage5/qwen25_14b_awq/stage5_qwen25_14b_awq_main_FU1.jsonl",
+    "results/stage5_results.json"
+   ],
+   "seeds_key": "stage5:600:817741011:817758461:490495583811",
+   "seed_level_recheck": {
+    "ci95": [
+     -1.1666666666666667,
+     1.8333333333333333
+    ],
+    "width95": 3.0,
+    "frozen_width95": 3.0,
+    "ratio": 1.0
+   },
+   "power": {
+    "n_discordant": 20,
+    "discordance_rate": 0.03333333333333333,
+    "mde_exact_pp": 2.138671872861328,
+    "mde_normal_pp": 2.0840778164030964,
+    "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"
+   }
+  },
+  {
+   "id": "stage3:qwen3_8b:S6",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "qwen3_8b",
+   "model_label": "Qwen3-8B",
+   "test": "S6",
+   "group": "other",
+   "marker": null,
+   "arms": [
+    "Nout0",
+    "Nout1"
+   ],
+   "description": "shared vocabulary, target word NOT among the wrong source words",
+   "n": 400,
+   "acc_clean": 0.3325,
+   "acc_wrong": 0.445,
+   "harm_pp": -11.25,
+   "ci95": [
+    -15.75,
+    -7.000000000000001
+   ],
+   "ci90": [
+    -15.0,
+    -7.5
+   ],
+   "var_pp2": 5.0021763270077,
+   "se_pp": 2.2365545660698065,
+   "clean_only": 20,
+   "wrong_only": 65,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false
+   },
+   "upper95": -7.000000000000001,
+   "frozen_diff_pp": -11.25,
+   "frozen_ci95_pp": [
+    -15.75,
+    -7.000000000000001
+   ],
+   "frozen_ci90_pp": [
+    -15.0,
+    -7.5
+   ],
+   "sources": [
+    "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/stage3_qwen3_8b_main_Nout0.jsonl",
+    "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/stage3_qwen3_8b_main_Nout1.jsonl",
+    "results/stage3/stage3_results_qwen3_8b.json"
+   ],
+   "seeds_key": "stage3:400:813758370:813104257:325390579625"
+  },
+  {
+   "id": "stage3:llama31_8b:S6",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "llama31_8b",
+   "model_label": "Llama-3.1-8B",
+   "test": "S6",
+   "group": "other",
+   "marker": null,
+   "arms": [
+    "Nout0",
+    "Nout1"
+   ],
+   "description": "shared vocabulary, target word NOT among the wrong source words",
+   "n": 400,
+   "acc_clean": 0.06,
+   "acc_wrong": 0.05,
+   "harm_pp": 1.0,
+   "ci95": [
+    -0.75,
+    2.75
+   ],
+   "ci90": [
+    -0.5,
+    2.5
+   ],
+   "var_pp2": 0.8601309505950595,
+   "se_pp": 0.9274324506911862,
+   "clean_only": 9,
+   "wrong_only": 5,
+   "informative": false,
+   "margins_pass": {
+    "2": false,
+    "3": true,
+    "4": true,
+    "5": true
+   },
+   "upper95": 2.75,
+   "frozen_diff_pp": 1.0,
+   "frozen_ci95_pp": [
+    -0.75,
+    2.75
+   ],
+   "frozen_ci90_pp": [
+    -0.5,
+    2.5
+   ],
+   "sources": [
+    "runs/stage3/llama31_8b/extracted/results/stage3/llama31_8b/stage3_llama31_8b_main_Nout0.jsonl",
+    "runs/stage3/llama31_8b/extracted/results/stage3/llama31_8b/stage3_llama31_8b_main_Nout1.jsonl",
+    "results/stage3/stage3_results_llama31_8b.json"
+   ],
+   "seeds_key": "stage3:400:813758370:813003083:325402281722"
+  },
+  {
+   "id": "stage3:qwen25_7b:S6",
+   "kind": "stage3",
+   "stage": "Stage 3",
+   "model": "qwen25_7b",
+   "model_label": "Qwen2.5-7B",
+   "test": "S6",
+   "group": "other",
+   "marker": null,
+   "arms": [
+    "Nout0",
+    "Nout1"
+   ],
+   "description": "shared vocabulary, target word NOT among the wrong source words",
+   "n": 400,
+   "acc_clean": 0.4875,
+   "acc_wrong": 0.4725,
+   "harm_pp": 1.5,
+   "ci95": [
+    -1.7500000000000002,
+    4.75
+   ],
+   "ci90": [
+    -1.25,
+    4.25
+   ],
+   "var_pp2": 2.7655842828032804,
+   "se_pp": 1.663004594943526,
+   "clean_only": 25,
+   "wrong_only": 19,
+   "informative": true,
+   "margins_pass": {
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": true
+   },
+   "upper95": 4.75,
+   "frozen_diff_pp": 1.5,
+   "frozen_ci95_pp": [
+    -1.7500000000000002,
+    4.75
+   ],
+   "frozen_ci90_pp": [
+    -1.25,
+    4.25
+   ],
+   "sources": [
+    "runs/stage3/qwen25_7b/extracted/results/stage3/qwen25_7b/stage3_qwen25_7b_main_Nout0.jsonl",
+    "runs/stage3/qwen25_7b/extracted/results/stage3/qwen25_7b/stage3_qwen25_7b_main_Nout1.jsonl",
+    "results/stage3/stage3_results_qwen25_7b.json"
+   ],
+   "seeds_key": "stage3:400:813758370:813104257:325390579625"
+  }
+ ],
+ "floor_note": "The 25% floor is a Stage 4 / Stage 5 rule. It is applied here to every row, including Stage 3 and contagion rows, which were not tested under it in their frozen analyses.",
+ "thinking": {
+  "contagion:qwen3_8b": {
+   "raw": {
+    "files": 10,
+    "records": 4200,
+    "think_open": 0,
+    "think_close": 0,
+    "think_tag_flags": 0
+   },
+   "manifest": {
+    "manifest": "runs/contagion/greedy/extracted/results/contagion/run_manifest_contagion_greedy_main.json",
+    "gates": 10,
+    "stub_gates": 10,
+    "stub_all_true": true,
+    "no_think_gates": 0,
+    "no_think_all_true": false,
+    "first_line": 1007,
+    "first_text": "\"qwen3_nonthinking_stub_only\": true,"
+   },
+   "code": [
+    {
+     "file": "ec/contagion.py",
+     "line": 574,
+     "text": "assert rd.kw == {\"enable_thinking\": False}"
+    },
+    {
+     "file": "ec/contagion.py",
+     "line": 573,
+     "text": "rd = G.Renderer(tok, MODEL)"
+    },
+    {
+     "file": "ec/gpu.py",
+     "line": 95,
+     "text": "self.kw = ({\"date_string\": LLAMA_DATE} if tag == \"l3\" else {\"enable_thinking\": False} if tag in QWEN3_NOTHINK"
+    },
+    {
+     "file": "ec/gpu.py",
+     "line": 26,
+     "text": "QWEN3_NOTHINK = (\"qw3_8b\", \"qw3_14a\")   # README A10: Qwen3 with enable_thinking=False (template's empty <think></think> stub)"
+    },
+    {
+     "file": "ec/contagion.py",
+     "line": 396,
+     "text": "\"qwen3_nonthinking_stub_only\": t.endswith(G.NOTHINK_STUB) and t.count(\"<think>\") == 1 and t.count(\"</think>\") == 1}"
+    }
+   ]
+  },
+  "stage3:qwen3_8b": {
+   "raw": {
+    "files": 15,
+    "records": 5350,
+    "think_open": 0,
+    "think_close": 0,
+    "think_tag_flags": 0
+   },
+   "manifest": {
+    "manifest": "runs/stage3/qwen3_8b/extracted/results/stage3/qwen3_8b/run_manifest_stage3_qwen3_8b_main.json",
+    "gates": 15,
+    "stub_gates": 15,
+    "stub_all_true": true,
+    "no_think_gates": 0,
+    "no_think_all_true": false,
+    "first_line": 2614,
+    "first_text": "\"qwen3_nonthinking_stub_only\": true,"
+   },
+   "code": [
+    {
+     "file": "ec/stage3.py",
+     "line": 307,
+     "text": "self.kw = {\"enable_thinking\": False} if family == \"qwen3\" else {\"date_string\": LLAMA_DATE} if family == \"llama\" else {}"
+    },
+    {
+     "file": "ec/stage3.py",
+     "line": 554,
+     "text": "rd = Renderer(tok, family)"
+    },
+    {
+     "file": "ec/stage3.py",
+     "line": 331,
+     "text": "g[\"qwen3_nonthinking_stub_only\"] = t.endswith(G.NOTHINK_STUB) and t.count(\"<think>\") == 1 and t.count(\"</think>\") == 1"
+    }
+   ]
+  },
+  "stage4:qwen3_8b": {
+   "raw": {
+    "files": 9,
+    "records": 3800,
+    "think_open": 0,
+    "think_close": 0,
+    "think_tag_flags": 0
+   },
+   "manifest": {
+    "manifest": "runs/stage4/qwen3_8b/extracted/results/stage4/qwen3_8b/run_manifest_stage4_qwen3_8b_main.json",
+    "gates": 30,
+    "stub_gates": 30,
+    "stub_all_true": true,
+    "no_think_gates": 0,
+    "no_think_all_true": false,
+    "first_line": 1405,
+    "first_text": "\"qwen3_nonthinking_stub_only\": true,"
+   },
+   "code": [
+    {
+     "file": "ec/stage4.py",
+     "line": 418,
+     "text": "class Renderer(T3.Renderer):"
+    },
+    {
+     "file": "ec/stage4.py",
+     "line": 639,
+     "text": "rd = Renderer(tok, family)"
+    },
+    {
+     "file": "ec/stage4.py",
+     "line": 436,
+     "text": "g = T3.gate(rd, msgs, system)"
+    }
+   ]
+  },
+  "stage5:qwen25_14b_awq": {
+   "raw": {
+    "files": 6,
+    "records": 2200,
+    "think_open": 0,
+    "think_close": 0,
+    "think_tag_flags": 0
+   },
+   "manifest": {
+    "manifest": "runs/stage5/qwen25_14b_awq/extracted/results/stage5/qwen25_14b_awq/run_manifest_stage5_qwen25_14b_awq_main.json",
+    "gates": 18,
+    "stub_gates": 0,
+    "stub_all_true": false,
+    "no_think_gates": 18,
+    "no_think_all_true": true,
+    "first_line": 1392,
+    "first_text": "\"no_think_tag_in_prompt\": true,"
+   },
+   "code": [
+    {
+     "file": "ec/stage5.py",
+     "line": 75,
+     "text": "Renderer, gate = T4.Renderer, T4.gate"
+    },
+    {
+     "file": "ec/stage5.py",
+     "line": 339,
+     "text": "rd = Renderer(tok, family)"
+    },
+    {
+     "file": "ec/stage3.py",
+     "line": 307,
+     "text": "self.kw = {\"enable_thinking\": False} if family == \"qwen3\" else {\"date_string\": LLAMA_DATE} if family == \"llama\" else {}"
+    },
+    {
+     "file": "ec/stage3.py",
+     "line": 333,
+     "text": "g[\"no_think_tag_in_prompt\"] = \"<think>\" not in t"
+    }
+   ]
+  }
+ },
+ "figure_not_drawn": [
+  "Llama-3.1-8B Stage 3 S0",
+  "Llama-3.1-8B Stage 3 S5",
+  "Qwen3-8B Stage 3 S3",
+  "Llama-3.1-8B Stage 3 S3"
+ ]
+}
