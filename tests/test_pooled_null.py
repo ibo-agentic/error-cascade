@@ -106,6 +106,66 @@ def test_cluster_boot_shapes():
     print("ok cluster bootstrap")
 
 
+def test_no_floor_pool():
+    mk = lambda i, marker, acc: {"id": i, "group": "cross", "marker": marker, "informative": acc >= 0.25, "acc_clean": acc, "harm_pp": 0.0}      # noqa: E731
+    rows = [mk("a", "marked", 0.40), mk("b", "marked", 0.22), mk("c", "unmarked", 0.50), mk("d", "unmarked", 0.085), {"id": "w", "group": "within", "marker": None, "informative": True}]
+    assert [r["id"] for r in P.pool_rows(rows, "all")] == ["a", "c"]                         # floor: rows below 25% are dropped
+    assert [r["id"] for r in P.pool_rows(rows, "all", floor=False)] == ["a", "b", "c", "d"]  # no floor: all unrelated-task rows, never a within-task row
+    assert [r["id"] for r in P.pool_rows(rows, "marked", floor=False)] == ["a", "b"] and [r["id"] for r in P.pool_rows(rows, "unmarked", floor=False)] == ["c", "d"]
+    # the real 11-row pool (from the written results, if present): 11 rows, 4 models, the 9-row pool unchanged, and the pool is the DL pool of exactly those rows
+    import json
+    f = ROOT / "results" / "exploratory" / "pooled_null.json"
+    if f.exists():
+        j = json.loads(f.read_text(encoding="utf-8"))
+        S = j["sensitivity_no_floor"]["pools"]
+        assert len(S["all"]["rows"]) == 11 and S["all"]["meta"]["k"] == 11 and len(j["pools"]["all"]["rows"]) == 9
+        assert S["marked"]["meta"]["k"] == 7 and S["unmarked"]["meta"]["k"] == 4
+        rows_by = {r["id"]: r for r in j["rows"]}
+        d = [rows_by[i]["harm_pp"] for i in S["all"]["rows"]]
+        v = [rows_by[i]["var_pp2"] for i in S["all"]["rows"]]
+        m = P.dl_meta(d, v)
+        assert close(m["random"]["pooled_pp"], S["all"]["meta"]["random"]["pooled_pp"]) and close(m["fixed"]["pooled_pp"], S["all"]["meta"]["fixed"]["pooled_pp"])
+        extra = set(S["all"]["rows"]) - set(j["pools"]["all"]["rows"])
+        assert extra == {"stage3:qwen3_8b:S3", "stage3:llama31_8b:S3"}, extra
+    print("ok no-floor (11-row) pool")
+
+
+def test_revised_figure():
+    import json
+    import struct
+    f = ROOT / "results" / "exploratory" / "pooled_null.json"
+    if not f.exists():
+        print("skip figure test (no results json)")
+        return
+    j = json.loads(f.read_text(encoding="utf-8"))
+    rows = j["rows"]
+    groups = P.main_layout(rows)
+    titles = [g for g, _ in groups]
+    assert titles == ["Same task", "Different task, shared words", "Different task, unrelated"]
+    ids = {g: [r["test"] for r in rs] for g, rs in groups}
+    assert sorted(ids["Same task"]) == sorted(["S0"] * 3 + ["T0"] * 3 + ["U0"]) and ids["Different task, shared words"] == ["H2"]
+    assert sorted(ids["Different task, unrelated"]) == sorted(["H1"] + ["S3"] * 3 + ["T2"] * 3 + ["T3"] * 3 + ["U1"])        # all 11, below-floor rows included
+    assert "S5" not in sum(ids.values(), []) and [r["test"] for _, rs in P.appendix_layout(rows) for r in rs].count("S5") == 3
+    labels = [P.row_label(r) for _, rs in groups for r in rs]
+    assert len(labels) == 19 and all(("S0" not in l and "T0" not in l and "n=" not in l) for l in labels)                      # model + task, no stage codes, no n
+    assert sum("(below floor)" in l for l in labels) == sum(not r["informative"] for _, rs in groups for r in rs) == 3
+    assert "Qwen3-8B · grid walk, no marker" in labels and "Qwen3-8B · running sum" in labels
+    # the pooled diamond is the 11-row no-floor random-effects pool
+    assert j["sensitivity_no_floor"]["pools"]["all"]["meta"]["k"] == 11
+    assert j["figure"]["rows_drawn"] == 19 and j["figure"]["xlim"][0] == -6.0 and close(j["figure"]["xlim"][1], max(25.0, j["figure"]["largest_upper_ci"] + 2))
+    assert j["figure"]["size_in"] == [6.3, 4.2]
+    # "Same task" order: running sum rows first, then grid walk rows, the common model order inside each task
+    same = [(r["test"], r["model"]) for r in groups[0][1]]
+    assert same == [("S0", "qwen3_8b"), ("S0", "llama31_8b"), ("S0", "qwen25_7b"), ("T0", "qwen3_8b"), ("T0", "llama31_8b"), ("T0", "qwen25_7b"), ("U0", "qwen25_14b_awq")], same
+    # file size: 6.3 x 4.2 in at 300 dpi
+    for name, h in (("relatedness_forest", 4.2), ("cache_loss_forest", 2.6)):
+        png = (ROOT / "results" / "exploratory" / f"{name}.png").read_bytes()
+        w, hh = struct.unpack(">II", png[16:24])
+        assert (w, hh) == (1890, round(h * 300)), (name, w, hh)
+    assert (ROOT / "results" / "exploratory" / "relatedness_forest_v1.png").exists() and (ROOT / "results" / "exploratory" / "relatedness_forest_caption.md").exists()
+    print("ok revised figure layout, labels, file sizes")
+
+
 def test_reproduction_real_data():
     if not (ROOT / "runs" / "stage5" / "qwen25_14b_awq" / "extracted").exists() or not (ROOT / "runs" / "contagion" / "greedy" / "extracted").exists():
         print("skip reproduction (raw outputs not present)")
@@ -127,6 +187,6 @@ def test_reproduction_real_data():
 
 
 if __name__ == "__main__":
-    for t in (test_sign_convention, test_bootstrap_toy, test_meta_hand_computed, test_margins, test_power, test_cluster_boot_shapes, test_reproduction_real_data):
+    for t in (test_sign_convention, test_bootstrap_toy, test_meta_hand_computed, test_margins, test_power, test_cluster_boot_shapes, test_no_floor_pool, test_revised_figure, test_reproduction_real_data):
         t()
     print("all pooled_null tests passed")

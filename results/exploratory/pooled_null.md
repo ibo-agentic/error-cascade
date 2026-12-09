@@ -221,5 +221,49 @@ Note on 'not reachable': at the observed discordance rate the exact McNemar test
 ## 6. Notes
 
 * Figure: `results/exploratory/relatedness_forest.png` and `.svg` are drafts for review. Thinking-mode check: `results/exploratory/thinking_check.md`.
-* Not drawn / not pooled (clean accuracy below 25%): Llama-3.1-8B Stage 3 S0, Llama-3.1-8B Stage 3 S5, Qwen3-8B Stage 3 S3, Llama-3.1-8B Stage 3 S3.
+* Not drawn / not pooled (clean accuracy below 25%): none.
 * Nothing here changes a frozen verdict.
+
+## 7. Sensitivity: no floor
+
+The 25% clean-accuracy floor was not part of the Stage 3 or contagion preregistrations (it is a Stage 4 / Stage 5 rule), so the 9-row pool above applies it after the fact. This section repeats the three pools with ALL 11 unrelated-task rows, adding Stage 3 S3 Qwen3-8B (clean accuracy 22.7%) and Stage 3 S3 Llama-3.1-8B (8.5%). Same method as sections 2 to 4 (weights = 1 / bootstrap variance; DerSimonian-Laird; normal 95% / 90% CIs; t interval across model means). 'floor' rows are the 9-row pools from section 2, repeated for comparison.
+
+| pool | rows | models | weighting | HARM (pp) | 95% CI | 90% CI | I² | tau² | ±2 | ±3 | ±4 | ±5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all (no floor) | 11 | 4 | random effects | -0.30 | [-0.75, +0.16] | [-0.68, +0.09] | 34% | 0.190 | ✓ | ✓ | ✓ | ✓ |
+| all (no floor) | 11 | 4 | fixed effect | -0.21 | [-0.56, +0.14] | [-0.51, +0.09] | 34% | 0.190 | ✓ | ✓ | ✓ | ✓ |
+| all (floor) | 9 | 4 | random effects | -0.33 | [-0.84, +0.18] | [-0.76, +0.10] | 39% | 0.224 | ✓ | ✓ | ✓ | ✓ |
+| all (floor) | 9 | 4 | fixed effect | -0.24 | [-0.61, +0.14] | [-0.55, +0.08] | 39% | 0.224 | ✓ | ✓ | ✓ | ✓ |
+| marked (no floor) | 7 | 3 | random effects | -0.34 | [-1.07, +0.39] | [-0.95, +0.27] | 54% | 0.487 | ✓ | ✓ | ✓ | ✓ |
+| marked (no floor) | 7 | 3 | fixed effect | -0.10 | [-0.55, +0.35] | [-0.48, +0.28] | 54% | 0.487 | ✓ | ✓ | ✓ | ✓ |
+| marked (floor) | 5 | 3 | random effects | -0.42 | [-1.36, +0.53] | [-1.21, +0.38] | 64% | 0.705 | ✓ | ✓ | ✓ | ✓ |
+| marked (floor) | 5 | 3 | fixed effect | -0.12 | [-0.62, +0.39] | [-0.54, +0.31] | 64% | 0.705 | ✓ | ✓ | ✓ | ✓ |
+| unmarked (no floor) | 4 | 4 | random effects | -0.38 | [-0.95, +0.18] | [-0.86, +0.09] | 0% | 0.000 | ✓ | ✓ | ✓ | ✓ |
+| unmarked (no floor) | 4 | 4 | fixed effect | -0.38 | [-0.95, +0.18] | [-0.86, +0.09] | 0% | 0.000 | ✓ | ✓ | ✓ | ✓ |
+| unmarked (floor) | 4 | 4 | random effects | -0.38 | [-0.95, +0.18] | [-0.86, +0.09] | 0% | 0.000 | ✓ | ✓ | ✓ | ✓ |
+| unmarked (floor) | 4 | 4 | fixed effect | -0.38 | [-0.95, +0.18] | [-0.86, +0.09] | 0% | 0.000 | ✓ | ✓ | ✓ | ✓ |
+
+Rows added by dropping the floor: Stage 3 Qwen3-8B S3 (22.7%, HARM -1.33), Stage 3 Llama-3.1-8B S3 (8.5%, HARM +0.33).
+
+Most cautious interval: t interval across model means (model mean = average of that model's rows; t quantile with models - 1 df). Models in the 'all' pool: Llama-3.1-8B, Qwen2.5-14B-AWQ, Qwen2.5-7B, Qwen3-8B.
+
+| pool | version | models (df) | mean of model means | 95% CI | 90% CI | upper 95% | ±2 | ±3 | ±4 | ±5 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all | no floor | 4 (3) | -0.33 | [-1.41, +0.76] | [-1.13, +0.48] | +0.76 | ✓ | ✓ | ✓ | ✓ |
+| all | floor | 4 (3) | -0.29 | [-1.32, +0.73] | [-1.05, +0.47] | +0.73 | ✓ | ✓ | ✓ | ✓ |
+| marked | no floor | 3 (2) | -0.56 | [-3.04, +1.93] | [-2.24, +1.13] | +1.93 | ✗ | ✓ | ✓ | ✓ |
+| marked | floor | 3 (2) | -0.39 | [-3.06, +2.28] | [-2.20, +1.42] | +2.28 | ✗ | ✓ | ✓ | ✓ |
+| unmarked | no floor | 4 (3) | -0.33 | [-1.11, +0.45] | [-0.91, +0.24] | +0.45 | ✓ | ✓ | ✓ | ✓ |
+| unmarked | floor | 4 (3) | -0.33 | [-1.11, +0.45] | [-0.91, +0.24] | +0.45 | ✓ | ✓ | ✓ | ✓ |
+
+Crossed resampling of sequences and models (random-effects weights held fixed), no floor vs floor:
+
+| pool | version | 95% CI | 90% CI | ±2 | ±3 | ±4 | ±5 |
+|---|---|---|---|---|---|---|---|
+| all | no floor | [-1.07, +0.37] | [-0.94, +0.27] | ✓ | ✓ | ✓ | ✓ |
+| all | floor | [-1.07, +0.41] | [-0.93, +0.28] | ✓ | ✓ | ✓ | ✓ |
+| marked | no floor | [-1.52, +0.58] | [-1.30, +0.43] | ✓ | ✓ | ✓ | ✓ |
+| marked | floor | [-1.58, +0.72] | [-1.37, +0.56] | ✓ | ✓ | ✓ | ✓ |
+| unmarked | no floor | [-1.24, +0.49] | [-1.08, +0.33] | ✓ | ✓ | ✓ | ✓ |
+| unmarked | floor | [-1.24, +0.49] | [-1.08, +0.33] | ✓ | ✓ | ✓ | ✓ |
+

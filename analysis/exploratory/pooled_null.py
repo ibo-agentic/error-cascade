@@ -235,12 +235,12 @@ def dl_meta(d, v, z95=1.959964, z90=1.644854):
     return {"k": k, "Q": Q, "df": df, "tau2_pp2": float(tau2), "I2": float(I2), "fixed": block(fe, se_fe), "random": block(re_, se_re), "w_fixed": w.tolist(), "w_random": ws.tolist()}
 
 
-def pool_rows(rows, which):
+def pool_rows(rows, which, floor=True):
+    """Unrelated-task rows of a pool. floor=False keeps the rows below the 25% clean-accuracy floor too (sensitivity analysis)."""
+    ok = lambda r: r["group"] == "cross" and (r["informative"] or not floor)                        # noqa: E731
     if which == "all":
-        sel = [r for r in rows if r["group"] == "cross" and r["informative"]]
-    else:
-        sel = [r for r in rows if r["group"] == "cross" and r["informative"] and r["marker"] == which]
-    return sel
+        return [r for r in rows if ok(r)]
+    return [r for r in rows if ok(r) and r["marker"] == which]
 
 
 # ---------------- Step 4: cluster bootstrap ----------------
@@ -366,7 +366,8 @@ def mde_normal(n, n_disc, z_a=1.959964, z_b=0.841621):
 
 
 # ---------------- Step 6: figure ----------------
-def make_figure(rows, pooled, out_dir=OUT):
+def make_figure_v1(rows, pooled, out_dir=OUT, stem="relatedness_forest_v1"):
+    """The first (stage-code) version of the figure, kept for reproducibility; the shipped v1 files were written by it. Not called by run()."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -427,10 +428,169 @@ def make_figure(rows, pooled, out_dir=OUT):
     fig.text(0.01, 0.005, "\n".join(textwrap.wrap(foot, 135)), ha="left", va="bottom", fontsize=11)
     fig.subplots_adjust(left=0.40, right=0.98, top=0.93, bottom=0.15)
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_dir / "relatedness_forest.png", dpi=300)
-    fig.savefig(out_dir / "relatedness_forest.svg")
+    fig.savefig(out_dir / f"{stem}.png", dpi=300)
+    fig.savefig(out_dir / f"{stem}.svg")
     plt.close(fig)
     return [f"{r['model_label']} {r['stage']} {r['test']}" for r in hidden]
+
+
+# ---------------- Step 6 (revised): two-column figure ----------------
+TASK_LABEL = {"S0": "running sum", "T0": "grid walk", "U0": "grid walk", "H2": "running sum", "H1": "running sum", "S3": "running sum", "T2": "grid walk",
+              "T3": "grid walk, no marker", "U1": "grid walk, no marker", "S5": "running sum", "S6": "running sum"}
+MODEL_STYLE = {"qwen3_8b": ("#0072B2", "o"), "llama31_8b": ("#E69F00", "s"), "qwen25_7b": ("#000000", "^"), "qwen25_14b_awq": ("#56B4E9", "H")}
+FIG_W, FIG_H = 6.3, 4.2
+
+
+def row_label(r):
+    """Model plus task (no stage code, no n); '(below floor)' when the clean accuracy is under 25%."""
+    return f"{r['model_label']} · {TASK_LABEL[r['test']]}" + ("" if r["informative"] else " (below floor)")
+
+
+def main_layout(rows):
+    """Groups top to bottom with their rows. Every row is kept, including those below the floor."""
+    mods = list(MODEL_LABEL)
+    pick = lambda tests: sorted([r for r in rows if r["test"] in tests], key=lambda r: (tests.index(r["test"]), mods.index(r["model"])))      # noqa: E731
+    return [("Same task", pick(["S0", "T0", "U0"])),                                      # task (running sum, then grid walk), then the common model order
+            ("Different task, shared words", pick(["H2"])),
+            ("Different task, unrelated", pick(["H1", "S3", "T2", "T3", "U1"]))]
+
+
+def appendix_layout(rows):
+    mods = list(MODEL_LABEL)
+    pick = lambda t: sorted([r for r in rows if r["test"] == t], key=lambda r: mods.index(r["model"]))                                       # noqa: E731
+    return [("Target word in the history", pick("S5")), ("Target word absent, information only", pick("S6"))]
+
+
+def _draw(groups, xlim, pooled=None, legend=True, legend_loc="upper right", legend_below=False, xlabel="HARM (clean − wrong-history accuracy, pp)"):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "svg.fonttype": "none", "axes.linewidth": 0.6})
+    y, items, heads, last_group = 0.0, [], [], None
+    for title, rs in groups:
+        y -= 0.35 if last_group is not None else 0.0
+        heads.append((y, title))
+        y -= 1.0
+        for r in rs:
+            items.append((r, y))
+            y -= 1.0
+        last_group = title
+    py = None
+    if pooled:
+        y -= 0.45
+        py = y
+        y -= 0.9
+    fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
+    ax.axvspan(-5, 5, color="#D9D9D9", alpha=0.7, lw=0, zorder=0)
+    ax.axvline(0, color="black", lw=0.8, zorder=1)
+    ticks = []
+    for r, yy in items:
+        c, m = MODEL_STYLE[r["model"]]
+        ax.plot(r["ci95"], [yy, yy], color=c, lw=1.4, zorder=2, solid_capstyle="butt")
+        hollow = not r["informative"]
+        ax.plot([r["harm_pp"]], [yy], marker=m, ms=5.5 if m != "H" else 6.5, mfc="white" if hollow else c, mec=c, mew=1.4 if hollow else 0.8, zorder=3, ls="none")
+        ticks.append((yy, row_label(r)))
+    for yy, t in heads:
+        ax.text(-0.015, yy, t, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8, fontweight="bold")
+    if pooled:
+        a = pooled["meta"]["random"]
+        t = pooled["cluster"]["model_t"]
+        ax.plot(t["ci95"], [py + 0.3, py + 0.3], color="black", lw=0.8, ls=(0, (4, 2)), zorder=2)
+        ax.plot(a["ci95"], [py, py], color="black", lw=1.3, zorder=2, solid_capstyle="butt", marker="|", ms=6, mew=1.3)
+        ax.plot([a["pooled_pp"]], [py], marker="D", ms=4.5, color="black", mec="white", mew=0.4, zorder=3, ls="none")
+        ticks.append((py, f"Pooled, {pooled['meta']['k']} comparisons"))
+    ax.set_yticks([t[0] for t in ticks])
+    ax.set_yticklabels([t[1] for t in ticks])
+    ax.tick_params(axis="y", length=2, pad=2)
+    ax.tick_params(axis="x", length=2.5, pad=2)
+    ax.set_ylim(y + 0.2, 0.55)
+    ax.set_xlim(*xlim)
+    ax.set_xlabel(xlabel, labelpad=2)
+    ax.grid(axis="x", color="#BBBBBB", lw=0.4, alpha=0.6, zorder=0)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    leg = None
+    if legend:
+        used = {r["model"] for _, rs in groups for r in rs}
+        H = [plt.Line2D([], [], marker=MODEL_STYLE[m][1], color=MODEL_STYLE[m][0], ls="-", lw=1.4, ms=5.5 if MODEL_STYLE[m][1] != "H" else 6.5, label=MODEL_LABEL[m]) for m in MODEL_STYLE if m in used]
+        H.append(plt.Line2D([], [], marker="o", mfc="white", mec="#555555", mew=1.4, color="#555555", ls="none", ms=5.5, label="open = below floor"))
+        if legend_below:                                   # one horizontal row under the x axis label, outside the plot area
+            leg = fig.legend(handles=H, loc="lower center", ncol=len(H), frameon=False, handlelength=1.3, columnspacing=0.9, handletextpad=0.4, borderpad=0.1, bbox_to_anchor=(0.5, 0.0))
+        else:
+            leg = ax.legend(handles=H, loc=legend_loc, ncol=1, frameon=True, framealpha=1.0, edgecolor="none", borderpad=0.3, labelspacing=0.25, handlelength=1.8, borderaxespad=0.2)
+    fig.subplots_adjust(left=0.40, right=0.985, top=0.99, bottom=(0.82 if legend_below else 0.5) / FIG_H)
+    return fig, ax, leg, items
+
+
+def _legend_clear(fig, ax, leg, items):
+    """True when no drawn CI line that sits in the legend's vertical span reaches the legend's left edge."""
+    if leg is None:
+        return True
+    fig.canvas.draw()
+    bb = leg.get_window_extent().transformed(ax.transData.inverted())
+    return all(not (bb.y0 - 0.3 <= yy <= bb.y1 + 0.3 and r["ci95"][1] >= bb.x0 - 0.3) for r, yy in items)
+
+
+def make_figure_main(rows, sens_pool, out_dir=OUT, stem="relatedness_forest", height=None):
+    """Two-column main figure, legend in one row below the x axis (outside the plot). x axis from -6 to max(25, largest upper CI drawn + 2)."""
+    global FIG_H
+    groups = main_layout(rows)
+    drawn = [r for _, rs in groups for r in rs]
+    top = max(max(r["ci95"][1] for r in drawn), sens_pool["meta"]["random"]["ci95"][1], sens_pool["cluster"]["model_t"]["ci95"][1])
+    xmax = max(25.0, top + 2)
+    import matplotlib.pyplot as plt
+    keep = FIG_H
+    FIG_H = height or FIG_H
+    try:
+        fig, ax, leg, items = _draw(groups, (-6, xmax), pooled=sens_pool, legend_below=True)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out_dir / f"{stem}.png", dpi=300)
+        fig.savefig(out_dir / f"{stem}.svg")
+        size = list(fig.get_size_inches())
+        plt.close(fig)
+    finally:
+        FIG_H = keep
+    return {"size_in": size, "xlim": [-6.0, float(xmax)], "largest_upper_ci": float(top), "rows_drawn": len(drawn), "hollow": [row_label(r) for r in drawn if not r["informative"]]}
+
+
+def make_figure_appendix(rows, out_dir=OUT, stem="cache_loss_forest"):
+    groups = appendix_layout(rows)
+    drawn = [r for _, rs in groups for r in rs]
+    lo = min(r["ci95"][0] for r in drawn) - 2
+    hi = max(r["ci95"][1] for r in drawn) + 2
+    import matplotlib.pyplot as plt
+    global FIG_H
+    keep, FIG_H = FIG_H, 2.6
+    try:
+        xmax = hi
+        while True:
+            fig, ax, leg, items = _draw(groups, (lo, xmax), pooled=None, legend_loc="lower right")
+            if _legend_clear(fig, ax, leg, items) or xmax > hi + 30:
+                break
+            plt.close(fig)
+            xmax += 0.5
+        out_dir.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out_dir / f"{stem}.png", dpi=300)
+        fig.savefig(out_dir / f"{stem}.svg")
+        plt.close(fig)
+    finally:
+        FIG_H = keep
+    return {"xlim": [float(lo), float(xmax)], "rows_drawn": len(drawn), "hollow": [row_label(r) for r in drawn if not r["informative"]]}
+
+
+def caption_text(rows, sens, info):
+    """Draft caption for relatedness_forest.png (written to relatedness_forest_caption.md)."""
+    n = sorted({r["n"] for _, rs in main_layout(rows) for r in rs})
+    m, t = sens["meta"]["random"], sens["cluster"]["model_t"]
+    return (f"**Figure N [E exploratory, post hoc].** Harm from a wrong history, by how related the history is to the target task. HARM is the accuracy with a clean history minus the accuracy with a wrong "
+            f"history, in percentage points; a positive value means the wrong history hurt, zero means no effect. Each marker is one model on one task (colour and shape identify the model). Horizontal bars are paired bootstrap 95% "
+            f"confidence intervals over seeds (10,000 resamples; the two arms of a comparison share the same seeds). Each row uses 400 (same task), 800 (contagion, shared words and one unrelated-task comparison) or 600 "
+            f"(all other unrelated-task comparisons) seeds per arm. Open markers are comparisons whose clean-history accuracy is below 25% (marked \"below floor\"); they are drawn but carry little information. "
+            f"\"No marker\" means the earlier word-reversal history was followed directly by the target task without a \"New task:\" header; the other unrelated-task rows include that header. "
+            f"The grey band is ±5 pp. The diamond pools all {sens['meta']['k']} unrelated-task comparisons (including those below the floor) by DerSimonian-Laird random effects, "
+            f"weighting each by the inverse of its bootstrap variance: {m['pooled_pp']:+.2f} pp, 95% CI [{m['ci95'][0]:+.2f}, {m['ci95'][1]:+.2f}] (solid line). The thinner dashed line is the most cautious interval, a t interval "
+            f"across the {t['models']} model means: [{t['ci95'][0]:+.2f}, {t['ci95'][1]:+.2f}]. The comparisons come from four models and share some sequences, so the solid interval, which treats them as independent, is probably too narrow; the dashed interval allows for the model-level dependence. "
+            f"This figure is exploratory and was not preregistered.\n")
 
 
 # ---------------- Step 7: thinking-mode check ----------------
@@ -599,12 +759,22 @@ def run(skip_figure=False):
         r["power"] = {"n_discordant": nd, "discordance_rate": nd / r["n"], "mde_exact_pp": mde(r["n"], nd), "mde_normal_pp": mde_normal(r["n"], nd) if nd else None,
                       "method": "exact two-sided McNemar test, alpha 0.05, 80% power, exact power at the observed discordance rate (no simulation)"}
     res["pools"] = pools
+    nf = {}
+    for name in ("all", "marked", "unmarked"):
+        sel = pool_rows(rows, name, floor=False)
+        meta = dl_meta([r["harm_pp"] for r in sel], [r["var_pp2"] for r in sel])
+        nf[name] = {"rows": [r["id"] for r in sel], "models": sorted({r["model"] for r in sel}), "meta": meta, "cluster": cluster_block(sel, meta)}
+    res["sensitivity_no_floor"] = {"note": "ALL unrelated-task rows (the 25% clean-accuracy floor is not applied); the floor was not part of the Stage 3 or contagion preregistrations", "pools": nf}
     res["rows"] = [{k: v for k, v in r.items() if k != "_d"} for r in rows]
     res["floor_note"] = ("The 25% floor is a Stage 4 / Stage 5 rule. It is applied here to every row, including Stage 3 and contagion rows, which were not tested under it in their frozen analyses.")
     res["thinking"] = thinking_check()
+    res["below_floor_rows"] = [f"{r['model_label']} {r['stage']} {r['test']}" for r in rows if r["group"] in ("within", "near", "cross") and not r["informative"]]
     if not skip_figure:
-        hidden = make_figure(rows, pools["all"]["meta"])
-        res["figure_not_drawn"] = hidden
+        sens_all = res["sensitivity_no_floor"]["pools"]["all"]
+        res["figure"] = make_figure_main(rows, sens_all)
+        res["figure_appendix"] = make_figure_appendix([r for r in rows if r["test"] in ("S5", "S6")])
+        cap = "# Draft caption for relatedness_forest.png [E]" + chr(10) + chr(10) + caption_text(rows, sens_all, res["figure"])
+        (OUT / "relatedness_forest_caption.md").write_text(cap, encoding="utf-8", newline=chr(10))
     return res, rows, loaded
 
 
@@ -735,7 +905,47 @@ def report(res, rows):
           "* Figure: `results/exploratory/relatedness_forest.png` and `.svg` are drafts for review. Thinking-mode check: `results/exploratory/thinking_check.md`.",
           "* Not drawn / not pooled (clean accuracy below 25%): " + (", ".join(res.get("figure_not_drawn", [])) or "none") + ".",
           "* Nothing here changes a frozen verdict."]
+    L += sensitivity_section(res)
     return "\n".join(L) + "\n"
+
+
+def sensitivity_section(res):
+    """Appended after the existing sections: the three pools again with every unrelated-task row (no 25% floor)."""
+    S = res["sensitivity_no_floor"]["pools"]
+    P = res["pools"]
+    rd = {r["id"]: r for r in res["rows"]}
+    tick = lambda d, k: "✓" if d["margins_pass"][k] else "✗"                                                   # noqa: E731
+    L = ["", "## 7. Sensitivity: no floor", "",
+         "The 25% clean-accuracy floor was not part of the Stage 3 or contagion preregistrations (it is a Stage 4 / Stage 5 rule), so the 9-row pool above applies it after the fact. "
+         "This section repeats the three pools with ALL 11 unrelated-task rows, adding Stage 3 S3 Qwen3-8B (clean accuracy 22.7%) and Stage 3 S3 Llama-3.1-8B (8.5%). Same method as sections 2 to 4 "
+         "(weights = 1 / bootstrap variance; DerSimonian-Laird; normal 95% / 90% CIs; t interval across model means). 'floor' rows are the 9-row pools from section 2, repeated for comparison.", "",
+         "| pool | rows | models | weighting | HARM (pp) | 95% CI | 90% CI | I² | tau² | ±2 | ±3 | ±4 | ±5 |", "|" + "---|" * 13]
+    for name in ("all", "marked", "unmarked"):
+        for tag, src in (("no floor", S), ("floor", P)):
+            m = src[name]["meta"]
+            for key, lab in (("random", "random effects"), ("fixed", "fixed effect")):
+                a = m[key]
+                L.append(f"| {name} ({tag}) | {m['k']} | {len(src[name]['models'])} | {lab} | {a['pooled_pp']:+.2f} | {fci(a['ci95'], 2)} | {fci(a['ci90'], 2)} | {100 * m['I2']:.0f}% | {m['tau2_pp2']:.3f} | "
+                         + " | ".join(tick(a, k) for k in ("2", "3", "4", "5")) + " |")
+    L += ["", "Rows added by dropping the floor: " + ", ".join(f"{rd[i]['stage']} {rd[i]['model_label']} {rd[i]['test']} ({100 * rd[i]['acc_clean']:.1f}%, HARM {rd[i]['harm_pp']:+.2f})"
+                                                              for i in S["all"]["rows"] if i not in P["all"]["rows"]) + ".", "",
+          "Most cautious interval: t interval across model means (model mean = average of that model's rows; t quantile with models - 1 df). Models in the 'all' pool: "
+          + ", ".join(MODEL_LABEL[m] for m in S["all"]["models"]) + ".", "",
+          "| pool | version | models (df) | mean of model means | 95% CI | 90% CI | upper 95% | ±2 | ±3 | ±4 | ±5 |", "|" + "---|" * 11]
+    for name in ("all", "marked", "unmarked"):
+        for tag, src in (("no floor", S), ("floor", P)):
+            t = src[name]["cluster"]["model_t"]
+            if not t:
+                L.append(f"| {name} | {tag} | n/a | | | | | | | | |")
+                continue
+            L.append(f"| {name} | {tag} | {t['models']} ({t['models'] - 1}) | {t['mean_pp']:+.2f} | {fci(t['ci95'], 2)} | {fci(t['ci90'], 2)} | {t['ci95'][1]:+.2f} | "
+                     + " | ".join("✓" if (t["ci90"][0] > -m and t["ci90"][1] < m) else "✗" for m in MARGINS) + " |")
+    L += ["", "Crossed resampling of sequences and models (random-effects weights held fixed), no floor vs floor:", "", "| pool | version | 95% CI | 90% CI | ±2 | ±3 | ±4 | ±5 |", "|" + "---|" * 8]
+    for name in ("all", "marked", "unmarked"):
+        for tag, src in (("no floor", S), ("floor", P)):
+            c = src[name]["cluster"]["random"]["both"]
+            L.append(f"| {name} | {tag} | {fci(c['ci95'], 2)} | {fci(c['ci90'], 2)} | " + " | ".join(tick(c, k) for k in ("2", "3", "4", "5")) + " |")
+    return L + [""]
 
 
 def main():
